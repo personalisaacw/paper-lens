@@ -44,9 +44,18 @@ case "${1:-status}" in
       echo "Paper Lens isn't answering on port $PORT. Run ./install.sh first (or check server.log)."
       exit 1
     fi
+    WHO="$("$TS" status --json | "$NODE" -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{const j=JSON.parse(d),u=(j.User||{})[j.Self.UserID]||{};process.stdout.write((u.LoginName||"?")+" (tailnet: "+((j.CurrentTailnet||{}).Name||"?")+")")}catch(e){}})')"
+    [ -n "$WHO" ] && echo "This Mac is signed in to Tailscale as: $WHO"
+    echo "Any approval link below must be opened while signed in to that same account, or Tailscale says \"node not found\"."
     echo "Turning on the public link (Tailscale Funnel)…"
     echo "If this is your first time, Tailscale prints a link: open it, approve Funnel, and this will continue."
-    "$TS" funnel --bg --https="$FPORT" "$PORT" || { echo "Tailscale couldn't turn Funnel on. See README > Troubleshooting."; exit 1; }
+    "$TS" funnel --bg --https="$FPORT" "$PORT" || {
+      echo ""
+      echo "Tailscale couldn't turn Funnel on. Turn it on by hand instead (signed in to the account shown above):"
+      echo "  1. https://login.tailscale.com/admin/dns : MagicDNS on, and HTTPS Certificates > Enable HTTPS"
+      echo "  2. https://login.tailscale.com/admin/acls : Funnel section > Add Funnel to policy"
+      echo "  3. Run ./funnel.sh on again."
+      exit 1; }
     DNS="$("$TS" status --json | "$NODE" -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{process.stdout.write(String(JSON.parse(d).Self.DNSName||"").replace(/\.$/,""))}catch(e){}})')"
     if [ -z "$DNS" ]; then echo "Funnel is on. Run ./funnel.sh status to see the address."; exit 0; fi
     URL="https://$DNS"; [ "$FPORT" != "443" ] && URL="$URL:$FPORT"
