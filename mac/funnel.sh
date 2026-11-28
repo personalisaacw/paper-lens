@@ -1,0 +1,68 @@
+#!/bin/zsh
+# Turns Paper Lens's public link (Tailscale Funnel) on or off.
+#   ./funnel.sh on       publish https://<your-mac>.<your-tailnet>.ts.net  ->  Paper Lens on this Mac
+#   ./funnel.sh off      take the public link down (Paper Lens keeps running on this Mac)
+#   ./funnel.sh status   show what Tailscale is publishing
+cd "$(dirname "$0")" || exit 1
+set -a; [ -f ./config.env ] && source ./config.env; set +a
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+PORT="${PL_PORT:-8787}"
+FPORT="${PL_FUNNEL_PORT:-443}"
+NODE="${PL_NODE_BIN:-$(command -v node)}"
+AUTHFILE="${PL_AUTH_FILE:-$HOME/PaperLens/auth.json}"
+LABEL="com.paperlens.server"
+
+# Find the Tailscale command: the CLI launcher if installed, else the one inside the app.
+TS="$(command -v tailscale || true)"
+if [ -z "$TS" ] && [ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ]; then
+  TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+  export TAILSCALE_BE_CLI=1
+fi
+if [ -z "$TS" ]; then
+  echo "Tailscale isn't installed on this Mac."
+  echo "Install the Standalone app from https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg , sign in, then run ./funnel.sh on again."
+  exit 1
+fi
+
+# Writes PL_PUBLIC_URL into config.env so the server knows its own public address.
+set_public_url() {
+  if grep -q '^PL_PUBLIC_URL=' config.env; then sed -i '' "s|^PL_PUBLIC_URL=.*|PL_PUBLIC_URL=$1|" config.env
+  else printf '\nPL_PUBLIC_URL=%s\n' "$1" >> config.env; fi
+}
+
+case "${1:-status}" in
+  on)
+    if ! "$TS" status >/dev/null 2>&1; then
+      echo "Tailscale is installed but not connected. Open the Tailscale app from the menu bar, sign in, then run ./funnel.sh on again."
+      exit 1
+    fi
+    if [ "${PL_AUTH:-password}" != "cloudflare" ] && ! grep -q '"hash"' "$AUTHFILE" 2>/dev/null; then
+      echo "Set a Paper Lens password before going public:  ./start.sh --set-password"
+      exit 1
+    fi
+    if ! curl -fsS "http://127.0.0.1:$PORT/api/health" >/dev/null 2>&1; then
+      echo "Paper Lens isn't answering on port $PORT. Run ./install.sh first (or check server.log)."
+      exit 1
+    fi
+    echo "Turning on the public link (Tailscale Funnel)…"
+    echo "If this is your first time, Tailscale prints a link: open it, approve Funnel, and this will continue."
+    "$TS" funnel --bg --https="$FPORT" "$PORT" || { echo "Tailscale couldn't turn Funnel on. See README > Troubleshooting."; exit 1; }
+    DNS="$("$TS" status --json | "$NODE" -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{process.stdout.write(String(JSON.parse(d).Self.DNSName||"").replace(/\.$/,""))}catch(e){}})')"
+    if [ -z "$DNS" ]; then echo "Funnel is on. Run ./funnel.sh status to see the address."; exit 0; fi
+    URL="https://$DNS"; [ "$FPORT" != "443" ] && URL="$URL:$FPORT"
+    set_public_url "$URL"
+    launchctl kickstart -k "gui/$(id -u)/$LABEL" 2>/dev/null || true
+    echo ""
+    print -P "%BPaper Lens is public at:  $URL%b"
+    echo "Open it on your phone or any computer and sign in with your Paper Lens password."
+    echo "Brand-new links can take up to about 10 minutes before they work everywhere."
+    ;;
+  off)
+    "$TS" funnel --https="$FPORT" off && echo "Public link is off. Paper Lens still runs on this Mac at http://localhost:$PORT"
+    ;;
+  status)
+    "$TS" funnel status
+    ;;
+  *)
+    echo "Usage: ./funnel.sh on | off | status"; exit 1 ;;
+esac

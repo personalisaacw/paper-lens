@@ -1,0 +1,12 @@
+# Local state of a running Paper Lens (never commit)
+data/
+auth.json
+server.log
+*.tmp
+
+# Tooling
+node_modules/
+.DS_Store
+.wrangler/
+dist/
+__pycache__/

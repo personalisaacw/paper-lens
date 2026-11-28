@@ -1,0 +1,13 @@
+{
+  "name": "paper-lens-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "bash server-test.sh",
+    "browser": "node browser-test.mjs",
+    "test": "bash server-test.sh && node browser-test.mjs"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}

@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Lens</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f3f1ec'/><rect x='14' y='22' width='58' height='4' rx='2' fill='%23cfc9bd'/><rect x='12' y='41' width='76' height='17' rx='3' fill='%23ffe98a'/><rect x='14' y='75' width='46' height='4' rx='2' fill='%23cfc9bd'/><circle cx='54' cy='49' r='19' fill='none' stroke='%2316181c' stroke-width='5'/><line x1='68' y1='63' x2='81' y2='76' stroke='%23b31b1b' stroke-width='7' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script>
+window.MathJax={loader:{load:['ui/safe']},tex:{inlineMath:[],displayMath:[]},svg:{fontCache:'local'},startup:{typeset:false}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+/* VOICE: a careful research mentor; calm, exact, a little scholarly.
+   IDEA: an annotated preprint: serif paper text, highlighter on terms, notes in the margin.
+   PICTURE: the paper itself, with highlighted terms that open margin notes, and a trail of dives.
+   COLOUR and TYPE: white paper, ink, arXiv red #b31b1b accent, highlighter yellow; Source Serif 4 + IBM Plex Sans.
+   LAYOUT: ink header band with the intake; paper column + sticky margin column; bottom sheet on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131519);--ink:light-dark(#16181c,#ebe8e1);--mute:light-dark(#5b6068,#9da3ab);
+--line:light-dark(#e3e1dc,#2b2e35);--card:light-dark(#f6f6f4,#1b1e23);--red:light-dark(#b31b1b,#ff7b70);
+--hl:light-dark(#ffe98a,rgba(255,214,90,.28));--band:light-dark(#16181c,#0c0d10);--bandink:#f3f1ec;--ok:light-dark(#1d7a46,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--red)}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+header.band{background:var(--band);color:var(--bandink);padding:18px max(5vw,16px) 26px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand b{font:700 24px/1 "Source Serif 4",Georgia,serif}
+.brand span{color:#b9bcc2;font-size:14px}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:#d6d8dc;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--bandink);color:#16181c;font-weight:600}
+.intake{max-width:1240px;margin:22px auto 0}
+.intake h1{font:600 clamp(26px,4vw,40px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 14px;text-wrap:balance;max-width:20em}
+form.go{display:flex;gap:8px;flex-wrap:wrap}
+form.go input{flex:1 1 320px;min-height:52px;border-radius:12px;border:2px solid transparent;background:#fff;color:#16181c;padding:0 16px;font-size:17px}
+form.go input:focus{outline:none;border-color:#ff7b70}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer;font-weight:500}
+.btn:focus-visible,.term:focus-visible,.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;min-height:52px;padding:0 22px}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.alt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px;font-size:14px;color:#c9ccd1}
+.alt label.btn{background:transparent;color:var(--bandink);border-color:#444851;display:inline-flex;align-items:center}
+.alt input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.status{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#b9bcc2;margin-top:14px}
+.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:6px;vertical-align:1px}
+.status .on i{background:#5fd08f}.status .warn i{background:#ffb648}
+details.paste{margin-top:10px;color:#c9ccd1;font-size:14px}
+details.paste textarea{width:100%;min-height:120px;border-radius:10px;padding:10px;background:#fff;color:#16181c;margin-top:8px;font-size:16px}
+main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 80px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:40px}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+#progress:empty{display:none}
+#progress{margin:24px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#progress ol{margin:0;padding-left:20px}#progress li{margin:4px 0;color:var(--mute)}
+#progress li.now{color:var(--ink);font-weight:600}#progress li.done{color:var(--ok)}
+.err{color:var(--red);font-weight:500}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin:22px 0 0}
+.crumbs button{border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);cursor:pointer;padding:6px 2px;max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumbs em{font-style:normal;background:var(--hl);color:var(--ink);padding:1px 6px;border-radius:4px}
+article{font-family:"Source Serif 4",Georgia,serif;font-size:17px}
+.kicker{font:500 13px/1.4 "IBM Plex Sans",sans-serif;color:var(--mute);margin:18px 0 6px}
+.kicker a{color:var(--mute)}
+article h2.title{font:700 clamp(30px,4.4vw,48px)/1.06 "Source Serif 4",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.authors{font:15px "IBM Plex Sans",sans-serif;color:var(--mute);margin:0 0 14px}
+.badge{display:inline-flex;gap:8px;align-items:center;font:500 13px/1.35 "IBM Plex Sans",sans-serif;padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);margin:0 6px 6px 0}
+.badge.exact{border-color:var(--ok);color:var(--ok)}.badge.text{border-color:#c98a1b;color:light-dark(#8a5a00,#ffc46b)}
+.tldr{font-size:clamp(20px,2.4vw,24px);line-height:1.35;margin:18px 0 6px;padding-left:16px;border-left:4px solid var(--red)}
+.bridge{background:var(--card);border-radius:12px;padding:14px 16px;margin:16px 0;font-size:16px}
+.bridge b{font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:var(--red);display:block;margin-bottom:4px}
+article .sec{margin-top:30px;scroll-margin-top:62px}
+article .sec>summary{display:flex;align-items:flex-start;gap:12px;cursor:pointer;list-style:none;border-radius:8px}
+article .sec>summary::-webkit-details-marker{display:none}
+article .sec>summary .st{flex:1}
+article .sec>summary .chev{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);margin-top:2px;position:relative}
+article .sec>summary .chev::after{content:"";position:absolute;left:10px;top:8px;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .15s}
+article .sec:not([open])>summary .chev::after{transform:rotate(-45deg);left:9px;top:10px}
+article .sec:not([open])>summary h4{margin-bottom:0;color:var(--mute)}
+article .sec>summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav.toc{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:6px;background:var(--bg);border-bottom:1px solid var(--line);margin:22px calc(-1*max(5vw,16px)) 0;padding:6px max(5vw,16px)}
+@media(min-width:961px){nav.toc{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+.tocrow{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.tocrow::-webkit-scrollbar{display:none}
+nav.toc button{flex:none;border:0;background:none;font:500 14px "IBM Plex Sans",sans-serif;color:var(--mute);padding:8px 11px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
+nav.toc .tocrow button.on{background:var(--ink);color:var(--bg)}
+nav.toc .tocrow button.folded:not(.on){opacity:.6}
+nav.toc button.all{border:1px solid var(--line);color:var(--ink);font-size:13px}
+@media(prefers-reduced-motion:reduce){article .sec>summary .chev::after{transition:none}}
+article h3{font:600 13px/1.3 "IBM Plex Sans",sans-serif;color:var(--red);margin:0 0 4px}
+article h4{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 12px;text-wrap:balance}
+article p{margin:0 0 10px;max-width:68ch}
+article ul{margin:0;padding-left:20px;max-width:68ch}article li{margin:0 0 8px}
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.card .lab{font:600 12px/1.3 "IBM Plex Sans",sans-serif;color:var(--mute);display:block;margin:8px 0 2px}
+.card .lab:first-child{margin-top:0}
+ol.protocol{list-style:none;margin:0;padding:0;counter-reset:s;max-width:72ch}
+ol.protocol li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px;padding:12px 0;border-top:1px solid var(--line);margin:0}
+ol.protocol li::before{content:counter(s);font:600 15px/1.6 "IBM Plex Sans",sans-serif;color:var(--red)}
+ol.protocol b{font:600 13px/1.5 "IBM Plex Sans",sans-serif;display:block}
+.eq .math.disp{display:block;overflow-x:auto;padding:10px 0;font-size:110%}
+table.sym,table.data{border-collapse:collapse;width:100%;font:15px/1.45 "IBM Plex Sans",sans-serif;margin-top:8px}
+table.sym td,table.data td,table.data th{border-top:1px solid var(--line);padding:7px 8px;vertical-align:top;text-align:left}
+table.sym td:first-child{width:7em;white-space:nowrap}
+table.data th{font-weight:600;background:var(--card)}
+table.data td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.snap{margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.snap img{display:block;width:100%;height:auto}
+.snapcap{font:12px "IBM Plex Sans",sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:8px;padding:6px 8px;background:var(--card);flex-wrap:wrap}
+.snapcap button{border:0;background:none;color:var(--red);cursor:pointer;padding:0;font:inherit}
+.note{font:13px/1.45 "IBM Plex Sans",sans-serif;color:var(--mute)}
+.math svg{max-width:100%}
+.term{all:unset;cursor:pointer;background:linear-gradient(transparent 52%,var(--hl) 52%);border-radius:2px;padding:0 1px}
+.term:hover{background:var(--hl)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .term{background:var(--hl);padding:6px 10px;border-radius:999px;font:500 14px "IBM Plex Sans",sans-serif;min-height:32px;display:inline-flex;align-items:center}
+.ask{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ask input{flex:1 1 260px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.answer{margin-top:12px;font-size:16px;white-space:pre-wrap}
+aside#margin{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;margin-top:24px;border-left:1px solid var(--line);padding:6px 0 20px 22px}
+.sheethead small{font-size:12px;color:var(--mute)}
+#closeSheet{display:none}
+.sheethead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sheethead small{flex:1 1 8em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheetBack{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--red);font-weight:600}
+#sheetNotes{white-space:nowrap}
+.notes .nh{font:600 13px "IBM Plex Sans",sans-serif;color:var(--red);margin:14px 0 6px}
+.chatitem{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;margin:0 0 8px;cursor:pointer;font:inherit;color:inherit}
+.chatitem:hover{border-color:var(--mute)}
+.chatitem .cq{display:block;font:15px/1.45 "Source Serif 4",Georgia,serif}
+.chatitem .cm{display:block;font:13px/1.4 "IBM Plex Sans",sans-serif;color:var(--mute);margin-top:4px}
+.delrow{margin-top:14px;font-size:13px;color:var(--mute)}
+.linkbtn{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+
+aside h3{font:700 26px/1.1 "Source Serif 4",Georgia,serif;margin:6px 0 12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px 6px;cursor:pointer;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.explain{font:17px/1.55 "Source Serif 4",Georgia,serif;min-height:3em}
+.meaning{font-size:15px;margin:12px 0;padding:10px 12px;background:var(--card);border-radius:10px}
+.origin{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.origin h5{font:600 13px "IBM Plex Sans",sans-serif;color:var(--red);margin:0 0 8px}
+.cand{padding:10px 0;border-bottom:1px solid var(--line)}
+.cand b{font:600 15px/1.35 "Source Serif 4",Georgia,serif;display:block}
+.cand .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.empty{color:var(--mute);font-size:15px}
+.empty ol{padding-left:18px}
+#scrim{display:none}
+.brand{align-items:center}
+.brand .mark{width:34px;height:34px;flex:none;align-self:center}
+.syncbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;padding:10px 12px;border:1px solid #c98a1b;border-radius:10px;background:light-dark(#fff7e6,#2a2210);font-size:14px}
+.syncbar[hidden]{display:none}
+.syncbar .sm{flex:1 1 16em}
+
+p.zoom{font:14px/1.45 "IBM Plex Sans",sans-serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+@media(max-width:960px){
+ aside#margin{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:78vh;margin:0;border:0;border-radius:18px 18px 0 0;background:var(--bg);box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:10px 18px 28px;transform:translateY(105%);transition:transform .25s ease;z-index:20}
+ aside#margin.open{transform:none}
+ #closeSheet{display:inline-flex}
+ #scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:19}
+}
+#selBar{position:fixed;z-index:40;display:flex;gap:2px;background:var(--ink);border-radius:999px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 16px)}
+#selBar[hidden]{display:none}
+#selBar button{border:0;background:none;color:var(--bg);font:600 14px "IBM Plex Sans",sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw;touch-action:manipulation}
+#selBar button:first-child{background:var(--red);color:#fff}
+blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--hl);background:var(--card);border-radius:0 8px 8px 0;font:15px/1.5 "Source Serif 4",Georgia,serif;max-height:9em;overflow:auto}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.qa{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.qq{font:600 14px "IBM Plex Sans",sans-serif;color:var(--red);margin:0 0 4px}
+.view[hidden],.intake[hidden]{display:none}
+.tree ul{list-style:none;margin:0;padding-left:18px;border-left:2px solid var(--line)}
+.tree>ul{border:0;padding:0}
+.tree li{margin:8px 0}
+.tree button{all:unset;cursor:pointer;font:600 16px/1.3 "Source Serif 4",Georgia,serif}
+.tree button.cur{color:var(--red)}
+.tree small{display:block;font-size:13px;color:var(--mute)}
+.nbsec{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--bg)}
+.nbsec>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;font:700 22px/1.2 "Source Serif 4",Georgia,serif}
+.nbsec>summary::-webkit-details-marker{display:none}
+.nbsec>summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:4px}
+.nbsec[open]>summary::before{transform:rotate(45deg)}
+.nbsec .count{font:600 13px "IBM Plex Sans",sans-serif;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.nbsec .count:empty{display:none}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 10px;font-size:14px;color:var(--mute)}
+.pbar select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 6px;font-size:16px}
+.pbar .info{margin-left:auto}
+.rows{border-top:1px solid var(--line)}
+.nbrow{border-bottom:1px solid var(--line)}
+.nbrow>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 16px;cursor:pointer;list-style:none;min-height:44px}
+.nbrow>summary::-webkit-details-marker{display:none}
+.nbrow>summary .name{font:600 17px/1.35 "Source Serif 4",Georgia,serif;flex:1 1 14em}
+.nbrow>summary .meta{font-size:13px;color:var(--mute)}
+.nbrow[open]>summary{background:var(--card)}
+.nbbody{padding:6px 16px 14px}
+.nbbody .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rows .empty{padding:14px 16px;margin:0}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:12px}
+.pager:empty{display:none}
+.pager button{min-width:40px;min-height:40px;border:1px solid transparent;border-radius:8px;background:none;cursor:pointer;font:500 15px "IBM Plex Sans",sans-serif;color:var(--red)}
+.pager button:hover:not(:disabled){border-color:var(--line)}
+.pager button[aria-current=page]{background:var(--red);color:#fff;cursor:default}
+.pager button.nav:disabled{color:var(--mute);opacity:.5;cursor:default}
+.pager .gap{align-self:center;color:var(--mute);padding:0 2px}
+.nb{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.nb .card h5{font:700 18px "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0 14px}
+.toolbar input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.toolbar select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}aside#margin{transition:none}}
+@media(max-width:600px){table.data{font-size:13px}.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="bar">
+  <div class="brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#f3f1ec"/><rect x="14" y="22" width="58" height="4" rx="2" fill="#cfc9bd"/><rect x="12" y="41" width="76" height="17" rx="3" fill="#ffe98a"/><rect x="14" y="75" width="46" height="4" rx="2" fill="#cfc9bd"/><circle cx="54" cy="49" r="19" fill="none" stroke="#16181c" stroke-width="5"/><line x1="68" y1="63" x2="81" y2="76" stroke="#b31b1b" stroke-width="7" stroke-linecap="round"/></svg><b>Paper Lens</b><span>read papers like a researcher</span></div>
+  <div class="tabs" role="tablist">
+   <button role="tab" data-tab="reader" aria-selected="true">Reader</button>
+   <button role="tab" data-tab="trail" aria-selected="false">Trail</button>
+   <button role="tab" data-tab="notebook" aria-selected="false">Notebook</button>
+  </div>
+ </div>
+ <div class="intake">
+  <h1>Paste a paper. Tap any word you don't know.</h1>
+  <form class="go" id="go">
+   <input id="q" type="text" inputmode="url" autocomplete="off" placeholder="arXiv link, ID, or a topic to search" aria-label="arXiv link, ID or topic">
+   <button class="btn primary" type="submit">Read paper</button>
+  </form>
+  <div class="alt">
+   <label class="btn small" for="pdfIn">Upload PDF for exact figures, tables &amp; equations</label>
+   <input id="pdfIn" type="file" accept="application/pdf,.pdf">
+   <span id="altNote"></span>
+  </div>
+  <details class="paste"><summary>Or paste the paper's text</summary>
+   <textarea id="pasteText" placeholder="Paste the full text of a paper"></textarea>
+   <button class="btn small" id="pasteGo" type="button" style="margin-top:8px;background:transparent;color:inherit;border-color:#444851">Read pasted text</button>
+  </details>
+  <div class="status" id="status"></div>
+ </div>
+</header>
+
+<div class="view" id="v-reader">
+<main>
+ <div>
+  <div class="syncbar" hidden></div>
+  <div id="progress"></div>
+  <nav class="crumbs" id="crumbs" aria-label="Research trail"></nav>
+  <article id="paper"></article>
+ </div>
+ <aside id="margin" aria-label="Margin note">
+  <div class="sheethead"><button class="btn small" id="sheetBack" type="button" hidden>‹ Back</button><small id="sheetFrom">Margin note</small><button class="btn small" id="sheetNotes" type="button">Your notes</button><button class="btn small" id="closeSheet" type="button">Close</button></div>
+  <div id="sheet"><div class="empty"><h3>Margin notes</h3><ol><li>Tap a <span class="term" style="cursor:default">highlighted term</span> for a plain explanation and the paper it came from.</li><li>Select any other words and tap <b>Explain</b>.</li><li>Tap <b>Dive in</b> to read the source paper the same way. Your path is saved under Trail.</li></ol></div></div>
+ </aside>
+</main>
+</div>
+
+<div class="view" id="v-trail" hidden>
+<main style="display:block">
+ <div class="toolbar"><h2 class="serif" style="margin:0;flex:1 1 auto;font-size:28px">Research trail</h2>
+  <label class="note" for="depthSel">Stop me after</label>
+  <select id="depthSel"><option value="2">2 levels</option><option value="3">3 levels</option><option value="4">4 levels</option><option value="6">6 levels</option><option value="99">No limit</option></select>
+ </div>
+ <p class="note">Every paper you open, and every term you dove through to get there. Tap one to return to it.</p>
+ <div class="tree" id="tree"></div>
+</main>
+</div>
+
+<div class="view" id="v-notebook" hidden>
+<main style="display:block">
+ <div class="toolbar"><h2 class="serif" style="margin:0;flex:1 1 auto;font-size:28px">Notebook</h2>
+  <input id="nbSearch" type="search" placeholder="Search terms and papers" aria-label="Search notebook">
+  <button class="btn" id="nbCopy" type="button">Copy as Markdown</button>
+  <button class="btn" id="nbBackup" type="button">Back up</button>
+  <label class="btn" for="nbRestoreIn" style="display:inline-flex;align-items:center">Restore</label><input id="nbRestoreIn" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0">
+ </div>
+ <div class="syncbar" hidden></div>
+ <p class="note" id="nbSync"></p>
+ <p class="note" id="nbRestoreOut" aria-live="polite"></p>
+ <details class="nbsec" id="nb_terms">
+  <summary><span class="t">Terms you've learned</span><span class="count" id="nb_terms_count"></span></summary>
+  <div class="pbar"><label for="nb_terms_size">Show</label><select id="nb_terms_size"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="50">50</option></select><span>per page</span><span class="note info" id="nb_terms_info"></span></div>
+  <div class="rows" id="nb_terms_rows"></div>
+  <nav class="pager" id="nb_terms_pager" aria-label="Terms you've learned pages"></nav>
+ </details>
+ <details class="nbsec" id="nb_papers">
+  <summary><span class="t">Papers read</span><span class="count" id="nb_papers_count"></span></summary>
+  <div class="pbar"><label for="nb_papers_size">Show</label><select id="nb_papers_size"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="50">50</option></select><span>per page</span><span class="note info" id="nb_papers_info"></span></div>
+  <div class="rows" id="nb_papers_rows"></div>
+  <nav class="pager" id="nb_papers_pager" aria-label="Papers read pages"></nav>
+ </details>
+</main>
+</div>
+
+<div id="scrim"></div>
+<div id="selBar" hidden role="toolbar" aria-label="Highlighted text"><button id="selExplain" type="button">Explain</button><button id="selAsk" type="button">Ask about it</button></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const h=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=String(txt);return e;};
+const AX='alphaXiv';
+const SEARCH_TOOLS=['discover_papers','full_text_papers_search','agentic_paper_retrieval','embedding_similarity_search'];
+const LEVELS={eli5:'a curious 5-year-old: one everyday analogy, no jargon at all',more:'a 5-year-old, using a different analogy from the usual one',student:'a first-year undergraduate: intuition first, then a tiny concrete example with numbers',expert:'a researcher new to this subfield: formal definition, how it is computed, and how this paper uses or changes it'};
+const S={sample:null,mcp:null,db:null,uid:null,ax:'checking',nodes:{},cur:null,maxDepth:3,terms:{},src:{},pdf:{},zoom:{},cache:{},termRe:null,mj:false,pending:new Set(),sheetTerm:null,level:'eli5'};
+const LS={get(k,d){try{const v=localStorage.getItem('pl:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pl:'+k,JSON.stringify(v))}catch(e){}}};
+S.maxDepth=LS.get('depth',3);
+
+/* ---------- sample paper so the tool opens mid-use ---------- */
+const SAMPLE={id:'sample-1706.03762',kind:'paper',arxiv:'1706.03762',fidelity:'sample',depth:0,parent:null,via:null,ts:0,bd:{
+title:'Attention Is All You Need',authors:'Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin',year:'2017',field:'Machine translation · NeurIPS 2017',
+tldr:'A translation model built only from attention, with no recurrence or convolution, trains much faster and translates better than the previous best systems.',
+question:'Can a sequence model that relies entirely on attention, with no recurrent or convolutional layers, match or beat existing translation systems while being cheaper to train?',
+hypothesis:'Because self-attention links every word to every other word in a single step and runs in parallel, removing recurrence should improve both translation quality (BLEU) and training cost.',
+background:['Translation models of the time were encoder-decoder networks: one part reads the source sentence, the other writes the translation word by word.','Most used a recurrent neural network, which processes words one at a time, so training cannot be spread across many steps in parallel.','Since 2014, attention had been added on top of those networks so the decoder could look back at the most relevant source words.','Translation quality is scored with BLEU, which counts how many word sequences overlap with human reference translations.'],
+design:[
+{choice:'Test on two standard WMT 2014 benchmarks: English→German and English→French',why:'Lets them compare directly against numbers earlier systems published on exactly the same data and metric.',instead_of:'A new dataset would make the comparison impossible.'},
+{choice:'Report training cost in FLOPs and GPU time next to BLEU',why:'The claim is "better and cheaper", so cost has to be measured, not just quality.',instead_of:'Quality alone would hide whether the speed-up is real.'},
+{choice:'An ablation study that changes one part of the base model at a time: number of heads, key size, depth, width, dropout',why:'Shows which components actually matter and rules out that the gain comes from one lucky setting.',instead_of:'Reporting only the final model would not explain why it works.'},
+{choice:'Swap their sinusoidal positional encoding for learned position vectors',why:'Checks whether the hand-designed position signal is needed; the two scored nearly the same.',instead_of:''},
+{choice:'Also train on English constituency parsing',why:'Tests whether the architecture generalises to a structured task with little training data.',instead_of:'Translation-only results could be specific to translation.'}],
+protocol:[
+{label:'Data',what:'WMT 2014 English–German: about 4.5M sentence pairs, byte-pair encoding with a shared vocabulary of about 37,000 tokens. WMT 2014 English–French: 36M sentence pairs with a 32,000 word-piece vocabulary.'},
+{label:'Model',what:'Encoder and decoder each stack $N=6$ identical layers. Base model: $d_{model}=512$, 8 heads, inner feed-forward size 2048. Big model: $d_{model}=1024$, 16 heads, feed-forward size 4096.'},
+{label:'Training',what:'Adam optimizer with $\\beta_1=0.9$, $\\beta_2=0.98$, $\\epsilon=10^{-9}$; learning rate warmed up over 4,000 steps, then decayed. Batches of about 25,000 source and 25,000 target tokens.'},
+{label:'Regularisation',what:'Residual dropout of 0.1 for the base model, and label smoothing with $\\epsilon_{ls}=0.1$.'},
+{label:'Compute',what:'One machine with 8 NVIDIA P100 GPUs. Base: 100,000 steps, about 12 hours. Big: 300,000 steps, about 3.5 days.'},
+{label:'Decoding',what:'Beam search with beam size 4 and length penalty $\\alpha=0.6$; weights averaged over the last 5 checkpoints (base) or 20 (big).'},
+{label:'Baselines',what:'Published results for ByteNet, GNMT + RL, ConvS2S, MoE and their ensembles on the same test sets.'},
+{label:'Metrics',what:'BLEU on newstest2014; training cost estimated in floating-point operations.'},
+{label:'Ablations',what:'Variants of the base model scored on the English–German development set, newstest2013.'}],
+equations:[
+{id:'Eq. 1',page:4,latex:'\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right)V',says:'Each word scores every other word by how well its query matches their key, a softmax turns the scores into weights that add up to 1, and the output is the weighted average of their values.',symbols:[{sym:'Q',meaning:'queries: what each word is looking for'},{sym:'K',meaning:'keys: what each word offers to be matched on'},{sym:'V',meaning:'values: the information each word passes along'},{sym:'d_k',meaning:'length of each key vector; dividing by its square root keeps scores from getting too large'}]},
+{id:'Multi-head attention (Sec. 3.2.2)',page:5,latex:'\\mathrm{MultiHead}(Q,K,V)=\\mathrm{Concat}(\\mathrm{head}_1,\\dots,\\mathrm{head}_h)W^{O},\\quad \\mathrm{head}_i=\\mathrm{Attention}(QW_i^{Q},KW_i^{K},VW_i^{V})',says:'Run several attention operations side by side, each with its own learned projections, then join their outputs, so different heads can track different kinds of relationships.',symbols:[{sym:'h',meaning:'number of heads (8 in the base model)'},{sym:'W_i^{Q},W_i^{K},W_i^{V}',meaning:'learned matrices that give head $i$ its own view of the words'},{sym:'W^{O}',meaning:'learned matrix that mixes the joined heads back together'}]},
+{id:'Positional encoding (Sec. 3.5)',page:6,latex:'PE_{(pos,2i)}=\\sin\\!\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right),\\qquad PE_{(pos,2i+1)}=\\cos\\!\\left(\\frac{pos}{10000^{2i/d_{model}}}\\right)',says:'Each position in the sentence gets a unique pattern of sine and cosine waves, added to the word vector so the model knows word order.',symbols:[{sym:'pos',meaning:'position of the word in the sentence'},{sym:'i',meaning:'which dimension of the vector'},{sym:'d_{model}',meaning:'size of every word vector (512 in the base model)'}]}],
+visuals:[
+{id:'Figure 1',kind:'figure',page:3,caption:'The Transformer model architecture',shows:'The encoder stack (left) and the decoder stack (right), built from attention and feed-forward blocks.',how_to_read:'Data flows from bottom to top. "N×" means the block is repeated 6 times. Each "Add & Norm" box is a residual connection followed by layer normalization.',why:'It defines exactly what is being tested: every experiment varies parts of this diagram.'},
+{id:'Table 1',kind:'table',page:6,caption:'Cost of different layer types',shows:'How self-attention compares with recurrent and convolutional layers.',how_to_read:'$n$ is sentence length, $d$ the vector size, $k$ the kernel size. Lower is better in every column; "Sequential operations" is what limits parallel training.',why:'This is the theoretical argument for dropping recurrence, made before any experiment is run.',table:{columns:['Layer type','Complexity per layer','Sequential operations','Maximum path length'],rows:[['Self-Attention','$O(n^2\\cdot d)$','$O(1)$','$O(1)$'],['Recurrent','$O(n\\cdot d^2)$','$O(n)$','$O(n)$'],['Convolutional','$O(k\\cdot n\\cdot d^2)$','$O(1)$','$O(\\log_k(n))$'],['Self-Attention (restricted)','$O(r\\cdot n\\cdot d)$','$O(1)$','$O(n/r)$']]}},
+{id:'Table 2',kind:'table',page:8,caption:'BLEU on newstest2014 (selected rows)',shows:'Translation quality of the Transformer against earlier single models.',how_to_read:'Higher BLEU is better. Compare the bottom two rows with everything above them.',why:'The main evidence for the quality claim.',table:{columns:['Model','EN-DE BLEU','EN-FR BLEU'],rows:[['ByteNet','23.75','–'],['GNMT + RL','24.6','39.92'],['ConvS2S','25.16','40.46'],['MoE','26.03','40.56'],['Transformer (base)','27.3','38.1'],['Transformer (big)','28.4','41.8']]}}],
+results:['The big model reaches 28.4 BLEU on English→German, more than 2 BLEU above the best earlier results, ensembles included.','On English→French the big model scores 41.8 BLEU, a new single-model best, for a fraction of the training cost of earlier systems.','Even the base model, trained for 12 hours, beats every previously published model and ensemble on English→German.','In the ablation study, a single head is 0.9 BLEU worse than the best setting and too many heads also hurts; bigger models and dropout help; learned positions score about the same as sinusoidal ones.','On constituency parsing it reaches 91.3 F1 trained on the WSJ data alone and 92.7 semi-supervised, competitive with specialised parsers.'],
+limits:['Self-attention cost grows with the square of sentence length, $O(n^2)$, a problem for very long inputs; restricted attention is only sketched.','Only translation and one parsing task are tested; images, audio and other inputs are left for future work.','Many tuned choices change at once (warm-up, label smoothing, checkpoint averaging), so not every improvement is isolated.','The attention visualisations in the appendix are suggestive, not a rigorous account of what the model learned.'],
+terms:[
+{term:'encoder-decoder',eli5:'Like two friends playing telephone across languages: one listens and squeezes the sentence into notes, the other reads the notes and says it in the new language.',meaning:'An architecture where one network reads the input sequence and a second network generates the output sequence.',origin:{title:'Sequence to Sequence Learning with Neural Networks',authors:'Sutskever, Vinyals, Le',year:'2014',arxiv:'1409.3215',basis:'cited in this paper'}},
+{term:'recurrent neural network',eli5:'Reading a book one word at a time while keeping a running memory in your head. You can never skip ahead.',meaning:'A network that processes a sequence step by step, carrying a hidden state from each step to the next.',origin:{title:'Long Short-Term Memory',authors:'Hochreiter, Schmidhuber',year:'1997',arxiv:'',basis:'cited in this paper'}},
+{term:'self-attention',eli5:'Every word in a sentence looks at all the other words to work out what it means, like "it" checking whether it means the dog or the ball.',meaning:'Attention where the queries, keys and values all come from the same sequence.',origin:{title:'Long Short-Term Memory-Networks for Machine Reading',authors:'Cheng, Dong, Lapata',year:'2016',arxiv:'1601.06733',basis:'cited in this paper'}},
+{term:'attention',eli5:'When you answer a question about a story, you look back at the few sentences that matter instead of rereading everything equally.',meaning:'A weighted average over inputs, where each weight comes from how relevant that input is to the current query.',origin:{title:'Neural Machine Translation by Jointly Learning to Align and Translate',authors:'Bahdanau, Cho, Bengio',year:'2014',arxiv:'1409.0473',basis:'cited in this paper'}},
+{term:'BLEU',eli5:'A score for how many word chunks a robot translation shares with a human one. More matching chunks, higher score.',meaning:'Overlap of n-grams (runs of 1–4 words) with reference translations, with a penalty for short outputs, reported from 0 to 100.',origin:{title:'BLEU: a Method for Automatic Evaluation of Machine Translation',authors:'Papineni, Roukos, Ward, Zhu',year:'2002',arxiv:'',basis:'from memory'}},
+{term:'byte-pair encoding',eli5:'Instead of a dictionary of whole words, you build words out of common Lego pieces like "un", "break" and "able", so even brand-new words can be built.',meaning:'Splitting text into frequent sub-word units learned from the data, giving a fixed-size vocabulary.',origin:{title:'Neural Machine Translation of Rare Words with Subword Units',authors:'Sennrich, Haddow, Birch',year:'2015',arxiv:'1508.07909',basis:'from memory'}},
+{term:'ablation',eli5:'Taking one Lego piece out of a tower at a time to see which ones keep it standing.',meaning:'Removing or changing one component while holding the rest fixed, to measure what that component contributes.',origin:{title:'',authors:'',year:'',arxiv:'',basis:''}},
+{term:'positional encoding',eli5:'Giving every word a seat number, because otherwise the model sees the sentence as a jumbled bag of words.',meaning:'A vector added to each word embedding that encodes its position in the sequence.',origin:{title:'Convolutional Sequence to Sequence Learning',authors:'Gehring, Auli, Grangier, Yarats, Dauphin',year:'2017',arxiv:'1705.03122',basis:'cited in this paper'}},
+{term:'label smoothing',eli5:'Telling a student "the answer is probably B" instead of "it is B, 100%", so they do not become overconfident.',meaning:'Training against a target that puts most probability on the right answer and spreads a little over all the others.',origin:{title:'Rethinking the Inception Architecture for Computer Vision',authors:'Szegedy et al.',year:'2015',arxiv:'1512.00567',basis:'cited in this paper'}},
+{term:'Adam optimizer',eli5:'A clever way to walk downhill in fog: take bigger steps where the slope is steady and smaller ones where the ground is bumpy.',meaning:'Gradient descent that adapts each parameter\'s step size using running averages of its gradients and squared gradients.',origin:{title:'Adam: A Method for Stochastic Optimization',authors:'Kingma, Ba',year:'2014',arxiv:'1412.6980',basis:'cited in this paper'}},
+{term:'beam search',eli5:'Instead of betting on the single best next word, keep the 4 best half-finished sentences going and pick the best finished one at the end.',meaning:'Decoding that keeps the top-k partial outputs at each step rather than only the single most likely one.',origin:{title:'',authors:'',year:'',arxiv:'',basis:''}},
+{term:'residual connection',eli5:'A shortcut that lets the original message skip past a step, so nothing important gets lost along the way.',meaning:'Adding a layer\'s input to its output, $x + f(x)$, which makes deep networks easier to train.',origin:{title:'Deep Residual Learning for Image Recognition',authors:'He, Zhang, Ren, Sun',year:'2015',arxiv:'1512.03385',basis:'cited in this paper'}},
+{term:'layer normalization',eli5:'Before passing notes on, everyone rescales their numbers to the same range so no single loud number drowns out the rest.',meaning:'Rescaling the activations of each example to zero mean and unit variance across its features.',origin:{title:'Layer Normalization',authors:'Ba, Kiros, Hinton',year:'2016',arxiv:'1607.06450',basis:'cited in this paper'}},
+{term:'softmax',eli5:'Turns a list of scores into percentages that add up to 100%, giving most of it to the biggest score.',meaning:'$\\mathrm{softmax}(z)_i = e^{z_i}/\\sum_j e^{z_j}$, which turns arbitrary scores into a probability distribution.',origin:{title:'',authors:'',year:'',arxiv:'',basis:''}},
+{term:'FLOPs',eli5:'Counting how many tiny sums the computer had to do: a way to measure how much work training took.',meaning:'Floating-point operations, used here to estimate total training cost.',origin:{title:'',authors:'',year:'',arxiv:'',basis:''}},
+{term:'constituency parsing',eli5:'Diagramming a sentence into nested chunks, like noun phrase and verb phrase, as in grammar class.',meaning:'Predicting the phrase-structure tree of a sentence.',origin:{title:'Grammar as a Foreign Language',authors:'Vinyals, Kaiser, Koo, Petrov, Sutskever, Hinton',year:'2014',arxiv:'1412.7449',basis:'cited in this paper'}},
+{term:'dropout',eli5:'Randomly benching some players at each practice so the team never relies on one star.',meaning:'Randomly zeroing a fraction of activations during training to reduce overfitting.',origin:{title:'Dropout: A Simple Way to Prevent Neural Networks from Overfitting',authors:'Srivastava, Hinton, Krizhevsky, Sutskever, Salakhutdinov',year:'2014',arxiv:'',basis:'cited in this paper'}}]}};
+S.nodes[SAMPLE.id]=SAMPLE;
+
+/* ---------- small utils ---------- */
+const termKey=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/(es|s)$/,'');
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const safeId=id=>{let s=String(id).replace(/[^A-Za-z0-9_\-.~:@+]/g,'_').slice(0,180);return /^\.+$/.test(s)?'x'+s:s};
+const ARX=/(?:arxiv\.org\/(?:abs|pdf|html|src)\/|alphaxiv\.org\/(?:abs|overview)\/|arxiv:\s*)?(\d{4}\.\d{4,5}|[a-z\-]+(?:\.[A-Z]{2})?\/\d{7})(v\d+)?/i;
+const parseArxiv=s=>{const m=String(s||'').trim().match(ARX);return m?m[1]:null};
+const absUrl=id=>'https://arxiv.org/abs/'+id;
+const shortT=(t,n=40)=>{t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t};
+function link(href,text){const a=h('a',null,text);if(/^https:\/\//.test(href)){a.href=href;a.target='_blank';a.rel='noopener'}return a}
+function errText(e){
+ const c=e&&e.code;
+ if(c==='not_granted'||c==='capability_disabled')return 'Claude is not available on this page view. Open it in the Claude app or claude.ai and allow it when asked.';
+ if(c==='rate_limited')return 'You have hit a usage limit for now. Try again in a little while.';
+ if(c==='prompt_too_large')return 'This paper is too long to send in one go, even after condensing it.';
+ if(c==='invalid_json'||c==='bad_json')return 'Claude\'s answer came back in the wrong format. Try again.';
+ if(c==='image_rejected')return 'Claude could not take one of the figure images.';
+ if(c==='images_unavailable')return 'Images are not available in this view, so figures were read from their captions only.';
+ if(c==='refused')return 'Claude declined to answer this one.';
+ if(c==='empty_completion'||c==='upstream_error')return 'Claude did not answer. Try again in a moment.';
+ if(c==='server_not_connected'){S.ax='missing';renderStatus();return 'alphaXiv is not connected. Add it in Claude → Settings → Connectors (free account), or upload the PDF instead.'}
+ if(c==='needs_reauth'){S.ax='reauth';renderStatus();return 'alphaXiv needs you to sign in again: Claude → Settings → Connectors.'}
+ if(c==='not_in_manifest')return 'alphaXiv access was turned off for this page. Allow it from the page\'s connector prompt, or upload the PDF.';
+ if(c==='approval_required')return 'This needs your approval. Tap the button again and allow it when Claude asks.';
+ if(c==='selection_required')return 'You have more than one alphaXiv connector. Choose one when Claude asks.';
+ if(c==='blocked_by_policy')return 'Your organization blocks this connector.';
+ if(c==='server_unavailable')return 'alphaXiv did not answer in time. Try again in a moment.';
+ if(c==='tool_error')return 'alphaXiv could not do that: '+shortT(e.message||'',160);
+ if(e instanceof Error)return 'Something went wrong inside Paper Lens. Try again; if it keeps happening, reload the page.';
+ return (e&&e.message)?shortT(e.message,200):'Something went wrong. Try again.';
+}
+
+/* ---------- maths rendering ---------- */
+const MATH=/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+function typeset(s){
+ if(S.mj&&window.MathJax&&MathJax.tex2svg){try{const n=MathJax.tex2svg(s.dataset.tex,{display:s.dataset.d==='1'});s.textContent='';s.appendChild(n);S.pending.delete(s);return}catch(e){}}
+ s.textContent=s.dataset.d==='1'?s.dataset.tex:'$'+s.dataset.tex+'$';S.pending.add(s);
+}
+function mathNode(tex,display){const s=h('span',display?'math disp':'math');s.dataset.tex=tex;s.dataset.d=display?'1':'';typeset(s);return s}
+function addText(el,t){
+ const re=S.termRe;if(!re){el.append(t);return}
+ re.lastIndex=0;let i=0,m;
+ while((m=re.exec(t))){if(m.index>i)el.append(t.slice(i,m.index));const b=h('button','term',m[0]);b.type='button';b.dataset.term=m[0];el.appendChild(b);i=re.lastIndex}
+ if(i<t.length)el.append(t.slice(i));
+}
+function rich(el,text,plain){
+ text=String(text??'');MATH.lastIndex=0;let i=0,m;
+ const put=plain?(t=>el.append(t)):(t=>addText(el,t));
+ while((m=MATH.exec(text))){if(m.index>i)put(text.slice(i,m.index));el.appendChild(mathNode(m[1]!=null?m[1]:m[2],m[1]!=null));i=MATH.lastIndex}
+ if(i<text.length)put(text.slice(i));return el;
+}
+const R=(tag,cls,text)=>rich(h(tag,cls),text);
+(function waitMJ(n){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(()=>{try{document.head.appendChild(MathJax.svgStylesheet())}catch(e){}S.mj=true;[...S.pending].forEach(typeset)})}else if(n<80)setTimeout(()=>waitMJ(n+1),250)})(0);
+
+function buildTermRe(node){
+ const list=[...new Set([...(node?.bd?.terms||[]).map(t=>t.term)].filter(t=>t&&t.length>1))].sort((a,b)=>b.length-a.length);
+ S.termRe=list.length?new RegExp('(?<![A-Za-z0-9])(?:'+list.map(esc).join('|')+')(?:e?s)?(?![A-Za-z0-9])','gi'):null;
+}
+function findTerm(surface){
+ const k=termKey(surface);const node=S.nodes[S.cur];
+ return (node?.bd?.terms||[]).find(t=>termKey(t.term)===k)||S.terms[safeId(k)]||null;
+}
+
+/* ---------- storage: your account first, this browser as a fallback, with a visible sync state ---------- */
+function labColl(c){return S.db&&S.uid?S.db.doc('data/users/'+S.uid+'/lab').collection(c):null}
+const SYNC={pending:LS.get('pending',{}),issue:LS.get('syncIssue',null)};
+function localSave(c,key,body){const all=LS.get(c,{});all[key]=body;LS.set(c,all)}
+function setIssue(code){SYNC.issue=code?{code,at:Date.now()}:null;LS.set('syncIssue',SYNC.issue);LS.set('pending',SYNC.pending);renderSync()}
+async function persist(c,id,body){
+ const key=safeId(id),ref=labColl(c);body._saved=Date.now();
+ if(!ref){localSave(c,key,body);return}
+ const size=bytes(JSON.stringify(body));
+ if(size>250000){localSave(c,key,body);SYNC.pending[c+'/'+key]=1;setIssue('too_large');return}
+ try{await ref.doc(key).set(body);if(SYNC.pending[c+'/'+key]){delete SYNC.pending[c+'/'+key];const all=LS.get(c,{});delete all[key];LS.set(c,all)}
+  if(!Object.keys(SYNC.pending).length&&SYNC.issue)setIssue(null)}
+ catch(e){localSave(c,key,body);SYNC.pending[c+'/'+key]=1;setIssue((e&&e.code)||'unavailable')}
+}
+let retrying=false;
+async function retryPending(){
+ if(retrying||!S.db||!S.uid)return;retrying=true;
+ for(const pk of Object.keys(SYNC.pending)){const [c,key]=pk.split('/');const body=LS.get(c,{})[key];if(!body){delete SYNC.pending[pk];continue}
+  if(bytes(JSON.stringify(body))>250000){setIssue('too_large');continue}
+  try{await labColl(c).doc(key).set(body);delete SYNC.pending[pk];const all=LS.get(c,{});delete all[key];LS.set(c,all)}catch(e){setIssue((e&&e.code)||'unavailable');retrying=false;return}}
+ setIssue(Object.keys(SYNC.pending).length?SYNC.issue&&SYNC.issue.code:null);retrying=false;
+}
+addEventListener('online',()=>retryPending());
+function syncMessage(){
+ const n=Object.keys(SYNC.pending).length;if(!n||!S.db||!S.uid)return null;const c=SYNC.issue&&SYNC.issue.code;
+ const what=n===1?'1 change is':n+' changes are';
+ if(c==='too_large')return what+' saved only on this device: a paper\'s notes have grown past the 256 KB a synced record can hold. Back up your notebook to keep them safe.';
+ if(c==='quota_exceeded')return what+' saved only on this device: Paper Lens storage in your account is full. Back up your notebook, then delete papers you no longer need.';
+ if(c==='revoked'||c==='not_granted'||c==='capability_disabled')return what+' saved only on this device: this view can\'t save to your account. Open Paper Lens on claude.ai to sync.';
+ return what+' saved only on this device because your account couldn\'t be reached. They\'ll sync automatically when it can.';
+}
+function renderSync(){
+ const msg=syncMessage();
+ document.querySelectorAll('.syncbar').forEach(el=>{el.textContent='';el.hidden=!msg;if(!msg)return;
+  el.append(h('span','sm',msg));const r=h('button','btn small','Try again');r.type='button';r.onclick=()=>retryPending();const b=h('button','btn small','Back up');b.type='button';b.onclick=()=>exportAll(b);el.append(r,b)});
+ if(typeof renderStatus==='function')renderStatus();
+}
+function timeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))])}
+async function loadLab(){
+ const newer=(a,b)=>!a||((b._saved||b.ts||0)>=(a._saved||a.ts||0));
+ const merge=docs=>c=>docs.forEach(d=>{if(c==='papers'){if(newer(S.nodes[d.id],d))S.nodes[d.id]=d}else{const k=safeId(termKey(d.term));if(newer(S.terms[k],d))S.terms[k]=d}});
+ for(const c of ['papers','terms']){const ref=labColl(c);if(!ref)continue;
+  try{const snap=await timeout(ref.get(),10000);merge(snap.docs.map(d=>{const v=d.data();return v?JSON.parse(JSON.stringify(v)):null}).filter(Boolean))(c)}catch(e){$('#nbSync').textContent='Your saved notebook could not be reached yet; showing what is on this device.'}}
+ ['papers','terms'].forEach(c=>merge(Object.values(LS.get(c,{})).filter(d=>d&&(c!=='papers'||d.id)))(c));
+ renderSync();retryPending();
+}
+const saveNode=n=>persist('papers',n.id,JSON.parse(JSON.stringify(n)));
+function saveTerm(t,node){
+ const k=safeId(termKey(t.term));if(!k)return;
+ const body={term:t.term,eli5:t.eli5||'',meaning:t.meaning||'',origin:t.origin||null,levels:t.levels||S.terms[k]?.levels||undefined,paperId:node?.id||'',paperTitle:node?.bd?.title||'',ts:S.terms[k]?.ts||Date.now()};
+ const prev=S.terms[k];S.terms[k]=body;
+ if(!prev||prev.eli5!==body.eli5||prev.paperId!==body.paperId)persist('terms',k,body);
+}
+// The paper's full text, saved in your account in pieces so answers stay grounded after a reload or on another device.
+async function saveText(id,text){
+ const ref=labColl('texts');if(!ref||!text)return;const parts=[];let rest=String(text);
+ while(rest.length){const p=sliceBytes(rest,180000);parts.push(p);rest=rest.slice(p.length)}
+ try{for(let i=0;i<parts.length;i++)await ref.doc(safeId(id)+'~'+i).set({paperId:id,i,n:parts.length,text:parts[i],_saved:Date.now()})}catch(e){}
+}
+const srcLoads={};
+function ensureSrc(node){
+ if(!node||S.src[node.id])return Promise.resolve(S.src[node?.id]);const ref=labColl('texts');if(!ref)return Promise.resolve(null);
+ if(!srcLoads[node.id])srcLoads[node.id]=(async()=>{try{const k=safeId(node.id);const first=await timeout(ref.doc(k+'~0').get(),10000);if(!first.exists)return null;const d=first.data();const parts=[d.text];
+   if(d.n>1){const rest=await Promise.all(Array.from({length:d.n-1},(_,i)=>ref.doc(k+'~'+(i+1)).get()));rest.forEach(x=>parts.push(x.exists?x.data().text:''))}
+   S.src[node.id]=parts.join('');return S.src[node.id]}catch(e){delete srcLoads[node.id];return null}})();
+ return srcLoads[node.id];
+}
+// Full backup: every paper with its chats and saved explanations, every term, and the papers' text.
+async function exportAll(btn){
+ const label=btn.textContent;btn.disabled=true;btn.textContent='Preparing…';
+ try{const papers=Object.values(S.nodes).filter(n=>n.fidelity!=='sample'||(n.chats||[]).length);const texts={};
+  for(let i=0;i<papers.length;i++){btn.textContent='Preparing '+(i+1)+'/'+papers.length+'…';const t=await ensureSrc(papers[i]);if(t)texts[papers[i].id]=t}
+  const data=JSON.stringify({app:'Paper Lens',version:2,exported:new Date().toISOString(),papers,terms:Object.values(S.terms),texts});
+  const name='paper-lens-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  const dl=(window.claude&&window.claude.use)?await window.claude.use('downloads').catch(()=>null):null;
+  if(dl){try{await dl.save({filename:name,data:new Blob([data],{type:'application/json'})});btn.textContent='Saved'}catch(e){btn.textContent=e&&e.code==='declined'?'Not saved':e&&e.code==='host_unavailable'?'Open on a computer to save':'Could not save'}}
+  else{await copyOut(data,btn,label);return}
+ }catch(e){btn.textContent='Could not back up'}
+ setTimeout(()=>{btn.textContent=label;btn.disabled=false},2500);
+}
+async function importAll(file,out){
+ out.textContent='Reading backup…';
+ try{const j=JSON.parse(await file.text());if(!j||j.app!=='Paper Lens'||!Array.isArray(j.papers))throw 0;
+  let np=0,nt=0,nc=0;
+  for(const p of j.papers){if(!p||!p.id)continue;const cur=S.nodes[p.id];let next=JSON.parse(JSON.stringify(p));
+   if(cur){const chats=[...(cur.chats||[])];(p.chats||[]).forEach(c=>{const i=chats.findIndex(x=>x.id===c.id);if(i<0){chats.push(c);nc++}else if((c.qa||[]).length>(chats[i].qa||[]).length)chats[i]=c});
+    next=(p._saved||p.ts||0)>(cur._saved||cur.ts||0)?next:JSON.parse(JSON.stringify(cur));next.chats=chats}
+   else{np++;nc+=(p.chats||[]).length}
+   S.nodes[p.id]=next;await saveNode(next);out.textContent='Restoring papers… '+np}
+  for(const t of (j.terms||[])){if(!t||!t.term)continue;const k=safeId(termKey(t.term));const cur=S.terms[k];
+   const next={...(cur||{}),...t,levels:{...((cur&&cur.levels)||{}),...(t.levels||{})}};if(!cur)nt++;S.terms[k]=next;await persist('terms',k,next)}
+  for(const [id,text] of Object.entries(j.texts||{})){if(!S.src[id])S.src[id]=text;await saveText(id,text)}
+  out.textContent='Restored '+np+' new paper'+(np===1?'':'s')+', '+nt+' new term'+(nt===1?'':'s')+' and '+nc+' new chat'+(nc===1?'':'s')+'. Existing items were kept and merged.';
+  renderNotebook();
+ }catch(e){out.textContent='That file is not a Paper Lens backup.'}
+}
+
+/* ---------- Claude ---------- */
+// What one call to Claude can carry in this view. images = how many pictures per call (0 = none).
+const LIM={images:0,bytes:262144};
+async function loadLimits(){
+ try{if(!S.sample||!S.sample.limits)return;const l=await S.sample.limits();if(!l)return;
+  if(l.maxPromptBytes)LIM.bytes=l.maxPromptBytes;
+  LIM.images=l.images&&l.images.maxCount?Math.max(0,Math.min(l.images.maxCount,20)):0}catch(e){}
+}
+const enc=new TextEncoder();const bytes=s=>enc.encode(String(s||'')).length;
+function sliceBytes(s,max){s=String(s||'');if(bytes(s)<=max)return s;let lo=0,hi=s.length;while(lo<hi){const mid=(lo+hi+1)>>1;if(bytes(s.slice(0,mid))<=max)lo=mid;else hi=mid-1}return s.slice(0,lo)}
+async function askJSON(prompt,o={}){
+ if(!S.sample)throw {code:'not_granted'};
+ const opts={modelTier:o.tier||'default'};if(o.images&&o.images.length)opts.images=o.images;if(o.onText)opts.onText=o.onText;
+ if(bytes(prompt)>LIM.bytes-256)throw {code:'prompt_too_large',message:'Too much text for one request.'};
+ if(typeof S.sample.json==='function'){const v=await S.sample.json(prompt,opts);return typeof v==='string'?parseJ(v):v}
+ const r=await S.sample(prompt+'\n\nReturn only the JSON object: no prose, no code fences.',opts);return parseJ(r.text);
+}
+function parseJ(t){t=String(t||'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw {code:'bad_json',message:'Claude did not return the expected format.'};return JSON.parse(t.slice(a,b+1))}
+const HARD=['not_granted','rate_limited','capability_disabled','sampling_disabled','not_declared','session_expired','cancelled'];
+
+const SCHEMA=`{
+"title":"","authors":"short author list","year":"","field":"field and venue if known",
+"tldr":"one plain sentence",
+"bridge":"",
+"question":"the research question in plain words",
+"hypothesis":"what they claim or expect, stated so it could be tested",
+"background":["3-5 short bullets a newcomer needs first"],
+"design":[{"choice":"a design decision in how the experiments were set up","why":"what it tests, controls for or rules out","instead_of":"the obvious alternative and why they did not do it, or empty"}],
+"protocol":[{"label":"Data|Model|Setup|Training|Procedure|Baselines|Metrics|Controls|Ablations|Compute|Analysis","what":"exactly what they did, with the concrete names, sizes and numbers from the paper"}],
+"equations":[{"id":"Eq. 3 (the paper's own number when it has one)","page":0,"region":"equation region id from the list, or empty","latex":"LaTeX with no $ delimiters","says":"what it says in one plain sentence","symbols":[{"sym":"LaTeX for one symbol, no $","meaning":"what it stands for"}],"reconstructed":false}],
+"visuals":[{"id":"Figure 2 or Table 1, exactly as labelled","kind":"figure|table","page":0,"region":"figure region id from the list, or empty","rank":1,"caption":"short caption","shows":"what it shows","how_to_read":"axes, colours, rows and columns, what to look at first","why":"which claim it supports","table":{"columns":[""],"rows":[[""]]},"reconstructed":false}],
+"results":["finding, with the numbers"],
+"limits":["limitation, threat to validity, or open question"],
+"terms":[{"term":"surface form exactly as it appears in your text above","eli5":"1-2 sentences for a 5-year-old using one everyday analogy","meaning":"precise meaning in this paper, one sentence","origin":{"title":"paper that introduced or defined it","authors":"","year":"","arxiv":"arXiv id or empty","basis":"cited in this paper|from memory"}}]
+}`;
+const RULES=`Rules:
+- Write for a smart newcomer. Explain why each experimental choice was made, not just what it was.
+- "protocol" must let someone picture literally running the experiment: datasets and sizes, model and hyper-parameters, training procedure, baselines, metrics, controls, ablations, compute. Copy numbers exactly.
+- Write every symbol, variable or formula in any text field as LaTeX between $...$ (for example $d_{model}=512$). Never write raw Unicode maths.
+- "equations": the 2-6 equations that matter most for understanding the method. Give every symbol a plain meaning.
+- "visuals": up to 10 figures and tables that define the method or carry key results. "rank" 1 is the most important for understanding the method and results. "page" is the PDF page number from the [[Page n]] markers. Fill "table" only for tables (exact cell values, at most 14 rows and 8 columns, maths in cells as $...$); omit it for figures.
+- "terms": 10-18 technical terms, acronyms or techniques that appear in your text above and that a newcomer would not know. Each "term" must appear word for word in one of your text fields. For "origin", prefer the reference this paper cites for it; give an arXiv id only if you are sure of it. Leave origin fields empty for general concepts with no single source.
+- Never invent results, numbers or citations. If something is not in the paper, leave it out.`;
+
+function bdHead({fidelity,via,concise,catalog}){
+ const intro=fidelity==='pdf'
+  ?'You are given the text of every page of the paper, extracted from its PDF, plus a list of the figure, table and equation regions detected on its pages. Extraction can garble equations and tables: rebuild LaTeX only when you are confident, and set "reconstructed": true when you do. The key figures, tables and equations will be shown to you as images in a second step, so here describe each from its caption and the text that discusses it, and point it to the matching region id (match by page, position and caption).'
+  :'You are given text extracted from the paper. Extraction can garble equations and tables: rebuild LaTeX only when you are confident, and set "reconstructed": true on any equation or table you rebuilt. For figures, rely on their captions and the text that discusses them. Use the [[Page n]] markers for page numbers when present.';
+ const bridge=via?`The reader came here from the paper "${via.from}" to understand "${via.term}". Fill "bridge" with 2-3 sentences: how this paper introduces or defines "${via.term}", and how that connects back to "${via.from}".`:'Leave "bridge" empty.';
+ return ['You are an expert research mentor. Help a newcomer understand this paper\'s methodology: the question it asks, why its experiments were designed the way they were, and exactly how they were run.',intro,bridge,'Return JSON in exactly this shape:',SCHEMA,RULES,concise?'Be concise: at most 5 design items, 9 protocol items, 4 equations, 6 visuals and 12 terms.':'',catalog?'REGIONS DETECTED IN THE PDF (id · page · kind · position · caption or text):\n'+catalog:''].filter(Boolean).join('\n\n');
+}
+// Fit the paper into one request: keep the body, a compact reference list, then as much appendix as fits.
+function fitText(full,budget){
+ if(bytes(full)<=budget)return {text:full};
+ const m=full.search(/\n\s*(References|REFERENCES|Bibliography)\s*\n/);
+ const body=m>0?full.slice(0,m):full,tail=m>0?full.slice(m):'';
+ const refs=tail.slice(0,20000),appx=tail.slice(20000);
+ let room=budget-bytes(refs)-300;
+ if(bytes(body)>room)return {text:null,body,refs};
+ room-=bytes(body);const ap=room>3000?sliceBytes(appx,room-200):'';
+ return {text:body+refs+(appx?'\n[… rest of the appendix left out for length …]\n'+ap:'')};
+}
+// For papers too long even after trimming: keep the opening (intro and methods) word for word, condense the rest in parts.
+async function digestBody(body,refs,budget,st){
+ const keep=sliceBytes(body,Math.floor(budget*.55));const rest=body.slice(keep.length);
+ const size=70000,chunks=[];for(let i=0;i<rest.length;i+=size)chunks.push(rest.slice(i,i+size));
+ const share=Math.max(1500,Math.floor((budget*.45-bytes(refs))/Math.max(1,chunks.length)));
+ const out=new Array(chunks.length);let next=0,finished=0;
+ const worker=async()=>{while(next<chunks.length){const i=next++;
+  const r=await S.sample(`You are condensing part ${i+1} of ${chunks.length} of the later sections of a long research paper so someone can write a methodology breakdown without the original. Keep the [[Page n]] markers. Keep every methodological detail: datasets and sizes, models, hyper-parameters, procedures, baselines, metrics, controls, ablations, results with exact numbers, equations as LaTeX, and every sentence that mentions a figure or table with its label. Drop rhetoric and repetition. Stay under ${Math.round(share/1.1)} characters. Plain text only.\n\nPART ${i+1}:\n${chunks[i]}`,{modelTier:'default'});
+  out[i]=r.text;finished++;if(st&&st.live)st.live(`Long paper: condensed ${finished} of ${chunks.length} later parts so all of it fits…`)}};
+ if(st&&st.live)st.live(`Long paper: condensing the later sections in ${chunks.length} parts so all of it fits…`);
+ await Promise.all([worker(),worker()]);
+ return keep+'\n[… later sections condensed …]\n'+out.join('\n\n')+'\n'+refs;
+}
+async function prepText(full,head,st){
+ const budget=LIM.bytes-bytes(head)-2000;const f=fitText(full,budget);
+ if(f.text!=null)return f.text;
+ const d=await digestBody(f.body,f.refs,budget,st);return sliceBytes(d,budget);
+}
+async function makeBreakdown({text,fidelity,via,catalog,concise,st}){
+ const head=bdHead({fidelity,via,concise,catalog});
+ const body=await prepText(text,head,st);
+ if(st&&st.live)st.live('');
+ return askJSON(head+'\n\nPAPER TEXT:\n'+body,{tier:'complex',onText:st&&st.live?({text})=>st.live('Claude is writing… '+(Math.round(text.length/100)/10)+'k characters'):undefined});
+}
+async function breakdownSafe(args){
+ let bd;
+ try{bd=await makeBreakdown(args)}catch(e){if(HARD.includes(e&&e.code))throw e;bd=await makeBreakdown({...args,concise:true})}
+ (bd.visuals||[]).forEach((v,i)=>{v.key='V'+(i+1)});(bd.equations||[]).forEach((e,i)=>{e.key='E'+(i+1)});
+ return bd;
+}
+
+/* ---------- alphaXiv ---------- */
+function resultText(r){const p=r&&r.payload;if(typeof p==='string')return p;const t=((r&&r.content)||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');return t||(p?JSON.stringify(p):'')}
+async function axCall(tool,input){if(!S.mcp)throw {code:'server_not_connected'};const r=await S.mcp.callTool(AX,tool,input);if(S.ax!=='on'){S.ax='on';renderStatus()}return r}
+async function axPaperText(id){
+ let txt='';
+ try{txt=resultText(await axCall('get_paper_content',{url:absUrl(id),fullText:true}))}catch(e){if(e.code!=='tool_error')throw e}
+ if(txt.length<3000){try{const t2=resultText(await axCall('get_paper_content',{url:absUrl(id)}));if(t2.length>txt.length)txt=t2}catch(e){if(!txt)throw e}}
+ return txt;
+}
+async function buildInput(tool,query,keywords){
+ if(tool==='discover_papers')return {keywords,question:query,difficulty:2,prioritize:'historical'};
+ try{const d=await S.mcp.describeTool(AX,tool);const sc=d.inputSchema||{};const props=sc.properties||{};const req=sc.required||Object.keys(props);const out={};
+  req.forEach(k=>{const t=(props[k]||{}).type;out[k]=t==='array'?keywords:(t==='number'||t==='integer')?5:t==='boolean'?false:query});
+  if(Object.keys(out).length)return out}catch(e){}
+ return {query};
+}
+async function axSearch(query,keywords){
+ let last;
+ for(const tool of SEARCH_TOOLS){try{const r=await axCall(tool,await buildInput(tool,query,keywords));const t=resultText(r);if(t&&t.length>40)return t}catch(e){last=e;if(['server_not_connected','needs_reauth','not_in_manifest','blocked_by_policy','not_granted','capability_disabled'].includes(e.code))throw e}}
+ throw last||{code:'tool_error',message:'No search tool answered.'};
+}
+
+/* ---------- PDF: text, figure and equation regions, crops ---------- */
+function loadScript(src){return new Promise((ok,bad)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>bad({message:'Could not load the PDF reader.'});document.head.appendChild(s)})}
+let pdfReady=null;
+function loadPdfJs(){
+ if(window.pdfjsLib)return Promise.resolve();
+ if(!pdfReady){const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';pdfReady=loadScript(base+'pdf.worker.min.js').then(()=>loadScript(base+'pdf.min.js')).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js'}).catch(e=>{pdfReady=null;throw e})}
+ return pdfReady;
+}
+function segments(items,W){
+ const mid=(W||1e9)/2;const crossing=items.filter(i=>i.s.trim()&&i.x<mid-4&&i.x+i.w>mid+4).length;const two=crossing<Math.max(4,items.filter(i=>i.s.length>15).length*.12);
+ const rows=[];
+ items.filter(i=>i.s.trim()).sort((a,b)=>a.y-b.y||a.x-b.x).forEach(it=>{let r=null;for(let j=rows.length-1;j>=0&&j>=rows.length-4;j--){if(Math.abs(rows[j].y-it.y)<Math.max(2,it.h*.45)){r=rows[j];break}}if(!r){r={y:it.y,items:[]};rows.push(r)}r.items.push(it)});
+ const segs=[];
+ rows.forEach(r=>{r.items.sort((a,b)=>a.x-b.x);let cur=null;r.items.forEach(it=>{const crossMid=two&&cur&&cur.x1<=mid+2&&it.x>=mid-2&&it.x-cur.x1>2.5;if(cur&&!crossMid&&it.x-cur.x1<10){cur.s+=(it.x-cur.x1>1.5?' ':'')+it.s;cur.x1=Math.max(cur.x1,it.x+it.w);cur.h=Math.max(cur.h,it.h)}else{cur={s:it.s,x0:it.x,x1:it.x+it.w,y:r.y,h:it.h};segs.push(cur)}})});
+ return segs.sort((a,b)=>a.y-b.y||a.x0-b.x0);
+}
+function pageText(segs,w){
+ const out=[];let L=[],Rr=[];const flush=()=>{out.push(...L.map(s=>s.s),...Rr.map(s=>s.s));L=[];Rr=[]};
+ segs.forEach(s=>{const c=s.x1<=w*.53?0:s.x0>=w*.47?1:-1;if(c<0){flush();out.push(s.s)}else(c?Rr:L).push(s)});flush();return out.join('\n');
+}
+// Boxes of everything drawn on the page (embedded images and vector shapes), in top-left page units.
+async function drawnBoxes(pg,vp){
+ let ops;try{ops=await pg.getOperatorList()}catch(e){return []}
+ const O=window.pdfjsLib.OPS;const F=ops.fnArray,A=ops.argsArray;let ctm=[1,0,0,1,0,0];const st=[];const out=[];
+ const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
+ const add=(m,x0,y0,x1,y1,kind)=>{const P=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]].map(([x,y])=>vp.convertToViewportPoint(m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]));const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+  const b={x0:Math.max(0,Math.min(...xs)),x1:Math.min(vp.width,Math.max(...xs)),y0:Math.max(0,Math.min(...ys)),y1:Math.min(vp.height,Math.max(...ys)),kind};
+  if(b.x1-b.x0<1){b.x0-=.5;b.x1+=.5}if(b.y1-b.y0<1){b.y0-=.5;b.y1+=.5}if(b.x1>b.x0&&b.y1>b.y0&&b.x0<vp.width&&b.y0<vp.height&&b.x1>0&&b.y1>0)out.push(b)};
+ const IMG=new Set([O.paintImageXObject,O.paintInlineImageXObject,O.paintImageMaskXObject,O.paintJpegXObject,O.paintImageXObjectRepeat,O.paintInlineImageXObjectGroup].filter(x=>x!=null));
+ for(let i=0;i<F.length;i++){const fn=F[i],a=A[i];
+  if(fn===O.save)st.push(ctm);else if(fn===O.restore)ctm=st.pop()||[1,0,0,1,0,0];
+  else if(fn===O.transform)ctm=mul(ctm,a);
+  else if(fn===O.paintFormXObjectBegin){st.push(ctm);if(a&&a[0])ctm=mul(ctm,a[0])}
+  else if(fn===O.paintFormXObjectEnd)ctm=st.pop()||[1,0,0,1,0,0];
+  else if(IMG.has(fn))add(ctm,0,0,1,1,'image');
+  else if(fn===O.constructPath){const mm=a&&a[2];if(mm&&isFinite(mm[0])&&isFinite(mm[2]))add(ctm,mm[0],mm[2],mm[1],mm[3],'path')}
+ }
+ return out;
+}
+// Group nearby drawn boxes into figure-sized regions with a coarse occupancy grid.
+function cluster(boxes,W,H){
+ const cell=4,dil=1,gw=Math.ceil(W/cell)+1,gh=Math.ceil(H/cell)+1,g=new Uint8Array(gw*gh);
+ boxes.forEach(b=>{const x0=Math.max(0,Math.floor(b.x0/cell)-dil),x1=Math.min(gw-1,Math.ceil(b.x1/cell)+dil),y0=Math.max(0,Math.floor(b.y0/cell)-dil),y1=Math.min(gh-1,Math.ceil(b.y1/cell)+dil);for(let y=y0;y<=y1;y++)g.fill(1,y*gw+x0,y*gw+x1+1)});
+ const lab=new Int32Array(gw*gh).fill(-1);let n=0;const stack=[];
+ for(let i=0;i<g.length;i++){if(!g[i]||lab[i]>=0)continue;lab[i]=n;stack.push(i);
+  while(stack.length){const j=stack.pop(),x=j%gw;const nb=[x>0?j-1:-1,x<gw-1?j+1:-1,j-gw,j+gw];for(const k of nb){if(k>=0&&k<g.length&&g[k]&&lab[k]<0){lab[k]=n;stack.push(k)}}}n++}
+ const comps=new Map();
+ boxes.forEach(b=>{const cx=Math.min(gw-1,Math.floor((b.x0+b.x1)/2/cell)),cy=Math.min(gh-1,Math.floor((b.y0+b.y1)/2/cell));const id=lab[cy*gw+cx];if(id<0)return;
+  let c=comps.get(id);if(!c){c={boxes:[]};comps.set(id,c)}c.boxes.push(b)});
+ return [...comps.values()].map(bound);
+}
+function bound(c){const bx=c.boxes;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,img=false;bx.forEach(b=>{if(b.x0<x0)x0=b.x0;if(b.y0<y0)y0=b.y0;if(b.x1>x1)x1=b.x1;if(b.y1>y1)y1=b.y1;if(b.kind==='image')img=true});return {x0,y0,x1,y1,hasImage:img,boxes:bx,kind:c.kind||'fig'}}
+const inBox=(s,r)=>{const cx=(s.x0+s.x1)/2,cy=s.y-s.h/2;return cx>=r.x0&&cx<=r.x1&&cy>=r.y0&&cy<=r.y1};
+const overlapX=(s,r)=>Math.min(s.x1,r.x1)-Math.max(s.x0,r.x0)>Math.min(s.x1-s.x0,r.x1-r.x0)*.3;
+const LABEL=/^\s*(Figure|Fig\.?|Table|Exhibit)\s*\d+/i;
+function figureRegions(p,boxes){
+ const {w:W,h:H,segs}=p;const prose=s=>s.s.length>45;
+ let keep=boxes.filter(b=>{const bw=b.x1-b.x0,bh=b.y1-b.y0;
+  if(bw*bh>W*H*.6)return false;                       // page backgrounds
+  if(b.kind==='image')return bw*bh>500;               // skip icons and bullets
+  if(bh<2&&bw>W*.6)return false;                      // full-width rules
+  if(bw*bh>2000){const t=segs.filter(s=>inBox(s,b)&&prose(s));if(t.length>=2&&t.reduce((a,s)=>a+(s.x1-s.x0)*s.h*1.2,0)/(bw*bh)>.2)return false} // shaded text boxes
+  return bw*bh>30||Math.max(bw,bh)>20});
+ // Tables drawn with horizontal rules (booktabs): two or more aligned thin lines.
+ const rules=keep.filter(b=>b.y1-b.y0<2.5&&b.x1-b.x0>40&&b.kind!=='image').sort((a,b)=>a.y0-b.y0);const used=new Set();const tables=[];
+ rules.forEach(r=>{if(used.has(r))return;const grp=rules.filter(q=>!used.has(q)&&Math.abs(q.x0-r.x0)<8&&Math.abs(q.x1-r.x1)<8);
+  if(grp.length>=2){const span=grp[grp.length-1].y1-grp[0].y0;if(span>15&&span<H*.6){grp.forEach(q=>used.add(q));tables.push(bound({boxes:grp,kind:'table'}))}}});
+ keep=keep.filter(b=>!used.has(b));
+ let regs=cluster(keep,W,H);
+ // Split a region where a "Figure N" / "Table N" caption line runs through it.
+ regs=regs.flatMap(r=>{const caps=segs.filter(s=>LABEL.test(s.s)&&inBox(s,r)&&s.y<r.y1-10&&s.y-s.h>r.y0+10);if(!caps.length)return [r];
+  const out=[];let rest=r.boxes;caps.sort((a,b)=>a.y-b.y).forEach(c=>{const top=rest.filter(b=>b.y1<=c.y-c.h+3);if(top.length)out.push(bound({boxes:top}));rest=rest.filter(b=>b.y0>=c.y-2)});if(rest.length)out.push(bound({boxes:rest}));return out});
+ const inside=(t,f)=>{const cx=(t.x0+t.x1)/2,cy=(t.y0+t.y1)/2;return cx>=f.x0&&cx<=f.x1&&cy>=f.y0&&cy<=f.y1};
+ regs=[...regs,...tables.filter(t=>!regs.some(f=>(f.y1-f.y0)>30&&inside(t,f)))].filter(r=>{const rw=r.x1-r.x0,rh=r.y1-r.y0,area=rw*rh;
+  if(rw<50||rh<(r.kind==='table'?15:30)||area<W*H*(r.kind==='table'?.004:.012)||area>W*H*.92)return false;
+  const pr=segs.filter(s=>inBox(s,r)&&prose(s));const pa=pr.reduce((t,s)=>t+(s.x1-s.x0)*s.h*1.2,0);
+  return r.hasImage||r.kind==='table'||!(pr.length>=3&&pa/area>.3)});
+ regs.sort((a,b)=>a.y0-b.y0||a.x0-b.x0);
+ return regs.map((r,i)=>{
+  const below=segs.filter(s=>s.y-s.h>=r.y1-4&&s.y-s.h<=r.y1+46&&overlapX(s,r));
+  const above=segs.filter(s=>s.y<=r.y0+4&&s.y>=r.y0-(r.kind==='table'?60:40)&&overlapX(s,r));
+  let cap=[];
+  const hs=segs.map(s=>s.h).sort((a,b)=>a-b),bodyH=hs[Math.floor(hs.length/2)]||10;
+  const start=r.kind==='table'?(above.reverse().find(s=>LABEL.test(s.s))||below.find(s=>LABEL.test(s.s))):(below.find(s=>LABEL.test(s.s))||above.find(s=>LABEL.test(s.s))||below.find(s=>s.h<bodyH*.95&&s.y-s.h<=r.y1+24));
+  if(start){cap=[start];const pool=segs.filter(s=>s.y>start.y&&overlapX(s,r)&&(r.kind!=='table'||s.y<r.y0));for(const s of pool){const last=cap[cap.length-1];if(s.y-last.y<last.h*1.9&&cap.length<4&&!LABEL.test(s.s))cap.push(s);else break}}
+  const crop={x0:Math.max(0,r.x0-4),x1:Math.min(W,r.x1+4),y0:Math.max(0,r.y0-4),y1:Math.min(H,r.y1+4)};
+  if(r.kind==='table'){segs.filter(s=>inBox(s,{x0:r.x0-20,x1:r.x1+20,y0:r.y0,y1:r.y1})).forEach(s=>{crop.x0=Math.min(crop.x0,s.x0-3);crop.x1=Math.max(crop.x1,s.x1+3)})}
+  cap.forEach(s=>{crop.x0=Math.min(crop.x0,s.x0-2);crop.x1=Math.max(crop.x1,s.x1+2);crop.y0=Math.min(crop.y0,s.y-s.h-2);crop.y1=Math.max(crop.y1,s.y+4)});
+  return {id:'p'+p.n+(r.kind==='table'?'t':'f')+(i+1),kind:r.kind==='table'?'table':'fig',page:p.n,x0:r.x0,x1:r.x1,y0:r.y0,y1:r.y1,hasImage:r.hasImage,caption:cap.map(s=>s.s).join(' ').slice(0,240),inner:segs.filter(s=>inBox(s,r)).map(s=>s.s).join(' ').slice(0,120),crop};
+ });
+}
+// Display equations: short maths-heavy lines, or lines ending in an equation number like (3).
+function equationRegions(p,figs){
+ const {w:W,segs}=p;
+ const sym=/[=∑∏∫√∂∇≈≤≥±×·∈∀∃→←↦⊂⊆∪∩∞⊗⊕⊤αβγδεζηθικλμνξπρστυφχψωΓΔΘΛΞΠΣΦΨΩ]/g;const NUM=/\(\s*\d{1,3}\s*\)\s*$/;
+ const twoCol=segs.filter(s=>s.x1-s.x0<W*.5&&s.s.length>40).length>segs.filter(s=>s.s.length>40).length*.4;
+ const notFig=s=>!figs.some(f=>inBox(s,f.crop||f));
+ const mathy=s=>{const t=s.s.trim();if(!t||t.length>110||!notFig(s))return false;
+  const n=(t.match(sym)||[]).length,words=(t.match(/[A-Za-z]{4,}/g)||[]).length;
+  return (NUM.test(t)&&(n>=1||t.length<8))||(n>=2&&words<=3)||(n>=1&&words<=1&&t.length<60&&/=/.test(t))};
+ const groups=[];
+ segs.filter(mathy).forEach(s=>{const g=groups.find(g=>s.y-g.y1<16&&s.y>=g.y1-2&&Math.min(s.x1,g.x1)-Math.max(s.x0,g.x0)>-60);
+  if(g){g.x0=Math.min(g.x0,s.x0);g.x1=Math.max(g.x1,s.x1);g.y1=s.y;g.top=Math.min(g.top,s.y-s.h);g.text+=' '+s.s.trim();g.num=g.num||NUM.test(s.s)&&s}
+  else groups.push({x0:s.x0,x1:s.x1,top:s.y-s.h,y1:s.y,text:s.s.trim(),num:NUM.test(s.s)?s:null})});
+ return groups.slice(0,8).map((g,i)=>{
+  let crop={x0:Math.max(0,g.x0-30),x1:Math.min(W,g.x1+30),y0:Math.max(0,g.top-12),y1:g.y1+10};
+  if(g.num){const s=g.num,colL=twoCol&&s.x0>W/2?W/2:0;crop={x0:Math.max(0,Math.min(g.x0-6,colL+4)),x1:Math.min(W,s.x1+6),y0:Math.max(0,Math.min(g.top-6,s.y-Math.max(28,s.h*2.8))),y1:Math.max(g.y1+8,s.y+Math.max(16,s.h*1.8))}}
+  const row=g.num?segs.filter(s=>Math.abs(s.y-g.num.y)<3&&s!==g.num&&s.x1<=g.num.x0).map(s=>s.s).join(' '):'';
+  return {id:'p'+p.n+'e'+(i+1),kind:'eq',page:p.n,text:((row?row+' ':'')+g.text).slice(0,140),crop};
+ });
+}
+async function openPdf(file,onPage){
+ await loadPdfJs();
+ const doc=await window.pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;
+ const pages=[];
+ for(let i=1;i<=doc.numPages;i++){
+  if(onPage)onPage(i,doc.numPages);
+  const pg=await doc.getPage(i);const vp=pg.getViewport({scale:1});const tc=await pg.getTextContent();
+  const items=tc.items.map(it=>({s:it.str||'',x:it.transform[4],y:vp.height-it.transform[5],w:it.width||0,h:Math.abs(it.transform[3])||10}));
+  const segs=segments(items,vp.width);const p={n:i,w:vp.width,h:vp.height,segs,text:pageText(segs,vp.width)};
+  try{const figs=figureRegions(p,await drawnBoxes(pg,vp));p.regions=[...figs,...equationRegions(p,figs)]}catch(e){p.regions=[]}
+  pages.push(p);
+ }
+ return {doc,pages,cache:new Map()};
+}
+// Page text with repeated headers, footers and page numbers removed.
+function cleanText(P){
+ const n=P.pages.length,count={};const norm=t=>t.trim().replace(/\d+/g,'#');
+ const edge=p=>{const L=p.text.split('\n');return [...L.slice(0,2),...L.slice(-2)].map(norm).filter(Boolean)};
+ P.pages.forEach(p=>new Set(edge(p)).forEach(k=>{count[k]=(count[k]||0)+1}));
+ const rep=new Set(Object.keys(count).filter(k=>n>=4&&count[k]>=Math.max(3,n*.3)));
+ return P.pages.map(p=>{const L=p.text.split('\n');const kept=L.filter((s,i)=>{const t=s.trim();if(/^(page\s*)?\d{1,3}(\s*(of|\/)\s*\d{1,3})?$/i.test(t))return false;if((i<2||i>=L.length-2)&&rep.has(norm(t)))return false;return true});
+  return '[[Page '+p.n+']]\n'+kept.join('\n').replace(/(\w)-\n(\w)/g,'$1$2')}).join('\n\n');
+}
+function catalogText(P){
+ const pos=(r,p)=>{const c=((r.crop.y0+r.crop.y1)/2)/p.h;return c<.36?'top':c>.66?'bottom':'middle'};
+ const lines=[];P.pages.forEach(p=>(p.regions||[]).forEach(r=>{
+  if(r.kind==='eq')lines.push(`${r.id} · page ${p.n} · equation · ${pos(r,p)} · text: "${r.text}"`);
+  else lines.push(`${r.id} · page ${p.n} · ${r.kind==='table'?'table':r.hasImage?'figure (image)':'figure or table (drawing)'} · ${pos(r,p)}${r.caption?' · caption: "'+r.caption.slice(0,200)+'"':''}${r.inner?' · text inside: "'+r.inner.slice(0,90)+'"':''}`)}));
+ const s=lines.join('\n');return s.length>24000?s.slice(0,24000)+'\n[… more regions left out …]':s;
+}
+async function pageCanvas(P,n,scale){
+ const hit=P.cache.get(n);if(hit&&hit.s>=scale){P.cache.delete(n);P.cache.set(n,hit);return hit.c}
+ const pg=await P.doc.getPage(n);const vp=pg.getViewport({scale});const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+ await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+ P.cache.set(n,{c,s:scale});while(P.cache.size>3)P.cache.delete(P.cache.keys().next().value);return c;
+}
+async function cropCanvas(P,n,box,target=1400){
+ const p=P.pages[n-1];const w=box.x1-box.x0,hh=box.y1-box.y0;const scale=Math.max(1.5,Math.min(4,target/Math.max(w,hh)));
+ const c=await pageCanvas(P,n,scale);const k=c.width/p.w;const cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(hh*k));
+ const o=document.createElement('canvas');o.width=cw;o.height=ch;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(c,box.x0*k,box.y0*k,cw,ch,0,0,cw,ch);return o;
+}
+// Caption-based crop, used when no drawn region matches.
+function cropBox(p,kind,num){
+ const {w,h,segs}=p;
+ const re=kind==='table'?new RegExp('^\\s*Table\\s*'+num+'\\b','i'):kind==='eq'?new RegExp('\\(\\s*'+num+'\\s*\\)\\s*$'):new RegExp('^\\s*(Figure|Fig\\.?)\\s*'+num+'\\b','i');
+ const cap=segs.find(s=>re.test(s.s)&&(kind!=='eq'||s.x1>w*.35));if(!cap)return null;
+ const twoCol=segs.filter(s=>s.x1-s.x0<w*.5&&s.s.length>40).length>segs.filter(s=>s.s.length>40).length*.4;
+ const span=cap.x1-cap.x0>w*.55||(cap.x0<w*.42&&cap.x1>w*.58);
+ let x0=0,x1=w;if(twoCol&&!span){if((cap.x0+cap.x1)/2<w/2){x0=0;x1=w/2}else{x0=w/2;x1=w}}
+ const inCol=s=>{const c=(s.x0+s.x1)/2;return (c>x0&&c<x1)||(s.x0<x0+10&&s.x1>x1-10)};const spanning=s=>s.x0<w*.45&&s.x1>w*.55;
+ const colW=x1-x0;const prose=s=>s.s.length>colW/w*80;let top,bot;
+ if(kind==='eq'){top=cap.y-Math.max(28,cap.h*2.8);bot=cap.y+Math.max(16,cap.h*1.8)}
+ else if(kind==='figure'){
+  const above=segs.filter(s=>(inCol(s)||spanning(s))&&s.y<cap.y-cap.h&&s.y>cap.y-h*.8);
+  let t=null;for(let i=above.length-1;i>=0;i--){if(prose(above[i])||(twoCol&&!span&&spanning(above[i]))){t=above[i];break}}
+  top=t?t.y+3:Math.max(h*.04,cap.y-h*.55);
+  const below=segs.filter(s=>inCol(s)&&s.y>=cap.y);let last=cap;for(const s of below.slice(1,6)){if(s.y-last.y<last.h*1.9)last=s;else break}
+  bot=last.y+4;
+ }else{
+  top=cap.y-cap.h-4;const below=segs.filter(s=>inCol(s)&&s.y>cap.y);let end=null,seenBody=false;
+  for(const s of below){const digits=(s.s.match(/\d/g)||[]).length/Math.max(1,s.s.length);if(seenBody&&prose(s)&&digits<.08&&/[a-z]{3,}\s+[a-z]{3,}\s+[a-z]{3,}/.test(s.s)){end=s;break}if(s.y-cap.y>cap.h*2.5)seenBody=true}
+  bot=end?end.y-end.h-3:Math.min(h,cap.y+h*.45);bot=Math.min(bot,cap.y+h*.62);
+ }
+ top=Math.max(0,top);bot=Math.min(h,bot);if(bot-top<20)return null;
+ return {x0:Math.max(0,x0+2),x1:Math.min(w,x1-2),y0:top,y1:bot};
+}
+// Where on which page a figure, table or equation is: its region, else its caption, else the only figure on the page, else the whole page.
+function locate(node,item,kind){
+ const P=S.pdf[node.id];if(!P)return null;
+ if(item.region){for(const p of P.pages){const r=(p.regions||[]).find(r=>r.id===item.region);if(r)return {page:p.n,box:r.crop}}}
+ const pg=item.page&&P.pages[item.page-1];if(!pg)return null;
+ const num=(String(item.id||'').match(/(\d+)/)||[])[1];
+ const b=num?cropBox(pg,kind,num):null;if(b)return {page:pg.n,box:b};
+ if(kind!=='eq'){const rs=(pg.regions||[]).filter(r=>kind==='table'?r.kind==='table':r.kind==='fig');if(rs.length===1)return {page:pg.n,box:rs[0].crop}}
+ return kind==='eq'?null:{page:pg.n,box:{x0:0,y0:0,x1:pg.w,y1:pg.h},full:true};
+}
+const toBlob=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+function snapEl(node,item,kind){
+ const loc=locate(node,item,kind);if(!loc)return h('span');
+ const wrap=h('div','snap');const ph=h('div','note','Loading the original…');ph.style.padding='10px';const cap=h('div','snapcap');wrap.append(ph,cap);
+ cropCanvas(S.pdf[node.id],loc.page,loc.box,1100).then(c=>{
+  const img=h('img');img.alt=(item.id||'')+' as printed on page '+loc.page;img.src=c.toDataURL('image/jpeg',.88);ph.replaceWith(img);
+  cap.append(h('span',null,(loc.full?'Whole page ':'As printed · page ')+loc.page));
+  if(!loc.full){const b=h('button',null,'Show full page');b.type='button';let on=false,crop=img.src;b.onclick=async()=>{on=!on;if(on){const pc=await pageCanvas(S.pdf[node.id],loc.page,1.5);img.src=pc.toDataURL('image/jpeg',.8)}else img.src=crop;b.textContent=on?'Show crop':'Show full page'};cap.append(b)}
+ }).catch(()=>wrap.remove());
+ return wrap;
+}
+
+/* ---------- reading flows ---------- */
+const prog=$('#progress');
+function steps(list){prog.textContent='';const ol=h('ol');list.forEach(t=>ol.appendChild(h('li',null,t)));const live=h('p','note');prog.append(ol,live);
+ const f=i=>{[...ol.children].forEach((li,j)=>{li.className=j<i?'done':j===i?'now':''});const li=ol.children[i];if(li&&!li.querySelector('.spin'))li.prepend(h('span','spin'))};f.live=t=>{live.textContent=t||''};return f}
+function fail(e){prog.textContent='';prog.appendChild(h('p','err',errText(e)));if(['server_not_connected','needs_reauth'].includes(e&&e.code))prog.appendChild(h('p','note','Uploading the PDF works without any connector, and gives the most accurate equations, tables and figures.'))}
+const done=()=>{prog.textContent=''};
+function linkInfo(link){const parent=link&&link.parent?S.nodes[link.parent]:null;return {parent:parent?parent.id:null,via:link&&link.via||null,depth:parent?(parent.depth||0)+1:0,from:parent?parent.bd.title:''}}
+
+async function readArxiv(id,link){
+ const exist=Object.values(S.nodes).find(n=>n.arxiv===id&&n.fidelity!=='sample');
+ if(exist){show(exist.id);return}
+ setTab('reader');const st=steps(['Fetching the paper\'s text from alphaXiv','Building your breakdown']);
+ try{st(0);const text=await axPaperText(id);if(!text||text.length<500)throw {message:'alphaXiv returned too little text for this paper. Try uploading the PDF.'};
+  S.src['ax-'+id]=text;st(1);const L=linkInfo(link);
+  const bd=await breakdownSafe({text,fidelity:'text',via:L.via?{from:L.from,term:L.via}:null,st});
+  const node={id:'ax-'+id,kind:'paper',arxiv:id,fidelity:'text',bd,parent:L.parent,via:L.via,depth:L.depth,ts:Date.now()};
+  S.nodes[node.id]=node;done();show(node.id);saveNode(node);saveText(node.id,text);
+ }catch(e){fail(e)}
+}
+async function readPdfFile(file,link){
+ setTab('reader');const st=steps(['Opening the PDF and finding its figures, tables and equations','Reading the full text and writing your breakdown','Looking closely at the key figures and equations']);
+ try{st(0);const P=await openPdf(file,(i,n)=>st.live('Scanning page '+i+' of '+n+'…'));st.live('');
+  const arx=parseArxiv(P.pages[0]?.text.slice(0,4000).match(/arXiv:\s*\S+/i)?.[0]||'');
+  const id=arx?'pdf-'+arx:'pdf-'+safeId(file.name.replace(/\.pdf$/i,'')).slice(0,60)+'-'+file.size;
+  const full=cleanText(P);S.pdf[id]=P;S.src[id]=full;
+  const prev=S.nodes[id]||(arx&&S.nodes['ax-'+arx]);
+  if(prev&&prev.fidelity==='pdf'&&prev.id===id&&!link){done();show(id);return}
+  st(1);const L=link?linkInfo(link):prev?{parent:prev.parent,via:prev.via,depth:prev.depth||0,from:prev.parent?S.nodes[prev.parent]?.bd?.title:''}:linkInfo(null);
+  const nRegions=P.pages.reduce((t,p)=>t+(p.regions||[]).length,0);
+  const bd=await breakdownSafe({text:full,fidelity:'pdf',via:L.via?{from:L.from,term:L.via}:null,catalog:nRegions?catalogText(P):'',st});
+  const node={id,kind:'paper',arxiv:arx||'',fidelity:'pdf',bd,parent:L.parent,via:L.via,depth:L.depth,ts:Date.now(),pages:P.pages.length};
+  if(prev&&prev.id!==id){Object.values(S.nodes).forEach(n=>{if(n.parent===prev.id){n.parent=id;saveNode(n)}})}
+  S.nodes[id]=node;done();show(id);saveNode(node);saveText(id,full);
+  autoZoom(node);
+ }catch(e){fail(e)}
+}
+async function readText(text){
+ setTab('reader');const st=steps(['Building your breakdown from the pasted text']);
+ try{st(0);const bd=await breakdownSafe({text,fidelity:'text',st});const id='txt-'+Date.now();S.src[id]=text;
+  const node={id,kind:'paper',arxiv:'',fidelity:'text',bd,parent:null,via:null,depth:0,ts:Date.now()};S.nodes[id]=node;done();show(id);saveNode(node);saveText(id,text)}catch(e){fail(e)}
+}
+
+/* ---------- second pass: show Claude the key figures, tables and equations ---------- */
+function mentions(node,v){
+ const src=S.src[node.id]||'';const m=String(v.id||'').match(/(fig(?:ure)?|table|exhibit)\.?\s*(\d+)/i);if(!m)return '';
+ const word=/^t/i.test(m[1])?'Table':/^e/i.test(m[1])?'Exhibit':'Fig(?:ure|\\.)?';const re=new RegExp('\\b'+word+'\\s*'+m[2]+'\\b','gi');
+ const out=[];let x;while((x=re.exec(src))&&out.length<3){const a=Math.max(0,x.index-260),b=Math.min(src.length,x.index+340);out.push(src.slice(a,b).replace(/\s+/g,' '))}
+ return out.join(' … ').slice(0,1500);
+}
+async function eqComposite(P,list){
+ const crops=[];for(const it of list){const c=await cropCanvas(P,it.loc.page,it.loc.box,900);crops.push({c,key:it.e.key})}
+ const pad=14,gut=70,W=Math.min(1400,Math.max(...crops.map(x=>x.c.width))+gut+pad*2);
+ const scaled=crops.map(x=>{const s=Math.min(1,(W-gut-pad*2)/x.c.width);return {...x,w:Math.round(x.c.width*s),h:Math.round(x.c.height*s)}});
+ const H=scaled.reduce((t,x)=>t+x.h+pad*2,0);const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);let y=0;
+ scaled.forEach((x,i)=>{g.fillStyle='#b31b1b';g.font='bold 26px sans-serif';g.textBaseline='middle';g.fillText(x.key,pad,y+pad+x.h/2);g.drawImage(x.c,gut,y+pad,x.w,x.h);y+=x.h+pad*2;if(i<scaled.length-1){g.fillStyle='#ddd';g.fillRect(gut,y-1,W-gut-pad,1)}});
+ return toBlob(o,.92);
+}
+async function zoom(node,vKeys,eKeys){
+ const P=S.pdf[node.id];if(!P||!LIM.images||!S.sample)return {ok:false};
+ const b=node.bd;const items=[];
+ const eqs=(b.equations||[]).filter(e=>eKeys.includes(e.key)).map(e=>({e,loc:locate(node,e,'eq')})).filter(x=>x.loc).slice(0,8);
+ if(eqs.length)items.push({type:'eqs',blob:await eqComposite(P,eqs),eqs:eqs.map(x=>x.e)});
+ for(const v of (b.visuals||[]).filter(v=>vKeys.includes(v.key))){const loc=locate(node,v,v.kind==='table'?'table':'figure');if(!loc)continue;
+  items.push({type:'vis',v,full:!!loc.full,page:loc.page,blob:await toBlob(await cropCanvas(P,loc.page,loc.box,1500),.9)})}
+ if(!items.length)return {ok:false};
+ const groups=[];for(let i=0;i<items.length;i+=LIM.images)groups.push(items.slice(i,i+LIM.images));
+ S.zoom[node.id]={done:0,total:groups.length};zoomBanner(node);
+ const res=await Promise.allSettled(groups.map(async grp=>{
+  const ctx=grp.map((it,i)=>it.type==='eqs'
+   ?`Image ${i+1}: a stack of equations from the paper, labelled on the left from top to bottom:\n`+it.eqs.map(e=>`  ${e.key} = ${e.id||'equation'} (page ${e.page||'?'}); current guess from extracted text: ${e.latex||'none'}`).join('\n')
+   :`Image ${i+1}: key ${it.v.key}, ${it.v.id||'a figure or table'} on page ${it.page}${it.full?' (the whole page: find the figure on it)':' (cropped from the page, caption included when found)'}.\n  Caption as extracted: "${(it.v.caption||'').slice(0,300)}"\n  What the paper's text says about it: "${mentions(node,it.v)}"\n  Description written from the text alone: ${it.v.shows||''} ${it.v.why||''}`).join('\n\n');
+  const prompt=`You are helping a newcomer understand the paper "${b.title}" (${b.tldr||''}). You are shown ${grp.length} image(s) taken from its PDF, described here in order:\n\n${ctx}\n\nFor each figure or table image, describe what you can actually see, in the context of the paper's argument. For an equations image, copy each labelled equation exactly as LaTeX.\nReturn JSON {"visuals":[{"key":"V1","id":"label as printed, e.g. Figure 3","caption":"short caption","shows":"what it shows, specific to what you see","how_to_read":"axes and units, colours and legend, rows and columns, what to look at first","why":"which claim of the paper it supports","table":{"columns":[""],"rows":[[""]]}}],"equations":[{"key":"E1","latex":"exact LaTeX, no $ delimiters","says":"one plain sentence","symbols":[{"sym":"LaTeX, no $","meaning":""}]}]}\nRules: write maths inside text as LaTeX between $...$. Copy numbers and table cells exactly as printed (at most 14 rows and 8 columns; if bigger, keep the most important rows and say so in how_to_read). Omit "table" for figures. If an image does not match its description, describe what is actually shown and say so.`;
+  const r=await askJSON(prompt,{tier:'default',images:grp.map(it=>it.blob)});
+  S.zoom[node.id].done++;zoomBanner(node);return r}));
+ let ok=0,err=null;
+ res.forEach(x=>{if(x.status!=='fulfilled'){err=x.reason;return}const r=x.value||{};
+  (r.visuals||[]).forEach(y=>{const v=(b.visuals||[]).find(v=>v.key===y.key);if(!v)return;['caption','shows','how_to_read','why'].forEach(k=>{if(y[k])v[k]=y[k]});if(y.id)v.id=y.id;
+   if(y.table&&Array.isArray(y.table.columns)&&Array.isArray(y.table.rows)&&y.table.rows.length)v.table=y.table;v.seen=true;v.reconstructed=false;ok++});
+  (r.equations||[]).forEach(y=>{const e=(b.equations||[]).find(e=>e.key===y.key);if(!e)return;if(y.latex){e.latex=y.latex;e.seen=true;e.reconstructed=false;ok++}if(y.says)e.says=y.says;if(Array.isArray(y.symbols)&&y.symbols.length)e.symbols=y.symbols})});
+ S.zoom[node.id]=err&&!ok?{error:errText(err)}:null;
+ saveNode(node);if(S.cur===node.id){const y=window.scrollY;renderNode();window.scrollTo(0,y)}
+ return {ok:ok>0,err};
+}
+function autoZoom(node){
+ if(!LIM.images||!S.pdf[node.id])return;const b=node.bd;
+ const eKeys=(b.equations||[]).filter(e=>locate(node,e,'eq')).map(e=>e.key).slice(0,8);
+ const slots=Math.max(1,2*LIM.images-(eKeys.length?1:0));
+ const vis=[...(b.visuals||[])].sort((x,y)=>(x.rank||99)-(y.rank||99)).slice(0,Math.min(8,slots));
+ zoom(node,vis.map(v=>v.key),eKeys);
+}
+function zoomBanner(node){
+ const el=$('#zoomBanner');if(!el||S.cur!==node.id)return;const z=S.zoom[node.id];el.textContent='';
+ if(!z){el.hidden=true;return}el.hidden=false;
+ if(z.error){el.append(h('span','err','Could not check the figures as images: '+z.error));return}
+ el.append(h('span','spin'),'Looking closely at the key figures, tables and equations as images'+(z.total>1?' ('+z.done+' of '+z.total+' batches done)':'')+'. You can read on; cards update when it finishes.');
+}
+
+async function searchTopic(q){
+ setTab('reader');const st=steps(['Searching arXiv through alphaXiv','Picking the best starting papers']);
+ try{st(0);const raw=await axSearch(q,q.split(/\s+/).filter(w=>w.length>2).slice(0,6));st(1);
+  const j=await askJSON(`A newcomer searched for "${q}". From these search results, pick up to 5 papers that are good places to start, most foundational first. Use only papers present in the results and copy their arXiv ids exactly.\nReturn JSON {"papers":[{"title":"","authors":"","year":"","arxiv":"","why":"one sentence on why to start here"}]}\n\nRESULTS:\n${raw.slice(0,30000)}`,{tier:'quick'});
+  prog.textContent='';prog.appendChild(h('p',null,'Papers to start with:'));
+  (j.papers||[]).forEach(p=>prog.appendChild(candEl(p,null)));
+ }catch(e){fail(e)}
+}
+
+/* ---------- rendering a node ---------- */
+const art=$('#paper');
+const SHORT={"The question": "Question", "Background": "Background", "Protocol": "Protocol", "Design rationale": "Design", "Key equations": "Equations", "Figures and tables": "Figures", "Results": "Results", "Limits": "Limits", "Glossary": "Glossary", "Ask": "Ask", "Your notes": "Notes", "Like you're five": "ELI5", "How it works": "How it works", "The maths": "Maths", "Worked example": "Example", "Why researchers use it": "Why used", "Where it comes from": "Origin"};
+// A collapsible section: tap its heading to fold it. Folded sections are remembered across papers.
+function sec(label,heading){
+ const key=label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const d=h('details','sec');d.id='s-'+key;d.dataset.key=key;d.dataset.short=SHORT[label]||label;d.open=!LS.get('folded',{})[key];
+ const sm=h('summary');const tx=h('div','st');tx.appendChild(h('h3',null,label));if(heading)tx.appendChild(h('h4',null,heading));sm.append(tx,h('span','chev'));d.appendChild(sm);
+ d.addEventListener('toggle',()=>{const f=LS.get('folded',{});if(d.open)delete f[key];else f[key]=1;LS.set('folded',f);tocState()});
+ art.appendChild(d);return d;
+}
+// Sticky contents bar: jump to a section, see where you are, fold or unfold everything.
+function buildToc(){
+ const secs=[...art.querySelectorAll('details.sec')];if(secs.length<3)return;
+ const nav=h('nav','toc');nav.id='toc';nav.setAttribute('aria-label','Sections');const row=h('div','tocrow');
+ secs.forEach(d=>{const b=h('button',null,d.dataset.short);b.type='button';b.dataset.for=d.id;b.onclick=()=>{d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};row.appendChild(b)});
+ const all=h('button','all','Collapse all');all.type='button';all.onclick=()=>{const anyOpen=secs.some(d=>d.open);secs.forEach(d=>{d.open=!anyOpen});const top=nav.getBoundingClientRect().top+window.scrollY-6;if(anyOpen&&window.scrollY>top)window.scrollTo({top})};
+ nav.append(row,all);art.insertBefore(nav,secs[0]);tocState();
+}
+function tocState(){
+ const nav=$('#toc');if(!nav)return;const secs=[...art.querySelectorAll('details.sec')];
+ nav.querySelector('.all').textContent=secs.some(d=>d.open)?'Collapse all':'Expand all';
+ const line=nav.getBoundingClientRect().bottom+56;let cur=secs[0];secs.forEach(d=>{if(d.getBoundingClientRect().top<=line)cur=d});
+ nav.querySelectorAll('.tocrow button').forEach(b=>{const on=b.dataset.for===cur.id;b.classList.toggle('on',on);b.classList.toggle('folded',!document.getElementById(b.dataset.for)?.open);
+  if(on&&b.dataset.was!=='1'){const r=nav.querySelector('.tocrow');r.scrollTo({left:b.offsetLeft-r.clientWidth/2+b.offsetWidth/2,behavior:'auto'})}b.dataset.was=on?'1':''});
+}
+let tocRaf=0;addEventListener('scroll',()=>{if(!tocRaf)tocRaf=requestAnimationFrame(()=>{tocRaf=0;tocState()})},{passive:true});
+
+function badge(node){
+ const f=node.fidelity;
+ if(f==='pdf'){const nv=(node.bd.visuals||[]).filter(v=>v.seen).length+(node.bd.equations||[]).filter(e=>e.seen).length;return h('span','badge exact','Read all '+(node.pages||'')+' pages of text'+(nv?'; '+nv+' figures, tables and equations checked as images':''))}
+ if(f==='pages')return h('span','badge exact','Read from page images: figures, tables and equations seen as printed');
+ if(f==='sample')return h('span','badge','Example breakdown written for this demo. Paste a link above to read your own.');
+ if(f==='concept')return h('span','badge text','Concept note written by Claude from general knowledge. Check it against a source.');
+ return h('span','badge text','Read from extracted text: equations and tables were rebuilt where marked');
+}
+function renderNode(){
+ const node=S.nodes[S.cur];art.textContent='';if(!node)return;buildTermRe(node);const b=node.bd||{};
+ const k=h('p','kicker');
+ if(node.arxiv){k.append('arXiv:'+node.arxiv+' · ');k.append(link(absUrl(node.arxiv),'abstract'));k.append(' · ');k.append(link('https://www.alphaxiv.org/abs/'+node.arxiv,'alphaXiv'));k.append(' · ')}
+ k.append('Level '+(node.depth||0)+' of your trail');art.appendChild(k);
+ art.appendChild(R('h2','title',b.title||'Untitled'));
+ art.appendChild(h('p','authors',[b.authors,b.year,b.field].filter(Boolean).join(' · ')));
+ const bs=h('div');bs.appendChild(badge(node));
+ if((node.fidelity==='text'||node.fidelity==='pdftext')&&node.kind==='paper'){const up=h('label','btn small','Upload the PDF for exact figures');up.htmlFor='pdfIn';up.style.display='inline-flex';up.style.alignItems='center';bs.appendChild(up);if(node.arxiv){bs.append(' ');bs.appendChild(link('https://arxiv.org/pdf/'+node.arxiv,'Get the PDF from arXiv'))}}
+ art.appendChild(bs);
+ const zb=h('p','zoom');zb.id='zoomBanner';zb.hidden=true;art.appendChild(zb);setTimeout(()=>zoomBanner(node),0);
+ if(b.bridge){const br=h('div','bridge');br.appendChild(h('b',null,node.via?'How this explains "'+node.via+'"':'How this connects'));br.appendChild(R('div',null,b.bridge));art.appendChild(br)}
+ if(b.tldr)art.appendChild(R('p','tldr',b.tldr));
+ if(node.kind==='concept'){renderConcept(node);buildToc();return}
+ if(b.question||b.hypothesis){const s=sec('The question','What they set out to find');if(b.question)s.appendChild(R('p',null,b.question));if(b.hypothesis){const p=h('p');p.appendChild(h('b',null,'Hypothesis: '));rich(p,b.hypothesis);s.appendChild(p)}}
+ if(b.background?.length){const s=sec('Background','What you need to know first');const ul=h('ul');b.background.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
+ if(b.protocol?.length){const s=sec('Protocol','What they literally did');const ol=h('ol','protocol');b.protocol.forEach(p=>{const li=h('li');const d=h('div');d.appendChild(h('b',null,p.label||''));rich(d,p.what);li.appendChild(d);ol.appendChild(li)});s.appendChild(ol)}
+ if(b.design?.length){const s=sec('Design rationale','Why the experiments look like this');const g=h('div','cards');b.design.forEach(d=>{const c=h('div','card');c.appendChild(h('span','lab','Choice'));c.appendChild(R('div',null,d.choice));c.appendChild(h('span','lab','Why: what it tests or rules out'));c.appendChild(R('div',null,d.why));if(d.instead_of){c.appendChild(h('span','lab','Instead of'));c.appendChild(R('div',null,d.instead_of))}g.appendChild(c)});s.appendChild(g)}
+ if(b.equations?.length){const s=sec('Key equations','The maths behind the method');const g=h('div','cards');b.equations.forEach(e=>g.appendChild(eqCard(node,e)));s.appendChild(g)}
+ if(b.visuals?.length){const s=sec('Figures and tables','What each one shows and how to read it');const g=h('div','cards');b.visuals.forEach(v=>g.appendChild(visCard(node,v)));s.appendChild(g);
+  if(!S.pdf[node.id]&&node.fidelity!=='sample')s.appendChild(h('p','note',(node.fidelity==='pages'||node.fidelity==='pdf')?'Upload the same PDF again to see the original figures and check more of them on this device.':'Upload the PDF to see each original figure next to its explanation.'))}
+ if(b.results?.length){const s=sec('Results','What they found');const ul=h('ul');b.results.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
+ if(b.limits?.length){const s=sec('Limits','What this does not show');const ul=h('ul');b.limits.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
+ glossaryAndAsk(node);
+ buildToc();
+}
+function seenBadge(node,item){
+ if(node.fidelity==='sample'||node.kind==='concept')return null;
+ if(item.seen)return h('span','badge exact','Seen as printed');
+ return h('span','badge text',item.reconstructed?'Rebuilt from extracted text':'From the caption and text');
+}
+function closerBtn(node,item,isEq){
+ if(item.seen||!S.pdf[node.id]||!LIM.images||!S.sample)return null;
+ if(isEq&&!locate(node,item,'eq'))return null;
+ const b=h('button','btn small',isEq?'Check against the original':'Look closer at the original');b.type='button';
+ b.onclick=async()=>{b.disabled=true;b.textContent='Looking…';const r=await zoom(node,isEq?[]:[item.key],isEq?[item.key]:[]);if(!r.ok){b.disabled=false;b.textContent=r.err?errText(r.err):'Could not find it on the page';}};
+ return b;
+}
+function eqCard(node,e){
+ const c=h('div','card eq');c.appendChild(h('span','lab',(e.id||'Equation')+(e.page?' · page '+e.page:'')));
+ const bg=seenBadge(node,e);if(bg)c.appendChild(bg);
+ if(e.latex)c.appendChild(mathNode(e.latex,true));
+ if(S.pdf[node.id]&&locate(node,e,'eq'))c.appendChild(snapEl(node,e,'eq'));
+ if(e.says)c.appendChild(R('p',null,e.says));
+ if(e.symbols?.length){const t=h('table','sym');e.symbols.forEach(s=>{const tr=h('tr');const a=h('td');a.appendChild(mathNode(s.sym,false));tr.appendChild(a);tr.appendChild(R('td',null,s.meaning));t.appendChild(tr)});c.appendChild(t)}
+ const cb=closerBtn(node,e,true);if(cb)c.appendChild(cb);
+ return c;
+}
+function visCard(node,v){
+ const c=h('div','card');c.appendChild(h('span','lab',(v.id||'')+(v.page?' · page '+v.page:'')));
+ const bg=seenBadge(node,v);if(bg)c.appendChild(bg);
+ if(v.caption)c.appendChild(R('p',null,v.caption)).style.fontWeight='600';
+ if(S.pdf[node.id]&&(v.page||v.region))c.appendChild(snapEl(node,v,v.kind==='table'?'table':'figure'));
+ if(v.table&&v.table.columns&&v.table.rows&&v.table.rows.length){
+  const wrap=h('div','scroll');const t=h('table','data');const tr=h('tr');v.table.columns.forEach(x=>tr.appendChild(rich(h('th'),x,true)));const th=h('thead');th.appendChild(tr);t.appendChild(th);const tb=h('tbody');
+  v.table.rows.forEach(r=>{const row=h('tr');(r||[]).forEach(x=>{const td=rich(h('td'),x,true);if(/^[\s\d.,±%+\-–−()×eE]+$/.test(String(x))&&/\d/.test(String(x)))td.className='num';row.appendChild(td)});tb.appendChild(row)});t.appendChild(tb);wrap.appendChild(t);c.appendChild(wrap);
+  c.appendChild(h('p','note','Table re-typed by Claude'+(S.pdf[node.id]?'; the original is shown above.':'.')));
+ }
+ if(v.shows){c.appendChild(h('span','lab','What it shows'));c.appendChild(R('div',null,v.shows))}
+ if(v.how_to_read){c.appendChild(h('span','lab','How to read it'));c.appendChild(R('div',null,v.how_to_read))}
+ if(v.why){c.appendChild(h('span','lab','Why it matters'));c.appendChild(R('div',null,v.why))}
+ const cb=closerBtn(node,v,false);if(cb){cb.style.marginTop='10px';c.appendChild(cb)}
+ return c;
+}
+function renderConcept(node){
+ const b=node.bd;
+ if(b.eli5){const s=sec('Like you\'re five','The idea in one picture');s.appendChild(R('p',null,b.eli5))}
+ if(b.how?.length){const s=sec('How it works','Step by step');const ol=h('ol','protocol');b.how.forEach(x=>{const li=h('li');li.appendChild(R('div',null,x));ol.appendChild(li)});s.appendChild(ol)}
+ if(b.equation&&b.equation.latex){const s=sec('The maths');s.appendChild(eqCard(node,b.equation))}
+ if(b.example){const s=sec('Worked example');s.appendChild(R('p',null,b.example))}
+ if(b.why_used){const s=sec('Why researchers use it');s.appendChild(R('p',null,b.why_used))}
+ if(b.origin_note){const s=sec('Where it comes from');s.appendChild(R('p',null,b.origin_note))}
+ glossaryAndAsk(node);
+}
+function glossaryAndAsk(node){
+ const b=node.bd;
+ if(b.terms?.length){const s=sec('Glossary','Every term to tap');const ch=h('div','chips');b.terms.forEach(t=>{const x=h('button','term',t.term);x.type='button';x.dataset.term=t.term;ch.appendChild(x)});s.appendChild(ch)}
+ const s=sec('Ask','Ask this paper anything');const f=h('form','ask');const inp=h('input');inp.placeholder='e.g. Why did they pick this baseline?';inp.setAttribute('aria-label','Question about this paper');const btn=h('button','btn','Ask');btn.type='submit';f.append(inp,btn);const out=h('div','answer');s.append(f,out);
+ f.onsubmit=async ev=>{ev.preventDefault();const q=inp.value.trim();if(!q)return;out.textContent='Thinking…';
+  try{await ensureSrc(node);const ctx=S.src[node.id]?sliceBytes(S.src[node.id],120000):'';let im=null,which='';
+   const fm=q.match(/(fig(?:ure)?|table|eq(?:uation)?)\.?\s*(\d+)/i);
+   if(fm&&S.pdf[node.id]&&LIM.images){const isEq=/^eq/i.test(fm[1]);const pool=isEq?(b.equations||[]):(b.visuals||[]);const it=pool.find(x=>new RegExp('\\b'+fm[2]+'\\b').test(String(x.id||''))&&(isEq||(/^t/i.test(fm[1])===(x.kind==='table'))));
+    const loc=it&&locate(node,it,isEq?'eq':it.kind==='table'?'table':'figure');if(loc){im=await toBlob(await cropCanvas(S.pdf[node.id],loc.page,loc.box,1500),.9);which=it.id||''}}
+   const prompt=`You are a research mentor answering a newcomer's question about the paper "${b.title}". Answer in 80-200 words of plain text, no markdown headings. Write maths as LaTeX between $...$. If the answer is not in the paper, say so.${im?'\n\nAttached image: '+which+' as printed in the paper.':''}\n\nBREAKDOWN:\n${JSON.stringify(b).slice(0,20000)}\n\n${ctx?'PAPER TEXT:\n'+ctx:''}\n\nQUESTION: ${q}`;
+   const opts={modelTier:'default',onText:({text})=>{out.textContent=text}};if(im)opts.images=[im];
+   const r=await S.sample(prompt,opts);out.textContent='';rich(out,r.text)}catch(e){out.textContent=errText(e)}};
+ if(notesCount(node)){const ns=sec('Your notes','Questions you asked and terms you looked up');ns.appendChild(notesListEl(node,false))}
+}
+
+/* ---------- crumbs, trail, notebook ---------- */
+function pathTo(id){const p=[];let n=S.nodes[id];const seen=new Set();while(n&&!seen.has(n.id)){seen.add(n.id);p.unshift(n);n=n.parent?S.nodes[n.parent]:null}return p}
+function renderCrumbs(){
+ const c=$('#crumbs');c.textContent='';const p=pathTo(S.cur);if(p.length<2)return;
+ p.forEach((n,i)=>{if(i){c.append('›');if(n.via)c.appendChild(h('em',null,n.via));c.append('›')}const b=h('button',null,shortT(n.bd?.title,34));b.type='button';b.onclick=()=>show(n.id);if(n.id===S.cur)b.style.fontWeight='600';c.appendChild(b)});
+}
+function renderTree(){
+ const t=$('#tree');t.textContent='';const all=Object.values(S.nodes).filter(n=>n.fidelity!=='sample'||Object.values(S.nodes).some(c=>c.parent===n.id)||S.cur===n.id);
+ const kids=id=>all.filter(n=>n.parent===id).sort((a,b)=>a.ts-b.ts);
+ const roots=all.filter(n=>!n.parent||!S.nodes[n.parent]).sort((a,b)=>b.ts-a.ts);
+ if(!roots.length){t.appendChild(h('p','empty','Nothing yet. Read a paper and dive into a term to start a trail.'));return}
+ const mk=list=>{const ul=h('ul');list.forEach(n=>{const li=h('li');const b=rich(h('button',n.id===S.cur?'cur':''),n.bd?.title||n.id,true);b.type='button';b.onclick=()=>show(n.id);li.appendChild(b);li.appendChild(h('small',null,[n.via?'via "'+n.via+'"':'',n.kind==='concept'?'concept note':'paper','level '+(n.depth||0)].filter(Boolean).join(' · ')));const k=kids(n.id);if(k.length)li.appendChild(mk(k));ul.appendChild(li)});return ul};
+ t.appendChild(mk(roots));
+}
+function fmtDate(ts){try{return ts?new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):''}catch(e){return ''}}
+const NB={terms:{page:1,size:LS.get('nbsize_terms',10)},papers:{page:1,size:LS.get('nbsize_papers',10)}};
+// One paged list: a size picker, "Showing 11–20 of 57", rows, and Google-style page numbers.
+function pagedList(key,items,rowFn,emptyText,noun){
+ const st=NB[key];const list=$('#nb_'+key+'_rows'),pager=$('#nb_'+key+'_pager'),info=$('#nb_'+key+'_info'),count=$('#nb_'+key+'_count');
+ list.textContent='';pager.textContent='';
+ const total=items.length,pages=Math.max(1,Math.ceil(total/st.size));if(st.page>pages)st.page=pages;if(st.page<1)st.page=1;
+ count.textContent=total?String(total):'';
+ if(!total){info.textContent='';list.appendChild(h('p','empty',emptyText));return}
+ const from=(st.page-1)*st.size;items.slice(from,from+st.size).forEach(it=>list.appendChild(rowFn(it)));
+ info.textContent='Showing '+(from+1)+'–'+Math.min(total,from+st.size)+' of '+total+' '+noun;
+ if(pages<=1)return;
+ const go=p=>{st.page=p;renderNotebook();const sec=$('#nb_'+key);const top=sec.getBoundingClientRect().top+window.scrollY-10;if(window.scrollY>top)window.scrollTo({top})};
+ const btn=(label,p,opts={})=>{const b=h('button',opts.cls||'',label);b.type='button';if(opts.aria)b.setAttribute('aria-label',opts.aria);if(p===st.page&&!opts.nav){b.setAttribute('aria-current','page');b.disabled=true}if(opts.disabled)b.disabled=true;else b.onclick=()=>go(p);pager.appendChild(b)};
+ btn('‹ Previous',st.page-1,{nav:1,cls:'nav',disabled:st.page===1,aria:'Previous page'});
+ let a=Math.max(1,st.page-5),z=Math.min(pages,a+9);a=Math.max(1,z-9);
+ if(a>1){btn('1',1);if(a>2)pager.appendChild(h('span','gap','…'))}
+ for(let p=a;p<=z;p++)btn(String(p),p,{aria:'Page '+p});
+ if(z<pages){if(z<pages-1)pager.appendChild(h('span','gap','…'));btn(String(pages),pages)}
+ btn('Next ›',st.page+1,{nav:1,cls:'nav',disabled:st.page===pages,aria:'Next page'});
+}
+function termRow(t){
+ const d=h('details','nbrow');const s=h('summary');const name=rich(h('span','name'),t.term,true);s.appendChild(name);
+ if(t.paperTitle)s.appendChild(h('span','meta',shortT(t.paperTitle,48)));d.appendChild(s);
+ const body=h('div','nbbody');body.appendChild(rich(h('div','explain'),t.eli5,true));
+ if(t.meaning){const m=h('p','note');m.appendChild(h('b',null,'In that paper: '));rich(m,t.meaning,true);body.appendChild(m)}
+ if(t.origin&&t.origin.title){const o=h('p','note');o.append('Source: '+t.origin.title+(t.origin.authors?' · '+t.origin.authors:'')+(t.origin.year?' · '+t.origin.year:'')+' ');if(parseArxiv(t.origin.arxiv||''))o.appendChild(link(absUrl(parseArxiv(t.origin.arxiv)),'arXiv'));body.appendChild(o)}
+ const row=h('div','row');
+ if(t.paperId&&S.nodes[t.paperId]){const b=h('button','btn small','Open margin note');b.type='button';b.onclick=()=>{show(t.paperId);openTerm(t.term)};row.appendChild(b);
+  const p=h('button','btn small','Go to paper');p.type='button';p.onclick=()=>show(t.paperId);row.appendChild(p)}
+ if(row.children.length)body.appendChild(row);d.appendChild(body);return d;
+}
+function paperRow(n){
+ const d=h('details','nbrow');const s=h('summary');s.appendChild(rich(h('span','name'),n.bd?.title||n.id,true));
+ s.appendChild(h('span','meta',[n.kind==='concept'?'Concept note':'',fmtDate(n.ts),(n.chats||[]).length?(n.chats.length+' saved chat'+(n.chats.length>1?'s':'')):''].filter(Boolean).join(' · ')));d.appendChild(s);
+ const body=h('div','nbbody');if(n.bd?.tldr)body.appendChild(rich(h('p'),n.bd.tldr,true));
+ const meta=[n.bd?.authors,n.bd?.year,n.arxiv?'arXiv:'+n.arxiv:'',n.via?'reached via "'+n.via+'"':'','level '+(n.depth||0)+' of its trail'].filter(Boolean).join(' · ');body.appendChild(h('p','note',meta));
+ const row=h('div','row');const b=h('button','btn small','Open');b.type='button';b.onclick=()=>show(n.id);row.appendChild(b);body.appendChild(row);
+ d.appendChild(body);return d;
+}
+function renderNotebook(){
+ const q=termKey($('#nbSearch').value);S.termRe=null;
+ const terms=Object.values(S.terms).filter(t=>!q||termKey(t.term).includes(q)||termKey(t.eli5).includes(q)||termKey(t.paperTitle).includes(q)).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ const papers=Object.values(S.nodes).filter(n=>n.fidelity!=='sample').filter(n=>!q||termKey(n.bd?.title).includes(q)||termKey(n.bd?.tldr).includes(q)||termKey(n.via).includes(q)).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ pagedList('terms',terms,termRow,Object.keys(S.terms).length?'No terms match your search.':'Terms you open are saved here automatically.','terms');
+ pagedList('papers',papers,paperRow,Object.values(S.nodes).some(n=>n.fidelity!=='sample')?'No papers match your search.':'Papers you read are saved here.','papers');
+ if(!$('#nbSync').textContent)$('#nbSync').textContent=S.db&&S.uid?'Saved to your account, private to you, on every device.':'Saved in this browser only.';
+ if(S.cur)buildTermRe(S.nodes[S.cur]);
+}
+$('#nbBackup').onclick=e=>exportAll(e.currentTarget);
+$('#nbRestoreIn').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importAll(f,$('#nbRestoreOut'))};
+$('#nbSearch').oninput=()=>{NB.terms.page=1;NB.papers.page=1;renderNotebook()};
+['terms','papers'].forEach(k=>{const sel=$('#nb_'+k+'_size');sel.value=String(NB[k].size);sel.onchange=()=>{NB[k].size=+sel.value;NB[k].page=1;LS.set('nbsize_'+k,NB[k].size);renderNotebook()};
+ const det=$('#nb_'+k);det.open=LS.get('nbopen_'+k,true);det.addEventListener('toggle',()=>LS.set('nbopen_'+k,det.open))});
+
+$('#nbCopy').onclick=async()=>{
+ const md=['# Paper Lens notebook','','## Terms',...Object.values(S.terms).sort((a,b)=>a.term.localeCompare(b.term)).map(t=>`- **${t.term}**: ${t.eli5}${t.origin&&t.origin.title?` _(origin: ${t.origin.title}${t.origin.year?', '+t.origin.year:''}${t.origin.arxiv?', arXiv:'+t.origin.arxiv:''})_`:''}${t.paperTitle?` (from: ${t.paperTitle})`:''}`),'','## Papers',...Object.values(S.nodes).filter(n=>n.fidelity!=='sample').map(n=>`- ${n.bd?.title||n.id}${n.arxiv?' (arXiv:'+n.arxiv+')':''}${n.via?' via "'+n.via+'"':''}: ${n.bd?.tldr||''}`)].join('\n');
+ try{await navigator.clipboard.writeText(md);$('#nbCopy').textContent='Copied'}catch(e){const ta=h('textarea');ta.value=md;ta.style.cssText='width:100%;min-height:200px;margin-top:10px';$('#nbCopy').after(ta);ta.select();$('#nbCopy').textContent='Select and copy below'}
+ setTimeout(()=>{$('#nbCopy').textContent='Copy as Markdown'},2500);
+};
+
+/* ---------- margin note (term sheet) ---------- */
+const margin=$('#margin'),sheet=$('#sheet'),scrim=$('#scrim');
+function openSheet(){margin.classList.add('open');scrim.classList.add('open')}
+function closeSheet(){margin.classList.remove('open');scrim.classList.remove('open');if(S.stack){S.stack=[];S.noteCur=null;updateBack()}}
+$('#closeSheet').onclick=closeSheet;scrim.onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t&&t.dataset.term){e.preventDefault();openTerm(t.dataset.term)}});
+
+/* ---------- margin-note history (Back) and saved notes per paper ---------- */
+S.stack=[];S.noteCur=null;
+const noteVisible=()=>margin.classList.contains('open')||matchMedia('(min-width:961px)').matches;
+const noteLabel=n=>n.type==='term'?'“'+shortT(n.term,20)+'”':n.type==='list'?'your notes':'your question';
+function pushNote(next,opts){if(!(opts&&opts.back)&&S.noteCur&&noteVisible()&&!(S.noteCur.type===next.type&&S.noteCur.id===next.id&&S.noteCur.term===next.term))S.stack.push(S.noteCur);S.noteCur=next;updateBack()}
+function updateBack(){const b=$('#sheetBack');const p=S.stack[S.stack.length-1];b.hidden=!p;if(p)b.textContent='‹ Back to '+noteLabel(p)}
+function openNote(n,opts){const node=S.nodes[S.cur];
+ if(n.type==='term')openTerm(n.term,opts);
+ else if(n.type==='chat'){const c=(node?.chats||[]).find(c=>c.id===n.id);if(c)openPassage(null,'resume',c,opts);else{S.noteCur=null;const p=S.stack.pop();if(p)openNote(p,{back:true});else updateBack()}}
+ else if(n.type==='list')renderNotesList(opts)}
+$('#sheetBack').onclick=()=>{const p=S.stack.pop();if(p)openNote(p,{back:true})};
+$('#sheetNotes').onclick=()=>{openSheet();renderNotesList()};
+function chatsOf(node){return node?.chats||[]}
+function termsOf(node){return Object.values(S.terms).filter(t=>t.paperId===node?.id).sort((a,b)=>(b.ts||0)-(a.ts||0))}
+function notesCount(node){return chatsOf(node).length+termsOf(node).length}
+function notesListEl(node,inSheet){
+ const wrap=h('div','notes');const chats=chatsOf(node),terms=termsOf(node);
+ if(!chats.length&&!terms.length){wrap.appendChild(h('p','note','Nothing yet. Highlight any text and tap Ask about it, or tap a highlighted term. Everything you ask is saved here with this paper.'));return wrap}
+ if(chats.length){wrap.appendChild(h('h5','nh','Questions you asked ('+chats.length+')'));
+  chats.forEach(c=>{const b=h('button','chatitem');b.type='button';const q=h('span','cq');rich(q,'“'+shortT(c.quote,140)+'”',true);b.appendChild(q);
+   b.appendChild(h('span','cm',(c.qa.length===1?'1 question':c.qa.length+' questions')+' · '+fmtDate(c.upd||c.ts)+(c.qa[0]?' · first: '+shortT(c.qa[0].q,60):'')));
+   b.onclick=()=>{if(!inSheet)openSheet();openPassage(null,'resume',c)};wrap.appendChild(b)})}
+ if(terms.length){wrap.appendChild(h('h5','nh','Terms you looked up ('+terms.length+')'));const ch=h('div','chips');
+  terms.forEach(t=>{const x=h('button','term',t.term);x.type='button';x.dataset.term=t.term;ch.appendChild(x)});wrap.appendChild(ch)}
+ return wrap;
+}
+function renderNotesList(opts){
+ const node=S.nodes[S.cur];if(!node)return;pushNote({type:'list'},opts);S.sheetTerm=null;sheet.textContent='';
+ $('#sheetFrom').textContent='Margin note · '+shortT(node.bd?.title||'',36);
+ sheet.appendChild(h('h3',null,'Your notes on this paper'));sheet.appendChild(notesListEl(node,true));
+}
+function refreshNotes(node){
+ const n=notesCount(node);$('#sheetNotes').textContent=n?'Your notes ('+n+')':'Your notes';
+ if(S.cur!==node.id)return;const old=$('#s-your-notes');
+ if(old){[...old.children].slice(1).forEach(x=>x.remove());old.appendChild(notesListEl(node,false))}
+ else if(n){const s=sec('Your notes','Questions you asked and terms you looked up');s.appendChild(notesListEl(node,false));const t=$('#toc');if(t)t.remove();buildToc()}
+ if(S.noteCur&&S.noteCur.type==='list'&&noteVisible())renderNotesList({back:true});
+}
+function saveChat(node,chat){
+ node.chats=node.chats||[];if(!node.chats.some(c=>c.id===chat.id))node.chats.unshift(chat);
+ node.chats.sort((a,b)=>(b.upd||b.ts)-(a.upd||a.ts));if(node.chats.length>60)node.chats.length=60;
+ saveNode(node);refreshNotes(node);
+}
+function persistLevels(t){
+ const node=S.nodes[S.cur];const k=termKey(t.term);
+ const bt=(node?.bd?.terms||[]).find(x=>termKey(x.term)===k);if(bt){bt.levels={...(bt.levels||{}),...t.levels};saveNode(node)}
+ const sk=safeId(k);if(S.terms[sk]){S.terms[sk].levels={...(S.terms[sk].levels||{}),...t.levels};persist('terms',sk,S.terms[sk])}
+}
+
+async function openTerm(surface,opts){
+ const node=S.nodes[S.cur];let t=findTerm(surface);
+ pushNote({type:'term',term:t?t.term:surface},opts);S.level='eli5';openSheet();
+ if(!t){sheet.textContent='';sheet.appendChild(h('h3',null,surface));const p=h('p','note');p.append(h('span','spin'),'Looking it up in the context of this paper…');sheet.appendChild(p);
+  try{t=await defineNew(surface,node)}catch(e){sheet.appendChild(h('p','err',errText(e)));return}if(S.noteCur&&S.noteCur.type==='term')S.noteCur.term=t.term}
+ renderSheet(t);saveTerm(t,node);refreshNotes(node);
+}
+async function defineNew(surface,node){
+ await ensureSrc(node);const src=S.src[node.id]||'';const i=src.toLowerCase().indexOf(surface.toLowerCase());
+ const ctx=i>=0?src.slice(Math.max(0,i-1800),i+1800):JSON.stringify(node.bd).slice(0,8000);
+ const j=await askJSON(`A newcomer reading "${node.bd.title}" selected the words "${surface}". Explain them as used in this paper.\nReturn JSON {"term":"the cleaned-up term","eli5":"1-2 sentences for a 5-year-old with one everyday analogy","meaning":"precise meaning in this paper, one sentence","origin":{"title":"paper that introduced or defined it, or empty","authors":"","year":"","arxiv":"arXiv id only if sure, else empty","basis":"cited in this paper|from memory"}}\nWrite maths as LaTeX between $...$.\n\nCONTEXT:\n${ctx}`,{tier:'quick'});
+ const t={term:j.term||surface,eli5:j.eli5||'',meaning:j.meaning||'',origin:j.origin||null};
+ if(node.bd.terms&&!node.bd.terms.some(x=>termKey(x.term)===termKey(t.term))){node.bd.terms.push(t);const y=window.scrollY;renderNode();window.scrollTo(0,y);saveNode(node)}
+ return t;
+}
+function renderSheet(t){
+ S.sheetTerm=t;const node=S.nodes[S.cur];sheet.textContent='';
+ $('#sheetFrom').textContent='Margin note · '+shortT(node?.bd?.title||'',36);
+ sheet.appendChild(rich(h('h3'),t.term,true));
+ const seg=h('div','seg');const out=h('div','explain');
+ [['eli5','Like I\'m 5'],['student','Student'],['expert','Expert']].forEach(([k,l])=>{const b=h('button',null,l);b.type='button';b.setAttribute('aria-pressed',String(S.level===k));b.onclick=()=>{S.level=k;[...seg.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));level(t,k,out)};seg.appendChild(b)});
+ sheet.append(seg,out);level(t,'eli5',out);
+ let usedMore=false;const again=h('button','btn small',t.levels&&t.levels.more?'Show my other explanation':'Explain it another way');again.type='button';again.style.marginTop='8px';again.onclick=()=>{level(t,'more',out,usedMore);usedMore=true;again.textContent='Explain it another way'};sheet.appendChild(again);
+ if(t.meaning){const m=h('div','meaning');m.appendChild(h('b',null,'In this paper: '));rich(m,t.meaning);sheet.appendChild(m)}
+ const o=h('div','origin');o.appendChild(h('h5',null,'Where this idea comes from'));sheet.appendChild(o);
+ const og=t.origin;
+ if(og&&og.title){o.appendChild(candEl({title:og.title,authors:og.authors,year:og.year,arxiv:og.arxiv,why:og.basis==='cited in this paper'?'The source this paper cites.':'Suggested from Claude\'s knowledge. Check it.'},t))}
+ else o.appendChild(h('p','note','No single source paper is recorded for this term.'));
+ const find=h('button','btn small',S.ax==='missing'?'Suggest source papers':'Find source papers on arXiv');find.type='button';const res=h('div');o.append(find,res);
+ find.onclick=()=>findOrigins(t,res,find);
+ const concept=h('button','btn small','Open as a concept note');concept.type='button';concept.style.margin='8px 0 0 0';concept.onclick=()=>diveConcept(t);o.appendChild(concept);
+}
+async function level(t,lv,out,force){
+ out.textContent='';
+ if(lv==='eli5'&&t.eli5){rich(out,t.eli5);return}
+ if(!force&&t.levels&&t.levels[lv]){rich(out,t.levels[lv]);return}
+ out.textContent='Thinking…';const node=S.nodes[S.cur];
+ try{const r=await S.sample(`Explain the term "${t.term}" as it is used in the paper "${node.bd.title}" (${node.bd.tldr||''}).\nMeaning in this paper: ${t.meaning||'unknown'}\nAudience: ${LEVELS[lv]}.\nRules: 70-170 words of plain text. No headings, no bullet points. Write any maths as LaTeX between $...$. Start straight with the explanation.`,{modelTier:lv==='expert'?'default':'quick',onText:({text})=>{out.textContent=text}});
+  t.levels={...(t.levels||{}),[lv]:r.text};persistLevels(t);out.textContent='';rich(out,r.text)}catch(e){out.textContent=errText(e)}
+}
+function candEl(p,t){
+ const c=h('div','cand');c.appendChild(rich(h('b'),p.title||'',true));
+ const meta=[p.authors,p.year].filter(Boolean).join(', ');if(meta)c.appendChild(h('div','note',meta));
+ if(p.why)c.appendChild(rich(h('div','note'),p.why,true));
+ const row=h('div','row');const id=parseArxiv(p.arxiv||'');
+ if(id){const d=h('button','btn small','Dive in →');d.type='button';d.style.background='var(--red)';d.style.color='#fff';d.style.borderColor='var(--red)';d.onclick=()=>dive(id,t,row);row.appendChild(d);row.appendChild(link(absUrl(id),'arXiv:'+id))}
+ else if(t){const d=h('button','btn small','Explain as a concept note');d.type='button';d.onclick=()=>diveConcept(t,p);row.appendChild(d)}
+ c.appendChild(row);return c;
+}
+function depthOk(row,go){
+ const node=S.nodes[S.cur];const next=(node?.depth||0)+1;
+ if(next<=S.maxDepth)return go();
+ const w=h('div','note');w.style.width='100%';w.append('That would be level '+next+', past your limit of '+S.maxDepth+'. ');const b=h('button','btn small','Go anyway');b.type='button';b.onclick=()=>{w.remove();go()};w.appendChild(b);row.appendChild(w);
+}
+function dive(id,t,row){depthOk(row,()=>{closeSheet();readArxiv(id,{parent:S.cur,via:t?t.term:''})})}
+async function findOrigins(t,res,btn){
+ btn.disabled=true;res.textContent='';const p=h('p','note');p.append(h('span','spin'),'Searching…');res.appendChild(p);const node=S.nodes[S.cur];
+ try{let j;
+  if(S.ax!=='missing'&&S.mcp){const raw=await axSearch(`Which paper first introduced, or best explains for a beginner, "${t.term}" (${t.meaning||''})?`,[t.term]);
+   j=await askJSON(`A newcomer wants the paper that introduced or best explains "${t.term}" as used in "${node.bd.title}". From these search results pick up to 4 papers: the original source first if present, then the clearest explanations. Use only papers present in the results and copy arXiv ids exactly.\nReturn JSON {"papers":[{"title":"","authors":"","year":"","arxiv":"","why":"one sentence: original source, or why it explains it well"}]}\n\nRESULTS:\n${raw.slice(0,30000)}`,{tier:'quick'})}
+  else{j=await askJSON(`From your own knowledge, list up to 4 papers that introduced or best explain "${t.term}" (${t.meaning||''}). Give arXiv ids only if you are certain.\nReturn JSON {"papers":[{"title":"","authors":"","year":"","arxiv":"","why":""}]}`,{tier:'quick'});j.memory=true}
+  res.textContent='';if(j.memory)res.appendChild(h('p','note','From Claude\'s memory, since alphaXiv is not connected. Check before relying on these.'));
+  const ps=(j.papers||[]).filter(x=>x&&x.title);if(!ps.length)res.appendChild(h('p','note','Nothing clear came up.'));ps.forEach(x=>res.appendChild(candEl(x,t)));
+ }catch(e){res.textContent='';res.appendChild(h('p','err',errText(e)))}
+ btn.disabled=false;
+}
+async function diveConcept(t,src){
+ const parent=S.nodes[S.cur];const row=sheet.querySelector('.origin')||sheet;
+ depthOk(row,async()=>{closeSheet();setTab('reader');const st=steps(['Writing a concept note on "'+t.term+'"']);st(0);
+  try{const bd=await askJSON(`Write a concept note that teaches "${t.term}" to a newcomer who met it in the paper "${parent.bd.title}". ${src&&src.title?'It is associated with "'+src.title+'" ('+(src.year||'')+').':''}\nReturn JSON {"title":"${t.term.replace(/"/g,'')}","tldr":"one plain sentence","bridge":"2 sentences connecting it back to ${parent.bd.title.replace(/"/g,'')}","eli5":"short paragraph with one everyday analogy","how":["3-6 steps of how it works"],"equation":{"id":"","latex":"core formula with no $ delimiters, or empty","says":"","symbols":[{"sym":"","meaning":""}]},"example":"a tiny worked example with numbers","why_used":"why researchers use it","origin_note":"who introduced it and when, if known; say if unsure","terms":[{"term":"surface form used in your text","eli5":"","meaning":"","origin":{"title":"","authors":"","year":"","arxiv":"","basis":"from memory"}}]}\nInclude 5-10 terms. Write maths as LaTeX between $...$.`,{tier:'default'});
+   const id='concept-'+safeId(termKey(t.term)).slice(0,60)+'-'+Date.now().toString(36);
+   const node={id,kind:'concept',fidelity:'concept',bd,arxiv:'',parent:parent.id,via:t.term,depth:(parent.depth||0)+1,ts:Date.now()};
+   S.nodes[id]=node;done();show(id);saveNode(node)}catch(e){fail(e)}});
+}
+
+/* ---------- highlight anything → Explain / Ask about it ---------- */
+const bar=$('#selBar'),bExplain=$('#selExplain'),bAsk=$('#selAsk');let selTimer=null,sel=null;
+// Text of a node or selection with each rendered formula put back as its LaTeX source.
+function texText(root){
+ let out='';const walk=n=>{if(n.nodeType===3){out+=n.textContent;return}if(n.nodeType!==1&&n.nodeType!==11)return;
+  if(n.nodeType===1){if(n.classList.contains('math')&&n.dataset.tex){out+=n.dataset.d==='1'?' $$'+n.dataset.tex+'$$ ':'$'+n.dataset.tex+'$';return}
+   if(/^(mjx-|svg$)/i.test(n.tagName))return;if(/^(LI|P|DIV|TR|TD|TH|H\d|BLOCKQUOTE|B)$/.test(n.tagName))out+=' '}
+  n.childNodes.forEach(walk);if(n.nodeType===1&&/^(LI|P|DIV|TD|TH|B)$/.test(n.tagName))out+=' '};
+ walk(root);return out.replace(/\s+/g,' ').trim();
+}
+function selectionTex(s){
+ const r=s.getRangeAt(0);const frag=r.cloneContents();
+ // A selection that starts or ends inside a formula takes the whole formula.
+ const mathOf=n=>{const el=n&&(n.nodeType===1?n:n.parentElement);return el&&el.closest('.math')};
+ const a=mathOf(r.startContainer),z=mathOf(r.endContainer);
+ let text=texText(frag);
+ if(a&&a===z)return '$'+a.dataset.tex+'$';
+ return text;
+}
+function selInfo(){
+ const s=document.getSelection();if(!s||!s.rangeCount||s.isCollapsed)return null;
+ const text=selectionTex(s);if(text.length<2||text.length>1500)return null;
+ const n=s.anchorNode;if(!n||!(art.contains(n)||sheet.contains(n)))return null;
+ const el=(n.nodeType===1?n:n.parentElement);const box=el&&el.closest('li,.card,.explain,.meaning,.answer,.qa,p,section,blockquote');
+ const inSheet=sheet.contains(n);const secH=!inSheet&&el.closest('.sec')?.querySelector('h3')?.textContent;
+ return {text,ctx:box?texText(box).slice(0,1500):'',where:inSheet?'margin note about "'+(S.sheetTerm?S.sheetTerm.term:'a term')+'"':(secH?'"'+secH+'" section':'breakdown')+' of the breakdown',rect:s.getRangeAt(0).getBoundingClientRect()};
+}
+function placeBar(){
+ const r=sel.rect;bExplain.textContent=sel.text.length<=80?'Explain “'+shortT(sel.text,24)+'”':'Explain this passage';
+ bar.hidden=false;const bw=bar.offsetWidth,bh=bar.offsetHeight,touch=matchMedia('(pointer:coarse)').matches;
+ let top=r.bottom+(touch?18:10);if(top+bh>innerHeight-8)top=Math.max(8,r.top-bh-10);
+ bar.style.top=Math.round(top)+'px';bar.style.left=Math.round(Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2)))+'px';
+}
+document.addEventListener('selectionchange',()=>{clearTimeout(selTimer);selTimer=setTimeout(()=>{const i=selInfo();if(!i){bar.hidden=true;return}sel=i;placeBar()},160)});
+addEventListener('scroll',()=>{if(!bar.hidden){const i=selInfo();if(i){sel=i;placeBar()}else bar.hidden=true}},{passive:true});
+// Act on press so the highlight is still there (phones clear it on tap).
+const press=(btn,fn)=>{btn.addEventListener('pointerdown',e=>{e.preventDefault();if(!sel)return;const s=sel;bar.hidden=true;try{document.getSelection().removeAllRanges()}catch(x){}fn(s)});btn.addEventListener('click',e=>e.preventDefault())};
+press(bExplain,s=>{if(s.text.length<=80)openTerm(s.text);else openPassage(s,'explain')});
+press(bAsk,s=>openPassage(s,'ask'));
+
+function passageContext(node,s){
+ const src=S.src[node.id]||'';const out=[];
+ if(src){const words=[...new Set((s.text+' '+s.ctx).toLowerCase().match(/[a-z][a-z\-]{5,}/g)||[])].slice(0,40);
+  const size=1600,chunks=[];for(let i=0;i<src.length;i+=size)chunks.push(src.slice(i,i+size));
+  chunks.map((c,i)=>{const lc=c.toLowerCase();return {i,score:words.reduce((t,w)=>t+(lc.includes(w)?1:0),0)}}).sort((a,b)=>b.score-a.score).slice(0,3).filter(x=>x.score>1).sort((a,b)=>a.i-b.i).forEach(x=>out.push(chunks[x.i]))}
+ return (out.length?out.join('\n…\n'):'')+'\n\nBREAKDOWN OF THE PAPER:\n'+JSON.stringify({title:node.bd.title,tldr:node.bd.tldr,question:node.bd.question,design:node.bd.design,protocol:node.bd.protocol}).slice(0,6000);
+}
+function openPassage(s,mode,chat,opts){
+ const node=S.nodes[S.cur];if(!node)return;
+ if(!chat)chat={id:'c'+Date.now().toString(36),quote:s.text,ctx:(s.ctx||'').slice(0,800),where:s.where,qa:[],ts:Date.now()};
+ pushNote({type:'chat',id:chat.id},opts);S.sheetTerm=null;openSheet();sheet.textContent='';
+ $('#sheetFrom').textContent='Margin note · '+shortT(node.bd?.title||'',36);
+ sheet.appendChild(h('h3',null,chat.qa.length?'Your question':mode==='ask'?'Ask about this':'What this means'));
+ const q=h('blockquote','quote');rich(q,chat.quote,true);sheet.appendChild(q);
+ if(chat.qa.length)sheet.appendChild(h('p','note','Saved with this paper · '+fmtDate(chat.upd||chat.ts)));
+ const thread=h('div','thread');sheet.appendChild(thread);
+ const addQA=(question,answer)=>{const qa=h('div','qa');qa.appendChild(h('p','qq',question));const out=h('div','explain');if(answer!=null)rich(out,answer);qa.appendChild(out);thread.appendChild(qa);return out};
+ chat.qa.forEach(x=>addQA(x.q,x.a));
+ const chips=h('div','qs');['What does this mean?','Why does it matter here?','Explain it like I\'m 5','Give me a concrete example'].forEach(t=>{const b=h('button','btn small',t);b.type='button';b.onclick=()=>ask(t);chips.appendChild(b)});
+ const f=h('form','ask');const inp=h('input');inp.placeholder=chat.qa.length?'Ask a follow-up…':'Ask anything about this…';inp.setAttribute('aria-label','Question about the highlighted text');const go=h('button','btn','Ask');go.type='submit';f.append(inp,go);
+ f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(v){inp.value='';ask(v)}};
+ sheet.append(chips,f);
+ const del=h('div','delrow');const delBtn=h('button','linkbtn','Delete this chat');delBtn.type='button';del.appendChild(delBtn);
+ delBtn.onclick=()=>{del.textContent='';del.append('Delete this chat? ');const y=h('button','linkbtn','Delete');y.type='button';const n=h('button','linkbtn','Keep');n.type='button';del.append(y,' · ',n);
+  n.onclick=()=>{del.textContent='';del.appendChild(delBtn)};y.onclick=()=>{node.chats=chatsOf(node).filter(c=>c.id!==chat.id);saveNode(node);S.noteCur=null;refreshNotes(node);const p=S.stack.pop();if(p)openNote(p,{back:true});else renderNotesList({back:true})}};
+ if(chat.qa.length)sheet.appendChild(del);
+ const makeIntro=()=>`You are a patient research mentor. A newcomer reading the paper "${node.bd.title}" highlighted this text in the ${chat.where}:\n"""${chat.quote}"""\n\nThe text around it:\n"""${chat.ctx}"""\n\nRelevant parts of the paper:\n"""${passageContext(node,{text:chat.quote,ctx:chat.ctx})}"""\n\nAnswer their questions about the highlighted text in plain language, in 60-180 words, without headings or bullet lists unless they ask. Explain it in the context of this paper. Write any maths as LaTeX between $...$. If the paper does not say, say so and give the standard meaning.`;
+ let turns=null;let busy=false;
+ async function ask(question){
+  if(busy)return;busy=true;go.disabled=true;const out=addQA(question,null);out.textContent='Thinking…';
+  if(!turns){await ensureSrc(node);turns=[{role:'user',content:makeIntro()}];chat.qa.forEach(x=>turns.push({role:'user',content:'QUESTION: '+x.q},{role:'assistant',content:x.a}))}
+  turns.push({role:'user',content:'QUESTION: '+question});
+  try{if(!S.sample)throw {code:'not_granted'};
+   const r=await S.sample(turns.slice(),{modelTier:'default',cache:false,onText:({text})=>{out.textContent=text}});
+   turns.push({role:'assistant',content:r.text});out.textContent='';rich(out,r.text);
+   chat.qa.push({q:question,a:r.text});chat.upd=Date.now();
+   try{saveChat(node,chat);if(!del.isConnected)sheet.appendChild(del)}catch(se){out.parentNode.appendChild(h('p','note','This answer could not be saved to your notes.'))}
+  }catch(e){turns.pop();out.textContent='';out.appendChild(h('span','err',errText(e)))}
+  busy=false;go.disabled=false;
+ }
+ if(mode==='explain'&&!chat.qa.length)ask('What does this mean?');else if(mode!=='resume')setTimeout(()=>inp.focus({preventScroll:true}),50);
+}
+
+/* ---------- navigation ---------- */
+function setTab(t){document.querySelector('.intake').hidden=t!=='reader';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));['reader','trail','notebook'].forEach(v=>{$('#v-'+v).hidden=v!==t});if(t==='trail')renderTree();if(t==='notebook')renderNotebook();if(t!=='reader')closeSheet()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function show(id){if(!S.nodes[id])return;S.cur=id;ensureSrc(S.nodes[id]);LS.set('last',id);setTab('reader');renderCrumbs();renderNode();closeSheet();
+ S.stack=[];S.noteCur=null;updateBack();refreshNotes(S.nodes[id]);
+ sheet.textContent='';if(notesCount(S.nodes[id])){renderNotesList({back:true})}else{const e=h('div','empty');e.appendChild(h('h3',null,'Margin notes'));e.appendChild(h('p',null,'Tap a highlighted term, or highlight any words and tap Explain or Ask about it. Everything you ask is saved with the paper.'));sheet.appendChild(e)}
+ const top=$('#crumbs').getBoundingClientRect().top+window.scrollY-10;if(window.scrollY>top)window.scrollTo({top,behavior:'smooth'})}
+$('#depthSel').value=String(S.maxDepth);$('#depthSel').onchange=e=>{S.maxDepth=+e.target.value;LS.set('depth',S.maxDepth)};
+
+$('#go').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;const id=parseArxiv(v);if(id)readArxiv(id,null);else searchTopic(v)};
+$('#pdfIn').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const cur=S.nodes[S.cur];
+ const link=cur&&cur.fidelity!=='sample'&&cur.kind==='paper'&&cur.fidelity!=='pages'&&cur.fidelity!=='pdf'&&cur.parent?{parent:cur.parent,via:cur.via}:null;readPdfFile(f,link)};
+$('#pasteGo').onclick=()=>{const t=$('#pasteText').value.trim();if(t.length<300){$('#pasteText').placeholder='Paste more of the paper (at least a few paragraphs)';return}readText(t)};
+
+function renderStatus(){
+ const s=$('#status');s.textContent='';
+ const chip=(cls,txt)=>{const sp=h('span',cls);sp.appendChild(h('i'));sp.append(txt);s.appendChild(sp)};
+ chip(S.sample?'on':'warn',S.sample?'Claude ready':'Claude not available in this view');
+ chip(S.ax==='on'?'on':S.ax==='missing'||S.ax==='reauth'?'warn':'',S.ax==='on'?'alphaXiv connected':S.ax==='missing'?'alphaXiv not connected: add it in Settings → Connectors to read by link':S.ax==='reauth'?'alphaXiv: sign in again in Settings → Connectors':'alphaXiv: connects on first use');
+ const np=Object.keys(SYNC.pending).length;chip(S.db&&S.uid?(np?'warn':'on'):'',S.db&&S.uid?(np?np+' change'+(np>1?'s':'')+' not synced yet':'Notebook synced to your account'):'Notebook saved in this browser');
+}
+
+/* ---------- boot ---------- */
+const LAST=LS.get('last',null);show(SAMPLE.id);LS.set('last',LAST);renderStatus();
+(async()=>{
+ const use=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ const [sample,mcp,db,user]=await Promise.all(['sample','mcp','db','user'].map(use));
+ S.sample=sample;S.mcp=mcp;S.db=db;await loadLimits();
+ if(user&&user.id){try{S.uid=await user.id()}catch(e){S.uid=null}}
+ if(!mcp)S.ax='missing';else{try{const l=await mcp.listTools(AX);if(!l.servers||!l.servers.length)S.ax='missing';else if(l.servers[0].authStatus==='needs_reauth')S.ax='reauth';else if(l.servers[0].authStatus==='connected')S.ax='on'}catch(e){}}
+ renderStatus();
+ await loadLab();
+ const last=LS.get('last',LAST);
+ {const y=window.scrollY;show(last&&S.nodes[last]?last:SAMPLE.id);if(last===S.cur&&last===SAMPLE.id)window.scrollTo(0,y)}
+ renderStatus();
+})();
+}
+</script>
+</body>
+</html>

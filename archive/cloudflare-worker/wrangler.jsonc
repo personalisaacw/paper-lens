@@ -1,0 +1,25 @@
+{
+  // Paper Lens on Cloudflare Workers (free plan).
+  // The Claude API key is NOT stored here. Set it as a secret:  npx wrangler secret put ANTHROPIC_API_KEY
+  "name": "paperlens",
+  "main": "worker.js",
+  "compatibility_date": "2025-11-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+
+  // Daily caps use this KV namespace. Create it once with:
+  //   npx wrangler kv namespace create LIMITS
+  // then paste the id it prints below.
+  "kv_namespaces": [
+    { "binding": "LIMITS", "id": "PASTE_KV_NAMESPACE_ID_HERE" }
+  ],
+
+  "vars": {
+    "DAILY_CAP": "200",
+    "PER_IP_DAILY_CAP": "60",
+    "MAX_TOKENS": "16000",
+    "DEFAULT_READ_MODEL": "claude-sonnet-5-5",
+    "DEFAULT_QUICK_MODEL": "claude-haiku-5-5",
+    "MODELS": "[{\"id\":\"claude-sonnet-5-5\",\"label\":\"Sonnet 5.5 · balanced\"},{\"id\":\"claude-opus-5-5\",\"label\":\"Opus 5.5 · strongest, pricier\"},{\"id\":\"claude-haiku-5-5\",\"label\":\"Haiku 5.5 · fastest, cheapest\"}]"
+  }
+}
