@@ -4,27 +4,65 @@ Read arXiv papers like a researcher, fast. Paste a link or drop in a PDF and get
 
 **Two ways to run it:**
 
-| | Where | Claude comes from | Guide |
-|---|---|---|---|
-| Artifact | claude.ai | the claude.ai artifact runtime | publish `artifact/index.html` from a claude.ai chat |
-| Self-hosted | your Mac, used from any device via a free Tailscale Funnel link | `claude -p` (Claude Code) on your Claude plan | [mac/README.md](mac/README.md) |
+| | Where | Claude comes from |
+|---|---|---|
+| Artifact | claude.ai | the claude.ai artifact runtime (publish `artifact/index.html` from a claude.ai chat) |
+| Self-hosted | your Mac, used from any device through a free Tailscale Funnel link | `claude -p` (Claude Code) on your Claude plan: no API key, no domain |
 
-## Quick start (Mac)
+---
 
-```bash
-git clone <this repo> paper-lens && cd paper-lens
-./mac/install.sh
-```
+## Set up on your Mac (about 15 minutes, once)
+
+You need Claude Code installed and signed in, and Node.js 18+ (`brew install node`).
+
+1. **Install Tailscale.** Download the Standalone app from https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg, open it from the menu bar, and **Log in** (Google, Apple, GitHub or Microsoft; the Personal plan is free). In Tailscale **Settings**, turn on **Launch at login**.
+2. **Get the code:**
+   ```bash
+   cd ~/Developer        # or wherever you keep projects
+   gh repo clone personalisaacw/paper-lens     # or: git clone https://github.com/personalisaacw/paper-lens.git
+   cd paper-lens
+   ```
+3. **Make sure Claude Code is signed in:** run `claude`. If it asks, type `/login` and sign in, then `/exit`.
+4. **Install:**
+   ```bash
+   ./mac/install.sh
+   ```
+   It checks Node and Claude, copies Paper Lens to `~/PaperLens`, sends one tiny test request, and **asks for a Paper Lens password**. Press Enter to get a strong generated one, and save it in your password manager. Then it installs a background service and **offers to turn on your public link**. Say **Y**.
+5. **Approve Funnel (first time only).** Tailscale prints a `https://login.tailscale.com/f/funnel?...` link. Open it, click approve, and the script finishes with your address:
+   ```
+   Paper Lens is public at:  https://your-mac.tailXXXX.ts.net
+   ```
+   A new address can take up to about 10 minutes to start working.
+6. **Keep the Mac reachable:** plugged in, lid open, logged in, and **System Settings → Battery → Options → Prevent automatic sleeping on power adapter when the display is off** turned on.
+
+On the Mac itself you can also use http://localhost:8787.
+
+## Connect from your phone and other computers
+
+Nothing to install on them.
+
+1. Open your `https://….ts.net` address in Safari or Chrome.
+2. Enter your Paper Lens password. That device stays signed in for 180 days.
+3. **Make it an app icon:**
+   - **iPhone or iPad:** in Safari, Share → **Add to Home Screen**. Then open the icon and sign in once more, because the icon keeps its own sign-in.
+   - **Android:** in Chrome, ⋮ → **Install app** (or **Add to Home screen**).
+   - **Another Mac or a PC:** in Chrome or Edge, use the install icon in the address bar. In Safari, **File → Add to Dock**.
+4. **Bring your notebook over from the claude.ai version (optional):** in the claude.ai Paper Lens, **Notebook → Back up**. Then in this one, **Notebook → Restore**.
+
+To sign a device out, use **Notebook → Sign out**. To sign out everything, run `cd ~/PaperLens && ./start.sh --sign-out-everywhere` on the Mac.
+
+The full guide, with everyday commands, troubleshooting and security details, is in [mac/README.md](mac/README.md).
+
+---
 
 ## Improving it
 
-Open this folder in Claude Code and describe the change. [CLAUDE.md](CLAUDE.md) explains how the pieces fit together, the rules that keep it safe, and the loop:
+Open this folder in Claude Code on your Mac and describe the change. [CLAUDE.md](CLAUDE.md) explains how the pieces fit together, the rules that keep it safe, and this loop:
 
 ```bash
 python3 build/build.py          # after changing artifact/index.html or build/adapter.js
 bash tests/server-test.sh       # fast server checks (no Claude usage)
 (cd tests && npm install && npm run browser)   # sign-in and app checks in a headless browser
-./mac/install.sh --update       # deploy to your running Paper Lens
+./mac/install.sh --update       # put the new version live on your Mac
+git commit -am "…" && git push
 ```
-
-Then commit and push.
