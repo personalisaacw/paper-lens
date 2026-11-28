@@ -53,7 +53,7 @@ case "${1:-status}" in
       echo ""
       echo "Tailscale couldn't turn Funnel on. Turn it on by hand instead (signed in to the account shown above):"
       echo "  1. https://login.tailscale.com/admin/dns : MagicDNS on, and HTTPS Certificates > Enable HTTPS"
-      echo "  2. https://login.tailscale.com/admin/acls : Funnel section > Add Funnel to policy"
+      echo "  2. https://login.tailscale.com/admin/acls : Node attributes tab > Add node attribute > target autogroup:member, attribute funnel > Save"
       echo "  3. Run ./funnel.sh on again."
       exit 1; }
     DNS="$("$TS" status --json | "$NODE" -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{process.stdout.write(String(JSON.parse(d).Self.DNSName||"").replace(/\.$/,""))}catch(e){}})')"
