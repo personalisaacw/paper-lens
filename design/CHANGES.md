@@ -77,3 +77,9 @@ Decisions are in `03-brief.md` §5. All of it is CSS inside `@media (max-width: 
 - The sample paper now has page references on its question, protocol and results (Attention Is All You Need, arXiv v7 page numbers).
 - `window.__paperLens.state` exposes app state read-only, for the UI tests.
 - **Tests:** `ui-test.mjs` now checks references, the viewer and intake folding at all three sizes. All pass, along with `browser-test.mjs` and `server-test.sh` (26/26).
+
+### New logo: A · Lens (owner's pick)
+- The mark is now a ring with a handle, a faint text line running through it, and one red line in focus. The source is `design/logos/app-icon.svg`; the other ideas are in `design/logos/`.
+- **Applied to:** the favicon (artifact), the header mark, the Mac sign-in page (`LOGO` in `mac/server.mjs`), the app icons (`mac/public/icon-180/192/512.png`, square so iOS and Android can round or mask them, artwork inside the safe zone), and the cover image (`artifact/thumb.png`, `mac/public/thumb.png`).
+- The header mark is drawn with classes, so on phones it follows the theme: surface tile, ink ring, red or pastel line. On desktop it stays a paper tile on the ink band.
+- Tests: all three suites pass.

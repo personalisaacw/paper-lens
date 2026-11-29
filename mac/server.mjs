@@ -392,7 +392,7 @@ async function handleStatic(req, res, url) {
 }
 
 // ---------- sign-in page ----------
-const LOGO = '<svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#f3f1ec"/><rect x="14" y="22" width="58" height="4" rx="2" fill="#cfc9bd"/><rect x="12" y="41" width="76" height="17" rx="3" fill="#ffe98a"/><rect x="14" y="75" width="46" height="4" rx="2" fill="#cfc9bd"/><circle cx="54" cy="49" r="19" fill="none" stroke="#16181c" stroke-width="5"/><line x1="68" y1="63" x2="81" y2="76" stroke="#b31b1b" stroke-width="7" stroke-linecap="round"/></svg>';
+const LOGO = '<svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#f3f1ec"/><line x1="18" y1="44" x2="82" y2="44" stroke="#cfc9bd" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="44" r="21" fill="#f3f1ec" stroke="#16181c" stroke-width="7"/><line x1="33" y1="44" x2="55" y2="44" stroke="#b31b1b" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="60" x2="76" y2="76" stroke="#16181c" stroke-width="8" stroke-linecap="round"/></svg>';
 function loginPage(noPassword) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sign in · Paper Lens</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" type="image/png" href="/icon-192.png">
