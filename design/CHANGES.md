@@ -83,3 +83,7 @@ Decisions are in `03-brief.md` §5. All of it is CSS inside `@media (max-width: 
 - **Applied to:** the favicon (artifact), the header mark, the Mac sign-in page (`LOGO` in `mac/server.mjs`), the app icons (`mac/public/icon-180/192/512.png`, square so iOS and Android can round or mask them, artwork inside the safe zone), and the cover image (`artifact/thumb.png`, `mac/public/thumb.png`).
 - The header mark is drawn with classes, so on phones it follows the theme: surface tile, ink ring, red or pastel line. On desktop it stays a paper tile on the ink band.
 - Tests: all three suites pass.
+
+### Published to claude.ai
+- Republished `artifact/index.html` and the new `thumb.png` to the owner's existing "Paper Lens" artifact. Same link; capabilities unchanged (Claude, alphaXiv connector, db, user, downloads).
+- Before publishing: added `env(safe-area-inset-top/right)` padding (header, sticky contents bar, rail), because the Claude iOS app draws `viewport-fit=cover` pages under its top bar. Also, the "Dive in" button now uses `--on-red` text, so it's readable on the pastel accent in dark mode.

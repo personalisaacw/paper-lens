@@ -274,7 +274,9 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
   --line:light-dark(#d9d5d0,#4a4646);--red:light-dark(#b31b1b,#f4b0aa);--on-red:light-dark(#ffffff,#0f0d0d);--red-tint:light-dark(#f6e4e2,#3a2e2c);
   --rail:light-dark(#fdfbfa,#141010);--r-md:12px;--r-lg:16px;--r-xl:20px}
  /* Header: page colour, no ink band; the intake becomes a composer */
- header.band{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:14px 16px 20px}
+ header.band{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 16px 20px}
+ /* Under the Claude iOS app's top bar and the notch (viewport-fit=cover) */
+ nav.toc{top:env(safe-area-inset-top)}
  .brand b{font-size:20px}.brand span{display:none}.brand .mark{width:30px;height:30px}
  .mark .mt{fill:var(--card)}.mark .mf{stroke:var(--line)}.mark .mi{stroke:var(--ink)}.mark .ma{stroke:var(--red)}
  .intake{margin-top:16px}
@@ -364,8 +366,8 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
 }
 /* Phone held sideways: left rail, side panel */
 @media(max-width:960px) and (orientation:landscape){
- body{padding-left:calc(76px + env(safe-area-inset-left))}
- .tabs{position:fixed;z-index:18;top:0;bottom:0;left:0;width:calc(76px + env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:12px 6px 12px calc(6px + env(safe-area-inset-left));background:var(--rail);border-right:1px solid var(--line)}
+ body{padding-left:calc(76px + env(safe-area-inset-left));padding-right:env(safe-area-inset-right)}
+ .tabs{position:fixed;z-index:18;top:0;bottom:0;left:0;width:calc(76px + env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:calc(12px + env(safe-area-inset-top)) 6px 12px calc(6px + env(safe-area-inset-left));background:var(--rail);border-right:1px solid var(--line)}
  .tabs button{min-height:56px;font-size:11px}
  aside#margin{left:auto;top:8px;right:calc(8px + env(safe-area-inset-right));bottom:8px;width:min(460px,60vw);max-height:none;transform:translateX(calc(100% + 24px))}
  aside#margin.open{transform:none}
@@ -1568,7 +1570,7 @@ function candEl(p,t){
  const meta=[p.authors,p.year].filter(Boolean).join(', ');if(meta)c.appendChild(h('div','note',meta));
  if(p.why)c.appendChild(rich(h('div','note'),p.why,true));
  const row=h('div','row');const id=parseArxiv(p.arxiv||'');
- if(id){const d=h('button','btn small','Dive in →');d.type='button';d.style.background='var(--red)';d.style.color='#fff';d.style.borderColor='var(--red)';d.onclick=()=>dive(id,t,row);row.appendChild(d);row.appendChild(link(absUrl(id),'arXiv:'+id))}
+ if(id){const d=h('button','btn small','Dive in →');d.type='button';d.style.background='var(--red)';d.style.color='var(--on-red,#fff)';d.style.borderColor='var(--red)';d.onclick=()=>dive(id,t,row);row.appendChild(d);row.appendChild(link(absUrl(id),'arXiv:'+id))}
  else if(t){const d=h('button','btn small','Explain as a concept note');d.type='button';d.onclick=()=>diveConcept(t,p);row.appendChild(d)}
  c.appendChild(row);return c;
 }
