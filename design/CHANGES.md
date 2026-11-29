@@ -87,3 +87,4 @@ Decisions are in `03-brief.md` §5. All of it is CSS inside `@media (max-width: 
 ### Published to claude.ai
 - Republished `artifact/index.html` and the new `thumb.png` to the owner's existing "Paper Lens" artifact. Same link; capabilities unchanged (Claude, alphaXiv connector, db, user, downloads).
 - Before publishing: added `env(safe-area-inset-top/right)` padding (header, sticky contents bar, rail), because the Claude iOS app draws `viewport-fit=cover` pages under its top bar. Also, the "Dive in" button now uses `--on-red` text, so it's readable on the pastel accent in dark mode.
+- **Simpler thumbnail:** just the mark, with no tile and no chips, in the new palette. There's a light `thumb.png` (white, ink, red) and a dark `thumb-dark.png` (warm black, pastel accent), picked by claude.ai through a second `artifact-thumbnail` tag with `media="(prefers-color-scheme: dark)"`. `build.py` removes that tag from the Mac build.

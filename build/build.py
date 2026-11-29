@@ -13,6 +13,7 @@ adapter=open(os.path.join(ROOT,'build','adapter.js')).read()
 # adapter runs before the app
 rep('<script>\n{','<script>\n'+adapter+'\n</script>\n<script>\n{')
 # head: app icon, manifest, home-screen settings; drop artifact-only thumbnail tag
+rep('<link rel="artifact-thumbnail" href="thumb-dark.png" media="(prefers-color-scheme: dark)">\n','')
 rep('<link rel="artifact-thumbnail" href="thumb.png">','<link rel="manifest" href="/manifest.webmanifest">\n<link rel="apple-touch-icon" href="/icon-180.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Paper Lens">\n<meta name="theme-color" content="#16181c">')
 s=re.sub(r'<link rel="icon" href="data:image/svg\+xml,[^"]*">','<link rel="icon" type="image/png" href="/icon-192.png">',s,count=1)
 # arXiv link: fetch the PDF through the Mac and read it with figures (two-pass)
