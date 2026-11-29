@@ -3,6 +3,7 @@
 #   ./funnel.sh on       publish https://<your-mac>.<your-tailnet>.ts.net  ->  Paper Lens on this Mac
 #   ./funnel.sh off      take the public link down (Paper Lens keeps running on this Mac)
 #   ./funnel.sh status   show what Tailscale is publishing
+#   ./funnel.sh reset    clear all Serve/Funnel settings (use after renaming the Mac or tailnet), then run on
 cd "$(dirname "$0")" || exit 1
 set -a; [ -f ./config.env ] && source ./config.env; set +a
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
@@ -51,7 +52,9 @@ case "${1:-status}" in
     echo "If this is your first time, Tailscale prints a link: open it, approve Funnel, and this will continue."
     "$TS" funnel --bg --https="$FPORT" "$PORT" || {
       echo ""
-      echo "Tailscale couldn't turn Funnel on. Turn it on by hand instead (signed in to the account shown above):"
+      echo "Tailscale couldn't turn Funnel on."
+      echo "If you recently renamed this Mac or your tailnet, run ./funnel.sh reset and then ./funnel.sh on."
+      echo "Otherwise, turn Funnel on by hand (signed in to the account shown above):"
       echo "  1. https://login.tailscale.com/admin/dns : MagicDNS on, and HTTPS Certificates > Enable HTTPS"
       echo "  2. https://login.tailscale.com/admin/acls : Node attributes tab > Add node attribute > target autogroup:member, attribute funnel > Save"
       echo "  3. Run ./funnel.sh on again."
@@ -67,11 +70,18 @@ case "${1:-status}" in
     echo "Brand-new links can take up to about 10 minutes before they work everywhere."
     ;;
   off)
-    "$TS" funnel --https="$FPORT" off && echo "Public link is off. Paper Lens still runs on this Mac at http://localhost:$PORT"
+    # Tailscale says "handler does not exist" when nothing is published under the current name
+    # (for example right after renaming the Mac or the tailnet). Either way the link is off.
+    "$TS" funnel --https="$FPORT" off >/dev/null 2>&1 || true
+    echo "Public link is off. Paper Lens still runs on this Mac at http://localhost:$PORT"
+    ;;
+  reset)
+    # Clears every Serve/Funnel setting on this Mac, including ones left under an old name.
+    "$TS" funnel reset && echo "Cleared all Tailscale Serve/Funnel settings on this Mac. Now run: ./funnel.sh on"
     ;;
   status)
     "$TS" funnel status
     ;;
   *)
-    echo "Usage: ./funnel.sh on | off | status"; exit 1 ;;
+    echo "Usage: ./funnel.sh on | off | status | reset"; exit 1 ;;
 esac

@@ -85,6 +85,7 @@ Open your `https://…ts.net` address, enter your Paper Lens password, and you'r
 |---|---|
 | Turn the public link on / off | `cd ~/PaperLens && ./funnel.sh on` / `./funnel.sh off` |
 | See what's published | `./funnel.sh status` |
+| After renaming the Mac or tailnet | `./funnel.sh reset && ./funnel.sh on` (then sign in again at the new address on each device) |
 | Change the password | `cd ~/PaperLens && ./start.sh --set-password` (signs out every device) |
 | Sign out every device | `cd ~/PaperLens && ./start.sh --sign-out-everywhere` |
 | Sign out one device | on that device: **Notebook → Sign out** |
