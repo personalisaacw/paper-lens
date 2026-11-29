@@ -1,0 +1,580 @@
+{
+ "desktop": {
+  "found": true,
+  "byline": {
+   "tag": "DT-BYLINE",
+   "cls": "l-page",
+   "text": "GABRIEL GOH\nUC Davis\n \nApril. 4\n2017\n \nCitation:\nGoh, 2017",
+   "rect": {
+    "x": 228,
+    "y": 722,
+    "w": 984,
+    "h": 61
+   },
+   "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+   "fontSize": "12px",
+   "lineHeight": "18px",
+   "fontWeight": "400",
+   "color": "rgba(0, 0, 0, 0.5)",
+   "textTransform": "none",
+   "letterSpacing": "normal",
+   "display": "block",
+   "gridTemplateColumns": "none",
+   "gap": "normal",
+   "borderTop": "1px solid rgba(0, 0, 0, 0.1)",
+   "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+   "padding": "12px 0px",
+   "margin": "0px 228px 70px"
+  },
+  "inner": {
+   "tag": "DIV",
+   "cls": "byline",
+   "text": "GABRIEL GOH\nUC Davis\n \nApril. 4\n2017\n \nCitation:\nGoh, 2017",
+   "rect": {
+    "x": 228,
+    "y": 735,
+    "w": 984,
+    "h": 36
+   },
+   "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+   "fontSize": "12px",
+   "lineHeight": "18px",
+   "fontWeight": "400",
+   "color": "rgba(0, 0, 0, 0.5)",
+   "textTransform": "none",
+   "letterSpacing": "normal",
+   "display": "block",
+   "gridTemplateColumns": "none",
+   "gap": "normal",
+   "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+   "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+   "padding": "0px",
+   "margin": "0px"
+  },
+  "headings": [],
+  "authorLinks": [
+   {
+    "tag": "DIV",
+    "cls": "author",
+    "text": "GABRIEL GOH\nUC Davis",
+    "rect": {
+     "x": 597,
+     "y": 735,
+     "w": 80,
+     "h": 36
+    },
+    "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "fontWeight": "400",
+    "color": "rgba(0, 0, 0, 0.5)",
+    "textTransform": "none",
+    "letterSpacing": "normal",
+    "display": "inline-block",
+    "gridTemplateColumns": "none",
+    "gap": "normal",
+    "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+    "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+    "padding": "0px",
+    "margin": "0px"
+   },
+   {
+    "tag": "A",
+    "cls": "name",
+    "text": "GABRIEL GOH",
+    "rect": {
+     "x": 597,
+     "y": 735,
+     "w": 80,
+     "h": 18
+    },
+    "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "fontWeight": "400",
+    "color": "rgba(0, 0, 0, 0.5)",
+    "textTransform": "uppercase",
+    "letterSpacing": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "gap": "normal",
+    "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+    "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+    "padding": "0px",
+    "margin": "0px"
+   },
+   {
+    "tag": "A",
+    "cls": "affiliation",
+    "text": "UC Davis",
+    "rect": {
+     "x": 597,
+     "y": 753,
+     "w": 80,
+     "h": 18
+    },
+    "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "fontWeight": "400",
+    "color": "rgba(0, 0, 0, 0.5)",
+    "textTransform": "none",
+    "letterSpacing": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "gap": "normal",
+    "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+    "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+    "padding": "0px",
+    "margin": "0px"
+   }
+  ],
+  "affiliations": [
+   {
+    "tag": "A",
+    "cls": "affiliation",
+    "text": "UC Davis",
+    "rect": {
+     "x": 597,
+     "y": 753,
+     "w": 80,
+     "h": 18
+    },
+    "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "fontWeight": "400",
+    "color": "rgba(0, 0, 0, 0.5)",
+    "textTransform": "none",
+    "letterSpacing": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "gap": "normal",
+    "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+    "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+    "padding": "0px",
+    "margin": "0px"
+   }
+  ],
+  "paras": [],
+  "title": {
+   "tag": "H1",
+   "cls": "",
+   "text": "Why Momentum Really Works",
+   "rect": {
+    "x": 312,
+    "y": 170,
+    "w": 816,
+    "h": 56
+   },
+   "fontFamily": "HoeflerText-Regular, Cochin, Georgia, serif",
+   "fontSize": "56px",
+   "lineHeight": "56px",
+   "fontWeight": "400",
+   "color": "rgba(0, 0, 0, 0.8)",
+   "textTransform": "none",
+   "letterSpacing": "-1.12px",
+   "display": "block",
+   "gridTemplateColumns": "none",
+   "gap": "normal",
+   "borderTop": "0px none rgba(0, 0, 0, 0.8)",
+   "borderBottom": "0px none rgba(0, 0, 0, 0.8)",
+   "padding": "0px",
+   "margin": "100px 312px 12px"
+  },
+  "titleSub": {
+   "tag": "H2",
+   "cls": "",
+   "text": "First Steps: Gradient Descent",
+   "rect": {
+    "x": 396,
+    "y": 3180,
+    "w": 648,
+    "h": 38
+   },
+   "fontFamily": "HoeflerText-Regular, Cochin, Georgia, serif",
+   "fontSize": "30px",
+   "lineHeight": "37.5px",
+   "fontWeight": "400",
+   "color": "rgba(0, 0, 0, 0.8)",
+   "textTransform": "none",
+   "letterSpacing": "normal",
+   "display": "block",
+   "gridTemplateColumns": "none",
+   "gap": "normal",
+   "borderTop": "0px none rgba(0, 0, 0, 0.8)",
+   "borderBottom": "0px none rgba(0, 0, 0, 0.8)",
+   "padding": "0px",
+   "margin": "48px 396px 24px"
+  }
+ },
+ "count_citation": 20,
+ "citationHover": {
+  "marker": {
+   "tag": "SPAN",
+   "rect": {
+    "x": 760,
+    "y": 439,
+    "w": 56,
+    "h": 22
+   },
+   "fontFamily": "Georgia, serif",
+   "fontSize": "20px",
+   "lineHeight": "31px",
+   "color": "rgba(5, 57, 97, 0.7)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgba(5, 57, 97, 0.7)",
+   "radius": "0px",
+   "shadow": "none",
+   "padding": "0px",
+   "display": "inline",
+   "visibility": "visible"
+  },
+  "markerRect": {
+   "w": 56,
+   "h": 22
+  },
+  "text": "[1, 2, 3]",
+  "shadowBox": null,
+  "box": {
+   "tag": "DIV",
+   "rect": {
+    "x": 774,
+    "y": 461,
+    "w": 650,
+    "h": 410
+   },
+   "fontFamily": "-apple-system, \"system-ui\", Roboto, Helvetica, sans-serif",
+   "fontSize": "16px",
+   "lineHeight": "24.8px",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "border": "1px solid rgba(0, 0, 0, 0.25)",
+   "radius": "3px",
+   "shadow": "rgba(0, 0, 0, 0.2) 0px 2px 10px 2px",
+   "padding": "18px",
+   "display": "block",
+   "visibility": "visible"
+  },
+  "boxInner": {
+   "tag": "B",
+   "rect": {
+    "x": 793,
+    "y": 483,
+    "w": 520,
+    "h": 18
+   },
+   "fontFamily": "-apple-system, \"system-ui\", Roboto, Helvetica, sans-serif",
+   "fontSize": "16px",
+   "lineHeight": "24.8px",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(0, 0, 0)",
+   "radius": "0px",
+   "shadow": "none",
+   "padding": "0px",
+   "display": "inline",
+   "visibility": "visible"
+  },
+  "boxText": "On the importance of initialization and momentum in deep learning.  [PDF]\nI. Sutskever, J. Martens, G.E. Dahl, G.E. Hinton.\nICML (3), Vol 28, pp. 1139—1147. 201"
+ },
+ "count_footnote": 11,
+ "footnoteHover": {
+  "marker": {
+   "tag": "SUP",
+   "rect": {
+    "x": 1013,
+    "y": 435,
+    "w": 7,
+    "h": 19
+   },
+   "fontFamily": "Georgia, serif",
+   "fontSize": "16.6667px",
+   "lineHeight": "31px",
+   "color": "rgba(0, 0, 0, 0.8)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgba(0, 0, 0, 0.8)",
+   "radius": "0px",
+   "shadow": "none",
+   "padding": "0px",
+   "display": "inline",
+   "visibility": "visible"
+  },
+  "markerRect": {
+   "w": 7,
+   "h": 22
+  },
+  "text": "1",
+  "shadowBox": null,
+  "box": {
+   "tag": "DIV",
+   "rect": {
+    "x": 774,
+    "y": 454,
+    "w": 650,
+    "h": 112
+   },
+   "fontFamily": "-apple-system, \"system-ui\", Roboto, Helvetica, sans-serif",
+   "fontSize": "16px",
+   "lineHeight": "24.8px",
+   "color": "rgb(0, 0, 0)",
+   "bg": "rgb(255, 255, 255)",
+   "border": "1px solid rgba(0, 0, 0, 0.25)",
+   "radius": "3px",
+   "shadow": "rgba(0, 0, 0, 0.2) 0px 2px 10px 2px",
+   "padding": "18px",
+   "display": "block",
+   "visibility": "visible"
+  },
+  "boxInner": {
+   "tag": "DT-CITE",
+   "rect": {
+    "x": 1247,
+    "y": 501,
+    "w": 21,
+    "h": 18
+   },
+   "fontFamily": "-apple-system, \"system-ui\", Roboto, Helvetica, sans-serif",
+   "fontSize": "16px",
+   "lineHeight": "24.8px",
+   "color": "rgba(5, 57, 97, 0.7)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgba(5, 57, 97, 0.7)",
+   "radius": "0px",
+   "shadow": "none",
+   "padding": "0px",
+   "display": "inline",
+   "visibility": "visible"
+  },
+  "boxText": "It is possible, however, to construct very specific counterexamples where momentum does not converge, even on convex functions. See [4] for a counterexample."
+ },
+ "phone": {
+  "found": true,
+  "byline": {
+   "tag": "DT-BYLINE",
+   "cls": "l-page",
+   "text": "GABRIEL GOH\nUC Davis\n \nApril. 4\n2017\n \nCitation:\nGoh, 2017",
+   "rect": {
+    "x": 48,
+    "y": 696,
+    "w": 984,
+    "h": 61
+   },
+   "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+   "fontSize": "12px",
+   "lineHeight": "18px",
+   "fontWeight": "400",
+   "color": "rgba(0, 0, 0, 0.5)",
+   "textTransform": "none",
+   "letterSpacing": "normal",
+   "display": "block",
+   "gridTemplateColumns": "none",
+   "gap": "normal",
+   "borderTop": "1px solid rgba(0, 0, 0, 0.1)",
+   "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+   "padding": "12px 0px",
+   "margin": "0px 48px 70px"
+  },
+  "inner": {
+   "tag": "DIV",
+   "cls": "byline",
+   "text": "GABRIEL GOH\nUC Davis\n \nApril. 4\n2017\n \nCitation:\nGoh, 2017",
+   "rect": {
+    "x": 48,
+    "y": 709,
+    "w": 984,
+    "h": 36
+   },
+   "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+   "fontSize": "12px",
+   "lineHeight": "18px",
+   "fontWeight": "400",
+   "color": "rgba(0, 0, 0, 0.5)",
+   "textTransform": "none",
+   "letterSpacing": "normal",
+   "display": "block",
+   "gridTemplateColumns": "none",
+   "gap": "normal",
+   "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+   "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+   "padding": "0px",
+   "margin": "0px"
+  },
+  "headings": [],
+  "authorLinks": [
+   {
+    "tag": "DIV",
+    "cls": "author",
+    "text": "GABRIEL GOH\nUC Davis",
+    "rect": {
+     "x": 417,
+     "y": 709,
+     "w": 80,
+     "h": 36
+    },
+    "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "fontWeight": "400",
+    "color": "rgba(0, 0, 0, 0.5)",
+    "textTransform": "none",
+    "letterSpacing": "normal",
+    "display": "inline-block",
+    "gridTemplateColumns": "none",
+    "gap": "normal",
+    "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+    "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+    "padding": "0px",
+    "margin": "0px"
+   },
+   {
+    "tag": "A",
+    "cls": "name",
+    "text": "GABRIEL GOH",
+    "rect": {
+     "x": 417,
+     "y": 709,
+     "w": 80,
+     "h": 18
+    },
+    "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "fontWeight": "400",
+    "color": "rgba(0, 0, 0, 0.5)",
+    "textTransform": "uppercase",
+    "letterSpacing": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "gap": "normal",
+    "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+    "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+    "padding": "0px",
+    "margin": "0px"
+   },
+   {
+    "tag": "A",
+    "cls": "affiliation",
+    "text": "UC Davis",
+    "rect": {
+     "x": 417,
+     "y": 727,
+     "w": 80,
+     "h": 18
+    },
+    "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "fontWeight": "400",
+    "color": "rgba(0, 0, 0, 0.5)",
+    "textTransform": "none",
+    "letterSpacing": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "gap": "normal",
+    "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+    "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+    "padding": "0px",
+    "margin": "0px"
+   }
+  ],
+  "affiliations": [
+   {
+    "tag": "A",
+    "cls": "affiliation",
+    "text": "UC Davis",
+    "rect": {
+     "x": 417,
+     "y": 727,
+     "w": 80,
+     "h": 18
+    },
+    "fontFamily": "-apple-system, \"system-ui\", Roboto, sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "fontWeight": "400",
+    "color": "rgba(0, 0, 0, 0.5)",
+    "textTransform": "none",
+    "letterSpacing": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "gap": "normal",
+    "borderTop": "0px none rgba(0, 0, 0, 0.5)",
+    "borderBottom": "0px none rgba(0, 0, 0, 0.5)",
+    "padding": "0px",
+    "margin": "0px"
+   }
+  ],
+  "paras": [],
+  "title": {
+   "tag": "H1",
+   "cls": "",
+   "text": "Why Momentum Really Works",
+   "rect": {
+    "x": 132,
+    "y": 150,
+    "w": 816,
+    "h": 50
+   },
+   "fontFamily": "HoeflerText-Regular, Cochin, Georgia, serif",
+   "fontSize": "50px",
+   "lineHeight": "50px",
+   "fontWeight": "400",
+   "color": "rgba(0, 0, 0, 0.8)",
+   "textTransform": "none",
+   "letterSpacing": "-1px",
+   "display": "block",
+   "gridTemplateColumns": "none",
+   "gap": "normal",
+   "borderTop": "0px none rgba(0, 0, 0, 0.8)",
+   "borderBottom": "0px none rgba(0, 0, 0, 0.8)",
+   "padding": "0px",
+   "margin": "80px 132px 12px"
+  },
+  "titleSub": {
+   "tag": "H2",
+   "cls": "",
+   "text": "First Steps: Gradient Descent",
+   "rect": {
+    "x": 216,
+    "y": 3154,
+    "w": 648,
+    "h": 38
+   },
+   "fontFamily": "HoeflerText-Regular, Cochin, Georgia, serif",
+   "fontSize": "30px",
+   "lineHeight": "37.5px",
+   "fontWeight": "400",
+   "color": "rgba(0, 0, 0, 0.8)",
+   "textTransform": "none",
+   "letterSpacing": "normal",
+   "display": "block",
+   "gridTemplateColumns": "none",
+   "gap": "normal",
+   "borderTop": "0px none rgba(0, 0, 0, 0.8)",
+   "borderBottom": "0px none rgba(0, 0, 0, 0.8)",
+   "padding": "0px",
+   "margin": "48px 216px 24px"
+  }
+ },
+ "phoneLayout": {
+  "innerWidth": 1154,
+  "docWidth": 1154,
+  "viewportMeta": "width=1080"
+ },
+ "phoneTap": {
+  "urlChanged": false,
+  "url": "https://distill.pub/2017/momentum/",
+  "visibleBoxes": 1,
+  "box": {
+   "x": 488,
+   "y": 853,
+   "w": 592,
+   "h": 484
+  }
+ },
+ "phoneCiteRect": {
+  "w": 55.5,
+  "h": 22
+ }
+}

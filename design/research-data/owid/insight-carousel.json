@@ -1,0 +1,275 @@
+{
+ "desktop": {
+  "before": {
+   "overflowX": "auto",
+   "snapType": "x mandatory",
+   "gap": "24px",
+   "padding": "24px 0px 24px 24px",
+   "scrollLeft": 0,
+   "scrollWidth": 6083,
+   "clientWidth": 1304,
+   "cardSnapAlign": "start",
+   "cards": [
+    [
+     80,
+     845,
+     322
+    ],
+    [
+     949,
+     845,
+     322
+    ],
+    [
+     1818,
+     845,
+     322
+    ]
+   ],
+   "snappedIdx": 0,
+   "snappedBg": "rgba(0, 0, 0, 0)",
+   "linkBg": "rgb(219, 229, 240)",
+   "linkPad": "16px",
+   "linkShadow": "rgba(0, 0, 0, 0.08) 0px 4px 24px 0px",
+   "linkTransition": "all",
+   "cardBgs": [
+    [
+     "rgba(0, 0, 0, 0)",
+     "1",
+     "rgb(219, 229, 240)"
+    ],
+    [
+     "rgba(0, 0, 0, 0)",
+     "0.6",
+     "rgb(219, 229, 240)"
+    ]
+   ],
+   "body": {
+    "maxH": "none",
+    "overflow": "hidden",
+    "mask": "none",
+    "font": "14px/21px"
+   },
+   "authors": "14px/21px italic w500 rgb(87, 114, 145)",
+   "dots": null,
+   "buttons": [
+    {
+     "cls": "owid-btn owid-btn--solid-blue latest-carousel__control-button latest-carousel__c",
+     "label": "Scroll to the next card",
+     "rect": [
+      1312,
+      40,
+      40
+     ]
+    }
+   ]
+  },
+  "hover": {
+   "before": {
+    "linkBg": "rgb(219, 229, 240)",
+    "linkSh": "rgba(0, 0, 0, 0.08) 0px 4px 24px 0px",
+    "cardSh": "none",
+    "cardOp": "1",
+    "title": "none"
+   },
+   "after": {
+    "linkBg": "rgb(231, 242, 255)",
+    "linkSh": "rgba(0, 0, 0, 0.08) 0px 4px 24px 0px",
+    "cardSh": "none",
+    "cardOp": "1",
+    "title": "none"
+   }
+  },
+  "how": "next button",
+  "after": {
+   "overflowX": "auto",
+   "snapType": "x mandatory",
+   "gap": "24px",
+   "padding": "24px 0px 24px 24px",
+   "scrollLeft": 869,
+   "scrollWidth": 6083,
+   "clientWidth": 1304,
+   "cardSnapAlign": "start",
+   "cards": [
+    [
+     -789,
+     845,
+     322
+    ],
+    [
+     80,
+     845,
+     322
+    ],
+    [
+     949,
+     845,
+     322
+    ]
+   ],
+   "snappedIdx": 1,
+   "snappedBg": "rgba(0, 0, 0, 0)",
+   "linkBg": "rgb(219, 229, 240)",
+   "linkPad": "16px",
+   "linkShadow": "none",
+   "linkTransition": "all",
+   "cardBgs": [
+    [
+     "rgba(0, 0, 0, 0)",
+     "0.6",
+     "rgb(219, 229, 240)"
+    ],
+    [
+     "rgba(0, 0, 0, 0)",
+     "1",
+     "rgb(219, 229, 240)"
+    ]
+   ],
+   "body": {
+    "maxH": "none",
+    "overflow": "hidden",
+    "mask": "none",
+    "font": "14px/21px"
+   },
+   "authors": "14px/21px italic w500 rgb(87, 114, 145)",
+   "dots": null,
+   "buttons": [
+    {
+     "cls": "owid-btn owid-btn--solid-blue latest-carousel__control-button latest-carousel__c",
+     "label": "Scroll to the previous card",
+     "rect": [
+      88,
+      40,
+      40
+     ]
+    },
+    {
+     "cls": "owid-btn owid-btn--solid-blue latest-carousel__control-button latest-carousel__c",
+     "label": "Scroll to the next card",
+     "rect": [
+      1312,
+      40,
+      40
+     ]
+    }
+   ]
+  }
+ },
+ "phone-portrait": {
+  "before": {
+   "overflowX": "auto",
+   "snapType": "x mandatory",
+   "gap": "16px",
+   "padding": "24px 0px 24px 24px",
+   "scrollLeft": 0,
+   "scrollWidth": 2742,
+   "clientWidth": 382,
+   "cardSnapAlign": "start",
+   "cards": [
+    [
+     16,
+     326,
+     538
+    ],
+    [
+     358,
+     326,
+     538
+    ],
+    [
+     700,
+     326,
+     538
+    ]
+   ],
+   "snappedIdx": 0,
+   "snappedBg": "rgba(0, 0, 0, 0)",
+   "linkBg": "rgb(219, 229, 240)",
+   "linkPad": "16px",
+   "linkShadow": "rgba(0, 0, 0, 0.08) 0px 4px 24px 0px",
+   "linkTransition": "all",
+   "cardBgs": [
+    [
+     "rgba(0, 0, 0, 0)",
+     "1",
+     "rgb(219, 229, 240)"
+    ],
+    [
+     "rgba(0, 0, 0, 0)",
+     "0.6",
+     "rgb(219, 229, 240)"
+    ]
+   ],
+   "body": {
+    "maxH": "none",
+    "overflow": "hidden",
+    "mask": "none",
+    "font": "14px/21px"
+   },
+   "authors": "14px/21px italic w500 rgb(87, 114, 145)",
+   "dots": null,
+   "buttons": []
+  },
+  "hover": null,
+  "how": "scrollBy (swipe stand-in)",
+  "after": {
+   "overflowX": "auto",
+   "snapType": "x mandatory",
+   "gap": "16px",
+   "padding": "24px 0px 24px 24px",
+   "scrollLeft": 342,
+   "scrollWidth": 2742,
+   "clientWidth": 382,
+   "cardSnapAlign": "start",
+   "cards": [
+    [
+     -326,
+     326,
+     538
+    ],
+    [
+     16,
+     326,
+     538
+    ],
+    [
+     358,
+     326,
+     538
+    ]
+   ],
+   "snappedIdx": 1,
+   "snappedBg": "rgba(0, 0, 0, 0)",
+   "linkBg": "rgb(219, 229, 240)",
+   "linkPad": "16px",
+   "linkShadow": "none",
+   "linkTransition": "all",
+   "cardBgs": [
+    [
+     "rgba(0, 0, 0, 0)",
+     "0.6",
+     "rgb(219, 229, 240)"
+    ],
+    [
+     "rgba(0, 0, 0, 0)",
+     "1",
+     "rgb(219, 229, 240)"
+    ]
+   ],
+   "body": {
+    "maxH": "none",
+    "overflow": "hidden",
+    "mask": "none",
+    "font": "14px/21px"
+   },
+   "authors": "14px/21px italic w500 rgb(87, 114, 145)",
+   "dots": null,
+   "buttons": []
+  }
+ },
+ "povertyAutoAdvance": {
+  "atLoad": 1,
+  "after12sInView": 1,
+  "url": "https://ourworldindata.org/poverty?insight=global-extreme-poverty-declined-substantially-over-the-last-generation#key-insights"
+ }
+}

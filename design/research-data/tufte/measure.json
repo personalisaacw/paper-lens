@@ -1,0 +1,2826 @@
+{
+ "desktopLight": {
+  "styles": {
+   "html": {
+    "fontFamily": "Times",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(0, 0, 0)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1440px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(0, 0, 0)",
+    "borderLeft": "0px none rgb(0, 0, 0)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(0, 0, 0)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     0,
+     0,
+     1440,
+     11570
+    ]
+   },
+   "body": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgb(255, 255, 248)",
+    "width": "1260px",
+    "maxWidth": "1400px",
+    "padding": "0px 0px 0px 180px",
+    "margin": "8px 0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     0,
+     8,
+     1440,
+     11554
+    ]
+   },
+   "article": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "75px 0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     8,
+     1260,
+     11554
+    ]
+   },
+   "h1": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "48px",
+    "lineHeight": "48px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "60px 0px 22.5px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     143,
+     1260,
+     48
+    ]
+   },
+   "subtitle": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "27px",
+    "lineHeight": "27px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "15px 0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     214,
+     1260,
+     27
+    ]
+   },
+   "h2": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "33px",
+    "lineHeight": "33px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "31.5px 0px 21px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     1007,
+     1260,
+     33
+    ]
+   },
+   "h3": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "25.5px",
+    "lineHeight": "25.5px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "30px 0px 21px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     1418,
+     1260,
+     26
+    ]
+   },
+   "bodyP": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "693px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "21px 0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     292,
+     693,
+     120
+    ]
+   },
+   "link": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "underline",
+    "textDecorationThickness": "1.05px",
+    "textUnderlineOffset": "2.1px",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "pointer",
+    "rect": [
+     403,
+     435,
+     134,
+     25
+    ]
+   },
+   "sidenote": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "16.5px",
+    "lineHeight": "21.45px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "346.5px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "4.5px -415.797px 0px 0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "right",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     942,
+     2074,
+     347,
+     22
+    ]
+   },
+   "sidenoteBefore": {
+    "fontFamily": "et-book-roman-old-style",
+    "fontSize": "15px",
+    "lineHeight": "19.5px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "content": "counter(sidenote-counter) \" \"",
+    "top": "-7.5px",
+    "left": "0px",
+    "verticalAlign": "baseline",
+    "rect": [
+     942,
+     2074,
+     347,
+     22
+    ]
+   },
+   "sidenoteNumber": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "25.2px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "small-caps",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "5.79688px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "inline-block",
+    "cursor": "default",
+    "rect": [
+     376,
+     2069,
+     6,
+     30
+    ]
+   },
+   "sidenoteNumberAfter": {
+    "fontFamily": "et-book-roman-old-style",
+    "fontSize": "15px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "small-caps",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "default",
+    "content": "counter(sidenote-counter)",
+    "top": "-7.5px",
+    "left": "1.5px",
+    "verticalAlign": "baseline",
+    "rect": [
+     376,
+     2069,
+     6,
+     30
+    ]
+   },
+   "marginnote": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "16.5px",
+    "lineHeight": "21.45px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "346.5px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "4.5px -415.797px 0px 0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "right",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     942,
+     2925,
+     347,
+     86
+    ]
+   },
+   "marginToggleLabel": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "none",
+    "cursor": "default",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "newthought": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "25.2px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "small-caps",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "rect": [
+     180,
+     2068,
+     202,
+     31
+    ]
+   },
+   "epigraph": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "75px 0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     3282,
+     1260,
+     403
+    ]
+   },
+   "epigraphQuote": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1180px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "63px 40px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     220,
+     3282,
+     1180,
+     131
+    ]
+   },
+   "epigraphP": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "649px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "21px 40px 21px 0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     220,
+     3282,
+     649,
+     90
+    ]
+   },
+   "epigraphFooter": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "16.5px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "649px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     220,
+     3393,
+     649,
+     20
+    ]
+   },
+   "figure": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "693px",
+    "maxWidth": "55%",
+    "padding": "0px",
+    "margin": "0px 0px 45px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     6056,
+     693,
+     494
+    ]
+   },
+   "figcaption": null,
+   "figureFull": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1134px",
+    "maxWidth": "90%",
+    "padding": "0px",
+    "margin": "0px 0px 45px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     6990,
+     1134,
+     564
+    ]
+   },
+   "figureFullImg": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1134px",
+    "maxWidth": "100%",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "rect": [
+     180,
+     6990,
+     1134,
+     559
+    ]
+   },
+   "figureFullCaption": null,
+   "marginFigureImg": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "16.5px",
+    "lineHeight": "21.45px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "346.484px",
+    "maxWidth": "100%",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "rect": [
+     942,
+     6599,
+     346,
+     256
+    ]
+   },
+   "hr": null,
+   "code": {
+    "fontFamily": "Consolas, \"Liberation Mono\", Menlo, Courier, monospace",
+    "fontSize": "15px",
+    "lineHeight": "21.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "rect": [
+     388,
+     1068,
+     81,
+     18
+    ]
+   },
+   "preCode": {
+    "fontFamily": "Consolas, \"Liberation Mono\", Menlo, Courier, monospace",
+    "fontSize": "13.5px",
+    "lineHeight": "19.17px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "661.5px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px 0px 0px 31.5px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     212,
+     1142,
+     662,
+     19
+    ]
+   },
+   "table": null,
+   "blockquote": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(17, 17, 17)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1180px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "21px 40px",
+    "borderTop": "0px none rgb(17, 17, 17)",
+    "borderLeft": "0px none rgb(17, 17, 17)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(17, 17, 17)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     220,
+     1686,
+     1180,
+     221
+    ]
+   },
+   "ul": null
+  },
+  "cpl": [
+   {
+    "text": "Finally, a reminder about the goal of th",
+    "lines": [
+     83,
+     84,
+     80,
+     78,
+     73,
+     84,
+     79
+    ]
+   },
+   {
+    "text": "In his later books\nBeautiful Evidence\n, ",
+    "lines": [
+     18,
+     60,
+     83,
+     83,
+     71,
+     9,
+     75,
+     63,
+     10
+    ]
+   },
+   {
+    "text": "If you’d like to introduce your page or ",
+    "lines": [
+     81,
+     78,
+     76,
+     10,
+     74,
+     10,
+     67,
+     79,
+     78
+    ]
+   },
+   {
+    "text": "Sidenotes are a great example of the web",
+    "lines": [
+     85,
+     76,
+     79,
+     78,
+     88,
+     81
+    ]
+   },
+   {
+    "text": "If you want a sidenote without footnote-",
+    "lines": [
+     74,
+     90,
+     83,
+     84,
+     86,
+     77
+    ]
+   },
+   {
+    "text": "F.J. Cole, “The History of Albrecht Düre",
+    "lines": [
+     82,
+     83,
+     81,
+     84,
+     1
+    ]
+   }
+  ],
+  "align": [
+   {
+    "kind": "sidenote",
+    "label": "newthought",
+    "labelText": "In his later books",
+    "labelTop": 2068,
+    "labelBottom": 2099,
+    "noteTop": 2074,
+    "noteH": 22,
+    "noteX": 942,
+    "noteW": 347,
+    "noteFont": 16.5,
+    "text": "Beautiful Evidence"
+   },
+   {
+    "kind": "sidenote",
+    "label": "margin-toggle sidenote-number",
+    "labelText": "",
+    "labelTop": 2528,
+    "labelBottom": 2558,
+    "noteTop": 2532,
+    "noteH": 43,
+    "noteX": 942,
+    "noteW": 347,
+    "noteFont": 16.5,
+    "text": "See Tufte’s comment in the Tufte book fonts thread"
+   },
+   {
+    "kind": "marginnote",
+    "label": "margin-toggle",
+    "labelText": "⊕",
+    "labelTop": 0,
+    "labelBottom": 0,
+    "noteTop": 2925,
+    "noteH": 86,
+    "noteX": 942,
+    "noteW": 347,
+    "noteFont": 16.5,
+    "text": "Blue text, while also a widely recognizable clicka"
+   },
+   {
+    "kind": "sidenote",
+    "label": "margin-toggle sidenote-number",
+    "labelText": "",
+    "labelTop": 4167,
+    "labelBottom": 4197,
+    "noteTop": 4171,
+    "noteH": 22,
+    "noteX": 942,
+    "noteW": 347,
+    "noteFont": 16.5,
+    "text": "This is a sidenote."
+   },
+   {
+    "kind": "marginnote",
+    "label": "margin-toggle",
+    "labelText": "⊕",
+    "labelTop": 0,
+    "labelBottom": 0,
+    "noteTop": 5153,
+    "noteH": 43,
+    "noteX": 942,
+    "noteW": 347,
+    "noteFont": 16.5,
+    "text": "This is a margin note. Notice there isn’t a number"
+   },
+   {
+    "kind": "marginnote",
+    "label": "margin-toggle",
+    "labelText": "⊕",
+    "labelTop": 0,
+    "labelBottom": 0,
+    "noteTop": 6060,
+    "noteH": 43,
+    "noteX": 942,
+    "noteW": 347,
+    "noteFont": 16.5,
+    "text": "From Edward Tufte, Visual Display of Quantitative "
+   },
+   {
+    "kind": "marginnote",
+    "label": "margin-toggle",
+    "labelText": "⊕",
+    "labelTop": 0,
+    "labelBottom": 0,
+    "noteTop": 6599,
+    "noteH": 391,
+    "noteX": 942,
+    "noteW": 347,
+    "noteFont": 16.5,
+    "text": "F.J. Cole, “The History of Albrecht Dürer’s Rhinoc"
+   }
+  ],
+  "hover": {
+   "before": {
+    "color": "rgb(17, 17, 17)",
+    "td": "underline 1.05px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cursor": "pointer"
+   },
+   "after": {
+    "color": "rgb(17, 17, 17)",
+    "td": "underline 1.05px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cursor": "pointer"
+   },
+   "sidenoteLabelCursorDesktop": "default"
+  },
+  "sticky": [],
+  "pseudoRules": []
+ },
+ "desktopDark": {
+  "styles": {
+   "html": {
+    "fontFamily": "Times",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(0, 0, 0)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1440px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(0, 0, 0)",
+    "borderLeft": "0px none rgb(0, 0, 0)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(0, 0, 0)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     0,
+     0,
+     1440,
+     11570
+    ]
+   },
+   "body": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgb(21, 21, 21)",
+    "width": "1260px",
+    "maxWidth": "1400px",
+    "padding": "0px 0px 0px 180px",
+    "margin": "8px 0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     0,
+     8,
+     1440,
+     11554
+    ]
+   },
+   "article": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "75px 0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     8,
+     1260,
+     11554
+    ]
+   },
+   "h1": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "48px",
+    "lineHeight": "48px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "60px 0px 22.5px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     143,
+     1260,
+     48
+    ]
+   },
+   "subtitle": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "27px",
+    "lineHeight": "27px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "15px 0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     214,
+     1260,
+     27
+    ]
+   },
+   "h2": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "33px",
+    "lineHeight": "33px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "31.5px 0px 21px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     1007,
+     1260,
+     33
+    ]
+   },
+   "h3": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "25.5px",
+    "lineHeight": "25.5px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "30px 0px 21px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     1418,
+     1260,
+     26
+    ]
+   },
+   "bodyP": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "693px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "21px 0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     292,
+     693,
+     120
+    ]
+   },
+   "link": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "underline",
+    "textDecorationThickness": "1.05px",
+    "textUnderlineOffset": "2.1px",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "pointer",
+    "rect": [
+     403,
+     435,
+     134,
+     25
+    ]
+   },
+   "sidenote": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "16.5px",
+    "lineHeight": "21.45px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "346.5px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "4.5px -415.797px 0px 0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "right",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     942,
+     2074,
+     347,
+     22
+    ]
+   },
+   "sidenoteBefore": {
+    "fontFamily": "et-book-roman-old-style",
+    "fontSize": "15px",
+    "lineHeight": "19.5px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "content": "counter(sidenote-counter) \" \"",
+    "top": "-7.5px",
+    "left": "0px",
+    "verticalAlign": "baseline",
+    "rect": [
+     942,
+     2074,
+     347,
+     22
+    ]
+   },
+   "sidenoteNumber": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "25.2px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "small-caps",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "5.79688px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "inline-block",
+    "cursor": "default",
+    "rect": [
+     376,
+     2069,
+     6,
+     30
+    ]
+   },
+   "sidenoteNumberAfter": {
+    "fontFamily": "et-book-roman-old-style",
+    "fontSize": "15px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "small-caps",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "default",
+    "content": "counter(sidenote-counter)",
+    "top": "-7.5px",
+    "left": "1.5px",
+    "verticalAlign": "baseline",
+    "rect": [
+     376,
+     2069,
+     6,
+     30
+    ]
+   },
+   "marginnote": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "16.5px",
+    "lineHeight": "21.45px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "346.5px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "4.5px -415.797px 0px 0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "right",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     942,
+     2925,
+     347,
+     86
+    ]
+   },
+   "marginToggleLabel": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "none",
+    "cursor": "default",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "newthought": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "25.2px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "small-caps",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "rect": [
+     180,
+     2068,
+     202,
+     31
+    ]
+   },
+   "epigraph": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1260px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "75px 0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     3282,
+     1260,
+     403
+    ]
+   },
+   "epigraphQuote": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1180px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "63px 40px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     220,
+     3282,
+     1180,
+     131
+    ]
+   },
+   "epigraphP": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "30px",
+    "fontWeight": "400",
+    "fontStyle": "italic",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "649px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "21px 40px 21px 0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     220,
+     3282,
+     649,
+     90
+    ]
+   },
+   "epigraphFooter": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "16.5px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "649px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     220,
+     3393,
+     649,
+     20
+    ]
+   },
+   "figure": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "693px",
+    "maxWidth": "55%",
+    "padding": "0px",
+    "margin": "0px 0px 45px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     6056,
+     693,
+     494
+    ]
+   },
+   "figcaption": null,
+   "figureFull": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1134px",
+    "maxWidth": "90%",
+    "padding": "0px",
+    "margin": "0px 0px 45px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     180,
+     6990,
+     1134,
+     564
+    ]
+   },
+   "figureFullImg": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "15px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1134px",
+    "maxWidth": "100%",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "rect": [
+     180,
+     6990,
+     1134,
+     559
+    ]
+   },
+   "figureFullCaption": null,
+   "marginFigureImg": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "16.5px",
+    "lineHeight": "21.45px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "346.484px",
+    "maxWidth": "100%",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "rect": [
+     942,
+     6599,
+     346,
+     256
+    ]
+   },
+   "hr": null,
+   "code": {
+    "fontFamily": "Consolas, \"Liberation Mono\", Menlo, Courier, monospace",
+    "fontSize": "15px",
+    "lineHeight": "21.3px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "auto",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "inline",
+    "cursor": "auto",
+    "rect": [
+     388,
+     1068,
+     81,
+     18
+    ]
+   },
+   "preCode": {
+    "fontFamily": "Consolas, \"Liberation Mono\", Menlo, Courier, monospace",
+    "fontSize": "13.5px",
+    "lineHeight": "19.17px",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "661.5px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "0px 0px 0px 31.5px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     212,
+     1142,
+     662,
+     19
+    ]
+   },
+   "table": null,
+   "blockquote": {
+    "fontFamily": "et-book, Palatino, \"Palatino Linotype\", \"Palatino LT STD\", \"Book Antiqua\", Georgia, serif",
+    "fontSize": "21px",
+    "lineHeight": "normal",
+    "fontWeight": "400",
+    "fontStyle": "normal",
+    "letterSpacing": "normal",
+    "fontVariant": "normal",
+    "textTransform": "none",
+    "color": "rgb(221, 221, 221)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "width": "1180px",
+    "maxWidth": "none",
+    "padding": "0px",
+    "margin": "21px 40px",
+    "borderTop": "0px none rgb(221, 221, 221)",
+    "borderLeft": "0px none rgb(221, 221, 221)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "textDecorationLine": "none",
+    "textDecorationThickness": "auto",
+    "textUnderlineOffset": "auto",
+    "textDecorationColor": "rgb(221, 221, 221)",
+    "float": "none",
+    "display": "block",
+    "cursor": "auto",
+    "rect": [
+     220,
+     1686,
+     1180,
+     221
+    ]
+   },
+   "ul": null
+  }
+ },
+ "sweep": [
+  {
+   "vw": 1800,
+   "bodyW": 1400,
+   "bodyPadL": "225px",
+   "bodyPadR": "0px",
+   "p": [
+    313,
+    770
+   ],
+   "note": [
+    1160,
+    385
+   ],
+   "figure": [
+    313,
+    770
+   ],
+   "full": [
+    313,
+    1260
+   ],
+   "plusVisible": "none",
+   "gap": 77,
+   "rightSpace": 256,
+   "hscroll": false
+  },
+  {
+   "vw": 1680,
+   "bodyW": 1400,
+   "bodyPadL": "210px",
+   "bodyPadR": "0px",
+   "p": [
+    245,
+    770
+   ],
+   "note": [
+    1092,
+    385
+   ],
+   "figure": [
+    245,
+    770
+   ],
+   "full": [
+    245,
+    1260
+   ],
+   "plusVisible": "none",
+   "gap": 77,
+   "rightSpace": 203,
+   "hscroll": false
+  },
+  {
+   "vw": 1600,
+   "bodyW": 1400,
+   "bodyPadL": "200px",
+   "bodyPadR": "0px",
+   "p": [
+    200,
+    770
+   ],
+   "note": [
+    1047,
+    385
+   ],
+   "figure": [
+    200,
+    770
+   ],
+   "full": [
+    200,
+    1260
+   ],
+   "plusVisible": "none",
+   "gap": 77,
+   "rightSpace": 168,
+   "hscroll": false
+  },
+  {
+   "vw": 1440,
+   "bodyW": 1260,
+   "bodyPadL": "180px",
+   "bodyPadR": "0px",
+   "p": [
+    180,
+    693
+   ],
+   "note": [
+    942,
+    347
+   ],
+   "figure": [
+    180,
+    693
+   ],
+   "full": [
+    180,
+    1134
+   ],
+   "plusVisible": "none",
+   "gap": 69,
+   "rightSpace": 151,
+   "hscroll": false
+  },
+  {
+   "vw": 1400,
+   "bodyW": 1225,
+   "bodyPadL": "175px",
+   "bodyPadR": "0px",
+   "p": [
+    175,
+    674
+   ],
+   "note": [
+    916,
+    337
+   ],
+   "figure": [
+    175,
+    674
+   ],
+   "full": [
+    175,
+    1103
+   ],
+   "plusVisible": "none",
+   "gap": 67,
+   "rightSpace": 147,
+   "hscroll": false
+  },
+  {
+   "vw": 1360,
+   "bodyW": 1190,
+   "bodyPadL": "170px",
+   "bodyPadR": "0px",
+   "p": [
+    170,
+    655
+   ],
+   "note": [
+    890,
+    327
+   ],
+   "figure": [
+    170,
+    655
+   ],
+   "full": [
+    170,
+    1071
+   ],
+   "plusVisible": "none",
+   "gap": 65,
+   "rightSpace": 143,
+   "hscroll": false
+  },
+  {
+   "vw": 1320,
+   "bodyW": 1155,
+   "bodyPadL": "165px",
+   "bodyPadR": "0px",
+   "p": [
+    165,
+    635
+   ],
+   "note": [
+    864,
+    318
+   ],
+   "figure": [
+    165,
+    635
+   ],
+   "full": [
+    165,
+    1040
+   ],
+   "plusVisible": "none",
+   "gap": 64,
+   "rightSpace": 139,
+   "hscroll": false
+  },
+  {
+   "vw": 1280,
+   "bodyW": 1120,
+   "bodyPadL": "160px",
+   "bodyPadR": "0px",
+   "p": [
+    160,
+    616
+   ],
+   "note": [
+    838,
+    308
+   ],
+   "figure": [
+    160,
+    616
+   ],
+   "full": [
+    160,
+    1008
+   ],
+   "plusVisible": "none",
+   "gap": 62,
+   "rightSpace": 134,
+   "hscroll": false
+  },
+  {
+   "vw": 1240,
+   "bodyW": 1085,
+   "bodyPadL": "155px",
+   "bodyPadR": "0px",
+   "p": [
+    155,
+    597
+   ],
+   "note": [
+    811,
+    298
+   ],
+   "figure": [
+    155,
+    597
+   ],
+   "full": [
+    155,
+    977
+   ],
+   "plusVisible": "none",
+   "gap": 60,
+   "rightSpace": 130,
+   "hscroll": false
+  },
+  {
+   "vw": 1200,
+   "bodyW": 1050,
+   "bodyPadL": "150px",
+   "bodyPadR": "0px",
+   "p": [
+    150,
+    578
+   ],
+   "note": [
+    785,
+    289
+   ],
+   "figure": [
+    150,
+    578
+   ],
+   "full": [
+    150,
+    945
+   ],
+   "plusVisible": "none",
+   "gap": 58,
+   "rightSpace": 126,
+   "hscroll": false
+  },
+  {
+   "vw": 1160,
+   "bodyW": 1015,
+   "bodyPadL": "145px",
+   "bodyPadR": "0px",
+   "p": [
+    145,
+    558
+   ],
+   "note": [
+    759,
+    279
+   ],
+   "figure": [
+    145,
+    558
+   ],
+   "full": [
+    145,
+    914
+   ],
+   "plusVisible": "none",
+   "gap": 56,
+   "rightSpace": 122,
+   "hscroll": false
+  },
+  {
+   "vw": 1120,
+   "bodyW": 980,
+   "bodyPadL": "140px",
+   "bodyPadR": "0px",
+   "p": [
+    140,
+    539
+   ],
+   "note": [
+    733,
+    270
+   ],
+   "figure": [
+    140,
+    539
+   ],
+   "full": [
+    140,
+    882
+   ],
+   "plusVisible": "none",
+   "gap": 54,
+   "rightSpace": 118,
+   "hscroll": false
+  },
+  {
+   "vw": 1080,
+   "bodyW": 945,
+   "bodyPadL": "135px",
+   "bodyPadR": "0px",
+   "p": [
+    135,
+    520
+   ],
+   "note": [
+    707,
+    260
+   ],
+   "figure": [
+    135,
+    520
+   ],
+   "full": [
+    135,
+    851
+   ],
+   "plusVisible": "none",
+   "gap": 52,
+   "rightSpace": 113,
+   "hscroll": false
+  },
+  {
+   "vw": 1040,
+   "bodyW": 910,
+   "bodyPadL": "130px",
+   "bodyPadR": "0px",
+   "p": [
+    130,
+    501
+   ],
+   "note": [
+    681,
+    250
+   ],
+   "figure": [
+    130,
+    501
+   ],
+   "full": [
+    130,
+    819
+   ],
+   "plusVisible": "none",
+   "gap": 50,
+   "rightSpace": 109,
+   "hscroll": false
+  },
+  {
+   "vw": 1000,
+   "bodyW": 875,
+   "bodyPadL": "125px",
+   "bodyPadR": "0px",
+   "p": [
+    125,
+    481
+   ],
+   "note": [
+    654,
+    241
+   ],
+   "figure": [
+    125,
+    481
+   ],
+   "full": [
+    125,
+    788
+   ],
+   "plusVisible": "none",
+   "gap": 48,
+   "rightSpace": 105,
+   "hscroll": false
+  },
+  {
+   "vw": 960,
+   "bodyW": 840,
+   "bodyPadL": "120px",
+   "bodyPadR": "0px",
+   "p": [
+    120,
+    462
+   ],
+   "note": [
+    628,
+    231
+   ],
+   "figure": [
+    120,
+    462
+   ],
+   "full": [
+    120,
+    756
+   ],
+   "plusVisible": "none",
+   "gap": 46,
+   "rightSpace": 101,
+   "hscroll": false
+  },
+  {
+   "vw": 920,
+   "bodyW": 805,
+   "bodyPadL": "115px",
+   "bodyPadR": "0px",
+   "p": [
+    115,
+    443
+   ],
+   "note": [
+    602,
+    221
+   ],
+   "figure": [
+    115,
+    443
+   ],
+   "full": [
+    115,
+    725
+   ],
+   "plusVisible": "none",
+   "gap": 44,
+   "rightSpace": 97,
+   "hscroll": false
+  },
+  {
+   "vw": 880,
+   "bodyW": 770,
+   "bodyPadL": "110px",
+   "bodyPadR": "0px",
+   "p": [
+    110,
+    424
+   ],
+   "note": [
+    576,
+    212
+   ],
+   "figure": [
+    110,
+    424
+   ],
+   "full": [
+    110,
+    693
+   ],
+   "plusVisible": "none",
+   "gap": 42,
+   "rightSpace": 92,
+   "hscroll": false
+  },
+  {
+   "vw": 840,
+   "bodyW": 735,
+   "bodyPadL": "105px",
+   "bodyPadR": "0px",
+   "p": [
+    105,
+    404
+   ],
+   "note": [
+    550,
+    202
+   ],
+   "figure": [
+    105,
+    404
+   ],
+   "full": [
+    105,
+    662
+   ],
+   "plusVisible": "none",
+   "gap": 40,
+   "rightSpace": 88,
+   "hscroll": false
+  },
+  {
+   "vw": 800,
+   "bodyW": 700,
+   "bodyPadL": "100px",
+   "bodyPadR": "0px",
+   "p": [
+    100,
+    385
+   ],
+   "note": [
+    524,
+    193
+   ],
+   "figure": [
+    100,
+    385
+   ],
+   "full": [
+    100,
+    630
+   ],
+   "plusVisible": "none",
+   "gap": 39,
+   "rightSpace": 84,
+   "hscroll": false
+  },
+  {
+   "vw": 761,
+   "bodyW": 666,
+   "bodyPadL": "95.125px",
+   "bodyPadR": "0px",
+   "p": [
+    95,
+    366
+   ],
+   "note": [
+    498,
+    183
+   ],
+   "figure": [
+    95,
+    366
+   ],
+   "full": [
+    95,
+    599
+   ],
+   "plusVisible": "none",
+   "gap": 37,
+   "rightSpace": 80,
+   "hscroll": false
+  },
+  {
+   "vw": 760,
+   "bodyW": 638,
+   "bodyPadL": "60.7969px",
+   "bodyPadR": "60.7969px",
+   "p": [
+    61,
+    638
+   ],
+   "note": "hidden",
+   "figure": [
+    61,
+    575
+   ],
+   "full": [
+    61,
+    575
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 760,
+   "bodyW": 638,
+   "bodyPadL": "60.7969px",
+   "bodyPadR": "60.7969px",
+   "p": [
+    61,
+    638
+   ],
+   "note": "hidden",
+   "figure": [
+    61,
+    575
+   ],
+   "full": [
+    61,
+    575
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 720,
+   "bodyW": 605,
+   "bodyPadL": "57.5938px",
+   "bodyPadR": "57.5938px",
+   "p": [
+    58,
+    605
+   ],
+   "note": "hidden",
+   "figure": [
+    58,
+    544
+   ],
+   "full": [
+    58,
+    544
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 680,
+   "bodyW": 571,
+   "bodyPadL": "54.3906px",
+   "bodyPadR": "54.3906px",
+   "p": [
+    54,
+    571
+   ],
+   "note": "hidden",
+   "figure": [
+    54,
+    514
+   ],
+   "full": [
+    54,
+    514
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 640,
+   "bodyW": 538,
+   "bodyPadL": "51.1875px",
+   "bodyPadR": "51.1875px",
+   "p": [
+    51,
+    538
+   ],
+   "note": "hidden",
+   "figure": [
+    51,
+    484
+   ],
+   "full": [
+    51,
+    484
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 600,
+   "bodyW": 504,
+   "bodyPadL": "48px",
+   "bodyPadR": "48px",
+   "p": [
+    48,
+    504
+   ],
+   "note": "hidden",
+   "figure": [
+    48,
+    454
+   ],
+   "full": [
+    48,
+    454
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 560,
+   "bodyW": 470,
+   "bodyPadL": "44.7969px",
+   "bodyPadR": "44.7969px",
+   "p": [
+    45,
+    470
+   ],
+   "note": "hidden",
+   "figure": [
+    45,
+    423
+   ],
+   "full": [
+    45,
+    423
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 520,
+   "bodyW": 437,
+   "bodyPadL": "41.5938px",
+   "bodyPadR": "41.5938px",
+   "p": [
+    42,
+    437
+   ],
+   "note": "hidden",
+   "figure": [
+    42,
+    393
+   ],
+   "full": [
+    42,
+    393
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 480,
+   "bodyW": 403,
+   "bodyPadL": "38.3906px",
+   "bodyPadR": "38.3906px",
+   "p": [
+    38,
+    403
+   ],
+   "note": "hidden",
+   "figure": [
+    38,
+    363
+   ],
+   "full": [
+    38,
+    363
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 440,
+   "bodyW": 370,
+   "bodyPadL": "35.1875px",
+   "bodyPadR": "35.1875px",
+   "p": [
+    35,
+    370
+   ],
+   "note": "hidden",
+   "figure": [
+    35,
+    333
+   ],
+   "full": [
+    35,
+    333
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 400,
+   "bodyW": 336,
+   "bodyPadL": "32px",
+   "bodyPadR": "32px",
+   "p": [
+    32,
+    336
+   ],
+   "note": "hidden",
+   "figure": [
+    32,
+    302
+   ],
+   "full": [
+    32,
+    302
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  },
+  {
+   "vw": 360,
+   "bodyW": 302,
+   "bodyPadL": "28.7969px",
+   "bodyPadR": "28.7969px",
+   "p": [
+    29,
+    302
+   ],
+   "note": "hidden",
+   "figure": [
+    29,
+    272
+   ],
+   "full": [
+    29,
+    272
+   ],
+   "plusVisible": "inline",
+   "gap": null,
+   "rightSpace": null,
+   "hscroll": false
+  }
+ ]
+}
