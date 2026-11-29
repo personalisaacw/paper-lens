@@ -88,3 +88,21 @@ Decisions are in `03-brief.md` §5. All of it is CSS inside `@media (max-width: 
 - Republished `artifact/index.html` and the new `thumb.png` to the owner's existing "Paper Lens" artifact. Same link; capabilities unchanged (Claude, alphaXiv connector, db, user, downloads).
 - Before publishing: added `env(safe-area-inset-top/right)` padding (header, sticky contents bar, rail), because the Claude iOS app draws `viewport-fit=cover` pages under its top bar. Also, the "Dive in" button now uses `--on-red` text, so it's readable on the pastel accent in dark mode.
 - **Simpler thumbnail:** just the mark, with no tile and no chips, in the new palette. There's a light `thumb.png` (white, ink, red) and a dark `thumb-dark.png` (warm black, pastel accent), picked by claude.ai through a second `artifact-thumbnail` tag with `media="(prefers-color-scheme: dark)"`. `build.py` removes that tag from the Mac build.
+
+## Paper chat (general questions about the whole paper)
+
+Modelled on alphaXiv's chat panel: one conversation per paper, always a tap away, separate from highlight-and-ask.
+
+- **Chat button.** Phone upright: a red "Chat" pill above the tab bar, bottom right. Phone sideways: at the foot of the left rail. Desktop: a pill at the bottom right. It only shows on the Reader and hides while the chat is open.
+- **Panel.** The chat opens in the existing margin panel: bottom sheet upright, side panel sideways, margin column on desktop. It has your questions as grey bubbles on the right and answers as serif paper text on the left, so terms and [pN] page references stay tappable. Four starter questions show when the chat is empty. The composer stays pinned to the bottom and grows as you type. Enter sends on a keyboard; on a phone, use the send button.
+- **Saved with the paper** as `node.talk = {qa:[{q,a}], ts, upd}`. This is separate from `node.chats`, the highlight chats. The oldest turns are dropped once the chat passes about 90 KB, so the paper stays under the 256 KiB record limit. Backup includes it, and Restore keeps the longer copy.
+- **Ask section** now feeds the chat. It shows the conversation as a card (last question, number of questions, Open chat). A question typed there continues the same chat. Figure, table and equation crops still go along when a question names one and the PDF is loaded (shared `figureFor()`).
+- **Your notes** lists "Paper chat" first, above highlight chats and terms. The Notebook's paper rows say "paper chat" when there is one.
+- **Share chat** opens the system share sheet where one is available. Otherwise it copies the chat as Markdown (title, authors, arXiv link, You / answer turns). If copying is blocked, it saves a .md file or shows the text to select. **Start over** deletes the chat after a confirm.
+- **Prompt:** a mentor answer of 60–200 words, grounded in the paper and citing pages when page markers exist. It includes the breakdown, the paper text (sized to the view's prompt limit) and the last ~16 KB of the conversation.
+- **Fixes found on the way:**
+  - The phone sheet's "‹ Back" button showed even when there was nothing to go back to.
+  - Sideways on a phone, the side panel grew past the screen for long notes (`align-self:start` was leaking from the desktop rule), so the end of a note couldn't be reached.
+  - `copyOut()` was called by Back up but never defined.
+  - Uploading a PDF for a paper you had already read dropped its saved chats; they now carry over.
+- **Tests:** 18 new checks per viewport in `tests/ui-test.mjs`, with a stand-in for Claude.

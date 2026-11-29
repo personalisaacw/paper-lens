@@ -114,6 +114,37 @@ try {
     } else ok('desktop keeps the intake open', fold.intake !== 'none' && fold.btn === 'none', JSON.stringify(fold));
     await q(() => { const S = window.__paperLens.state; S.nodes[S.cur].fidelity = 'sample'; renderNode(); window.scrollTo(0, 0); }); await sleep(100);
 
+    // Paper chat: one general conversation per paper, in the margin panel, shown in Ask and Your notes
+    const cb = await q(() => { const b = document.querySelector('#chatBtn'), r = b.getBoundingClientRect(), t = document.querySelector('.tabs').getBoundingClientRect(); return { shown: getComputedStyle(b).display !== 'none', inView: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, overlapsTabs: getComputedStyle(document.querySelector('.tabs')).position === 'fixed' && !(r.bottom <= t.top || r.top >= t.bottom || r.right <= t.left || r.left >= t.right), w: r.width, h: r.height }; });
+    ok('Chat button is in reach on the Reader', cb.shown && cb.inView && cb.w >= 44 && cb.h >= 44, JSON.stringify(cb));
+    if (vp.n === 'phone') ok('Chat button sits clear of the tab bar', !cb.overlapsTabs, JSON.stringify(cb));
+    await q(() => document.querySelector('#chatBtn').click()); await sleep(350);
+    const ch = await q(() => ({ h: document.querySelector('#sheet .talk h3')?.textContent, starters: document.querySelectorAll('#sheet .talk .qs button').length, from: document.querySelector('#sheetFrom').textContent, btn: getComputedStyle(document.querySelector('#chatBtn')).display, open: getComputedStyle(document.querySelector('#margin')).visibility !== 'hidden' }));
+    ok('Chat opens "Chat about this paper" in the margin panel', ch.h === 'Chat about this paper' && /^Paper chat/.test(ch.from) && ch.open, JSON.stringify(ch));
+    ok('an empty chat offers starter questions', ch.starters === 4, ch.starters);
+    ok('the Chat button hides while the chat is open', ch.btn === 'none', ch.btn);
+    await q(() => { const S = window.__paperLens.state; S._sample = S.sample; S.sample = null; const ta = document.querySelector('#sheet .composer textarea'); ta.value = 'Hello?'; ta.dispatchEvent(new Event('input')); document.querySelector('#sheet .composer').requestSubmit(); }); await sleep(200);
+    ok('without Claude, the chat explains what to do and saves nothing', await q(() => !!document.querySelector('#sheet .msg.ai .err') && !window.__paperLens.state.nodes[window.__paperLens.state.cur].talk));
+    await q(() => { const S = window.__paperLens.state; window.__prompts = []; S.sample = async (p, o) => { window.__prompts.push(p); const text = 'The model drops recurrence and uses attention alone [p3].'; o.onText && o.onText({ text }); return { text }; }; openChat({ back: true }); }); await sleep(100);
+    await q(() => document.querySelector('#sheet .talk .qs button').click()); await sleep(200);
+    const a1 = await q(() => { const S = window.__paperLens.state, n = S.nodes[S.cur]; return { qa: (n.talk?.qa || []).length, me: document.querySelectorAll('#sheet .msg.me').length, pref: !!document.querySelector('#sheet .msg.ai .pref'), p: window.__prompts[0] || '' }; });
+    ok('a starter question is answered and saved with the paper', a1.qa === 1 && a1.me === 1, JSON.stringify({ qa: a1.qa, me: a1.me }));
+    ok('the prompt carries the paper breakdown and the question', /BREAKDOWN:/.test(a1.p) && /QUESTION: Summarise the main idea$/.test(a1.p) && !/CONVERSATION SO FAR/.test(a1.p));
+    ok('page references in answers are tappable', a1.pref);
+    await q(() => { const ta = document.querySelector('#sheet .composer textarea'); ta.value = 'And the cost?'; ta.dispatchEvent(new Event('input')); document.querySelector('#sheet .composer').requestSubmit(); }); await sleep(200);
+    ok('follow-ups include the conversation so far', await q(() => /CONVERSATION SO FAR:\nYou: Summarise the main idea\nMentor: /.test(window.__prompts[1] || '') && window.__paperLens.state.nodes[window.__paperLens.state.cur].talk.qa.length === 2));
+    ok('the chat appears in the Ask section as its own conversation', /2 questions/.test(await q(() => document.querySelector('#s-ask #talkCard .talkcard')?.textContent || '')));
+    await q(() => { const f = document.querySelector('#s-ask form.ask'); f.querySelector('input').value = 'Why multi-head?'; f.requestSubmit(); }); await sleep(250);
+    ok('asking from the Ask section continues the same chat', await q(() => window.__paperLens.state.nodes[window.__paperLens.state.cur].talk.qa.length === 3 && !!document.querySelector('#sheet .talk')));
+    ok('Your notes list the paper chat', await q(() => [...document.querySelectorAll('#s-your-notes .nh')].some(x => x.textContent === 'Paper chat')));
+    const shared = await q(async () => { let got = ''; Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { got = t; } }, configurable: true }); const b = [...document.querySelectorAll('#sheet .talkfoot button')].find(x => x.textContent === 'Share chat'); b.click(); await new Promise(r => setTimeout(r, 100)); return { got, label: b.textContent }; });
+    ok('Share copies the chat as Markdown', /^# Chat about "Attention Is All You Need"/.test(shared.got) && /\*\*You:\*\* Why multi-head\?/.test(shared.got) && shared.label === 'Copied', JSON.stringify(shared).slice(0, 160));
+    await q(() => { [...document.querySelectorAll('#sheet .talkfoot button')].find(x => x.textContent === 'Start over').click(); [...document.querySelectorAll('#sheet .talkfoot button')].find(x => x.textContent === 'Delete').click(); }); await sleep(100);
+    ok('Start over deletes the chat', await q(() => !window.__paperLens.state.nodes[window.__paperLens.state.cur].talk && !document.querySelector('#talkCard .talkcard') && document.querySelectorAll('#sheet .talk .qs button').length === 4));
+    await q(() => { const S = window.__paperLens.state; S.sample = S._sample; closeSheet(); document.querySelector('.tabs button[data-tab="notebook"]').click(); }); await sleep(100);
+    ok('Chat button is hidden outside the Reader', await q(() => document.querySelector('#chatBtn').getBoundingClientRect().width === 0));
+    await q(() => { document.querySelector('.tabs button[data-tab="reader"]').click(); localStorage.clear(); }); await sleep(100);
+
     // Layout sanity
     ok('no sideways scrolling', await q(() => document.documentElement.scrollWidth <= innerWidth + 1), await q(() => document.documentElement.scrollWidth));
     if (vp.n === 'phone sideways') ok('nothing sticky when the phone is sideways', await q(() => getComputedStyle(document.querySelector('#toc')).position !== 'sticky'));
