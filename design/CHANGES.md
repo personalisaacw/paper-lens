@@ -106,3 +106,15 @@ Modelled on alphaXiv's chat panel: one conversation per paper, always a tap away
   - `copyOut()` was called by Back up but never defined.
   - Uploading a PDF for a paper you had already read dropped its saved chats; they now carry over.
 - **Tests:** 18 new checks per viewport in `tests/ui-test.mjs`, with a stand-in for Claude.
+
+### Paper chat, second pass: an "Assistant" in the alphaXiv style
+
+The owner wanted the chat simpler, more recognisably AI and easier to approach, while still feeling researchy. Reference: alphaXiv's phone screenshots `p-*-01` (floating robot button), `p-dark-08` (Assistant sheet) and `p-dark-09` (chat home).
+
+- **Button:** a 56px round accent button with a chatbot icon only, as on alphaXiv. It sits at the foot of the rail when the phone is sideways (52px).
+- **Header:** "Assistant", with icon buttons for Share and Start a new chat (shown once there are messages) and ✕ to close. It stays pinned while the chat scrolls. "Your notes" is hidden while the chat is open. On phones, ✕ now replaces the "Close" pill for every margin note.
+- **Empty state:** a robot mark in a tinted circle and a serif "What do you want to know?". A line names the paper in italics and says answers point to the pages they use. Below that, four outlined **suggestion cards**, each with an accent icon, a bold title and a muted example (Summary, Method, What's new, Limits), then a hint about highlight-and-ask.
+- **Answers:** a small robot mark and "Assistant" label above each answer. The text stays serif paper text, with terms and [pN] references tappable. A copy button sits under each answer. While waiting, three animated dots show with "Reading the paper…"; they're still with reduced motion.
+- **Composer:** an alphaXiv-style card with the text box on top and, below it, a pill showing which paper is in context, plus a round send button that stays grey until there's text.
+- **Share:** feedback now appears as a short line above the composer ("Chat copied as Markdown…"). Start over asks for confirmation in a card at the top of the panel.
+- **Naming:** "Assistant chat" in the Ask card, Your notes and the Notebook.

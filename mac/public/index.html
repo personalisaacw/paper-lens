@@ -176,7 +176,7 @@ p.zoom{font:14px/1.45 var(--sans);background:var(--card);border:1px solid var(--
 @media(max-width:960px){
  aside#margin{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:78vh;margin:0;border:0;border-radius:18px 18px 0 0;background:var(--bg);box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:10px 18px 28px;transform:translateY(105%);transition:transform .25s ease;z-index:20}
  aside#margin.open{transform:none}
- #closeSheet{display:inline-flex}
+ #closeSheet{display:inline-grid}
  #scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:19}
 }
 #selBar{position:fixed;z-index:40;display:flex;gap:2px;background:var(--ink);border-radius:var(--r-pill);padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 16px)}
@@ -374,36 +374,74 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
  #scrim.open{background:rgba(0,0,0,.12)}
  article h2.title{font-size:28px;line-height:1.25}
 }
-/* ---------- paper chat: one general conversation per paper, in the margin panel ---------- */
-#chatBtn{position:fixed;z-index:17;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:var(--r-pill);background:var(--red);color:var(--on-red,#fff);font:600 15px var(--sans);box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
-#chatBtn svg{width:20px;height:20px;flex:none}
+/* ---------- paper chat ("Assistant"): one general conversation per paper, in the margin panel ---------- */
+#chatBtn{position:fixed;z-index:17;right:24px;bottom:24px;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:var(--red);color:var(--on-red,#fff);box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer}
+#chatBtn svg{width:26px;height:26px}
 #chatBtn[hidden],body.talk-open #chatBtn{display:none}
-#chatBtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.talk .lede{font-size:14px;color:var(--mute);margin:2px 0 0}
-.talkthread{display:flex;flex-direction:column;gap:14px;margin:14px 0 10px}
-.msg.me{align-self:flex-end;max-width:85%;background:var(--card);border-radius:var(--r-lg) var(--r-lg) 4px var(--r-lg);padding:9px 13px;font:15px/1.45 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#chatBtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.iconbtn{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}
+.iconbtn:hover{background:var(--card);color:var(--ink)}
+.iconbtn svg{width:19px;height:19px}
+.iconbtn:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#talkShare,#talkNew{display:none}
+body.talk-open.talk-has #talkShare,body.talk-open.talk-has #talkNew{display:inline-grid}
+body.talk-open #sheetNotes{display:none}
+body.talk-open #sheetFrom{font:600 15px var(--sans);color:var(--ink)}
+.botmark{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--red-tint,#f6e4e2);color:var(--red)}
+.botmark svg{width:15px;height:15px}
+.talkhero{text-align:center;padding:14px 0 4px}
+.talkhero .botmark{width:52px;height:52px}
+.talkhero .botmark svg{width:28px;height:28px}
+.talkhero h3{font:600 23px/1.25 var(--serif);margin:12px 0 4px}
+.talkhero p{font:14px/1.45 var(--sans);color:var(--mute);margin:0 auto;max-width:30em}
+.talkhero p i{font-family:var(--serif);color:var(--ink)}
+.suggest{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:16px 0 4px}
+.suggest button{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg);padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.suggest button:hover{border-color:var(--mute)}
+.suggest b{display:flex;align-items:center;gap:6px;font:600 14px var(--sans)}
+.suggest b svg{width:16px;height:16px;flex:none;color:var(--red)}
+.suggest span{font:13px/1.4 var(--sans);color:var(--mute)}
+.talkhint{font:13px/1.4 var(--sans);color:var(--mute);text-align:center;margin:10px 0 0}
+.talkthread{display:flex;flex-direction:column;gap:16px;margin:10px 0 6px}
+.msg.me{align-self:flex-end;max-width:85%;background:var(--card);border-radius:18px 18px 4px 18px;padding:9px 14px;font:15px/1.45 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.turn .who{display:flex;align-items:center;gap:8px;font:600 13px var(--sans);color:var(--mute);margin-bottom:4px}
 .msg.ai{min-height:0}
 .msg.ai .err{font:14px var(--sans)}
-body.talk-open aside#margin{padding-bottom:0}
+.acts{display:flex;gap:2px;margin:2px 0 0 -8px}
+.acts .iconbtn{width:32px;height:32px}.acts .iconbtn svg{width:16px;height:16px}
+.typing{display:inline-flex;align-items:center;gap:8px;font:14px var(--sans);color:var(--mute)}
+.typing i{display:inline-flex;gap:3px}
+.typing i b{width:6px;height:6px;border-radius:50%;background:currentColor;animation:dot 1.2s infinite ease-in-out}
+.typing i b:nth-child(2){animation-delay:.15s}.typing i b:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.typing i b{animation:none;opacity:.6}}
+body.talk-open aside#margin{padding-top:0;padding-bottom:0}
+body.talk-open .sheethead{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0 6px;box-shadow:0 10px 12px -6px var(--bg)}
 .composerbar{position:sticky;bottom:0;z-index:1;background:var(--bg);padding:8px 0 14px;box-shadow:0 -14px 12px -6px var(--bg)}
-.composer{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-xl)}
+.composer{display:flex;flex-direction:column;gap:6px;padding:10px 10px 8px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .composer:focus-within{border-color:var(--mute)}
-.composer textarea{flex:1;min-width:0;height:36px;max-height:160px;border:0;background:none;resize:none;font:16px/1.4 var(--sans);color:var(--ink);padding:7px 0;outline:none}
-.send{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--red);color:var(--on-red,#fff);display:grid;place-items:center;cursor:pointer}
-.send:disabled{opacity:.35;cursor:default}
+.composer textarea{width:100%;height:26px;max-height:160px;border:0;background:none;resize:none;font:16px/1.4 var(--sans);color:var(--ink);padding:2px 0;outline:none}
+.composer .crow{display:flex;align-items:center;gap:8px}
+.ctxpill{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:70%;border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 10px 3px 8px;font:12px var(--sans);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctxpill svg{width:13px;height:13px;flex:none}
+.send{flex:none;margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:var(--red);color:var(--on-red,#fff);display:grid;place-items:center;cursor:pointer}
+.send:disabled{background:var(--line);color:var(--bg);cursor:default}
 .send svg{width:18px;height:18px}
-.talkfoot{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;font-size:13px;color:var(--mute)}
-.talkcard{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);padding:10px 12px;margin:8px 0;cursor:pointer;font:inherit;color:inherit}
+.talktoast{font:13px var(--sans);color:var(--mute);text-align:center;min-height:0;margin:0 0 6px}
+.talktoast:empty{display:none}
+.talkconfirm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font:14px var(--sans);background:var(--card);border-radius:var(--r-lg);padding:10px 12px;margin:8px 0}
+.talkconfirm span{flex:1 1 12em}
+.talkout{width:100%;min-height:160px;margin:8px 0}
+.talkcard{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg);padding:10px 12px;margin:8px 0;cursor:pointer;font:inherit;color:inherit}
 .talkcard:hover{border-color:var(--mute)}
-.talkcard b{display:block;font:600 14px var(--sans);color:var(--red)}
+.talkcard>span{min-width:0}
+.talkcard b{display:block;font:600 14px var(--sans)}
 .talkcard .cq{display:block;font:15px/1.45 var(--serif);margin-top:2px}
 .talkcard .cm{display:block;font:13px/1.4 var(--sans);color:var(--mute);margin-top:4px}
-.asknote{font-size:13px;color:var(--mute);margin:6px 0 0}
-@media(max-width:960px){.talkcard{border-radius:var(--r-lg);background:var(--card);border-color:transparent}}
-@media(max-width:960px) and (orientation:portrait){#chatBtn{right:16px;bottom:calc(72px + env(safe-area-inset-bottom))}}
-@media(max-width:960px) and (orientation:landscape){
- #chatBtn{z-index:18;right:auto;left:calc(10px + env(safe-area-inset-left));bottom:12px;width:56px;min-height:56px;padding:0;flex-direction:column;justify-content:center;gap:2px;border-radius:var(--r-md);font:600 11px/1.2 var(--sans);box-shadow:none}
-}
+.asknote{font:13px/1.45 var(--sans);color:var(--mute);margin:6px 0 0}
+@media(max-width:960px){.talkcard{background:var(--card);border-color:transparent}}
+@media(max-width:960px) and (orientation:portrait){#chatBtn{right:16px;bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media(max-width:960px) and (orientation:landscape){#chatBtn{z-index:18;right:auto;left:calc(12px + env(safe-area-inset-left));bottom:14px;width:52px;height:52px;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -445,11 +483,11 @@ body.talk-open aside#margin{padding-bottom:0}
   <article id="paper"></article>
  </div>
  <aside id="margin" aria-label="Margin note">
-  <div class="sheethead"><button class="btn small" id="sheetBack" type="button" hidden>‹ Back</button><small id="sheetFrom">Margin note</small><button class="btn small" id="sheetNotes" type="button">Your notes</button><button class="btn small" id="closeSheet" type="button">Close</button></div>
+  <div class="sheethead"><button class="btn small" id="sheetBack" type="button" hidden>‹ Back</button><small id="sheetFrom">Margin note</small><button class="btn small" id="sheetNotes" type="button">Your notes</button><button class="iconbtn" id="talkShare" type="button" aria-label="Share this chat" title="Share this chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button><button class="iconbtn" id="talkNew" type="button" aria-label="Start a new chat" title="Start a new chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h8"/><path d="M15.5 4.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg></button><button class="iconbtn" id="closeSheet" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div id="sheet"><div class="empty"><h3>Margin notes</h3><ol><li>Tap a <span class="term" style="cursor:default">highlighted term</span> for a plain explanation and the paper it came from.</li><li>Select any other words and tap <b>Explain</b>.</li><li>Tap <b>Dive in</b> to read the source paper the same way. Your path is saved under Trail.</li></ol></div></div>
  </aside>
 </main>
-<button id="chatBtn" type="button" aria-label="Chat about this paper" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>Chat</button>
+<button id="chatBtn" type="button" aria-label="Ask the assistant about this paper" title="Ask the assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="3.5"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 12.5v1.5M14.5 12.5v1.5M2.5 12.5v2.5M21.5 12.5v2.5"/></svg></button>
 </div>
 
 <div class="view" id="v-trail" hidden>
@@ -1418,7 +1456,7 @@ function glossaryAndAsk(node){
  // Ask = the paper chat. Questions typed here continue that one conversation in the margin panel.
  const s=sec('Ask','Ask this paper anything');const card=h('div');card.id='talkCard';s.appendChild(card);
  const f=h('form','ask');const inp=h('input');inp.placeholder='e.g. Why did they pick this baseline?';inp.setAttribute('aria-label','Question about this paper');const btn=h('button','btn','Ask');btn.type='submit';f.append(inp,btn);s.appendChild(f);
- s.appendChild(h('p','asknote','Opens the paper chat. To ask about one passage, highlight it and tap Ask about it.'));
+ s.appendChild(h('p','asknote','Continues your chat with the assistant. To ask about one passage, highlight it and tap Ask about it.'));
  f.onsubmit=ev=>{ev.preventDefault();const q=inp.value.trim();if(!q)return;inp.value='';openChat({ask:q})};
  talkCardFill(node);
  if(notesCount(node)){const ns=sec('Your notes','Questions you asked and terms you looked up');ns.appendChild(notesListEl(node,false))}
@@ -1472,7 +1510,7 @@ function termRow(t){
 }
 function paperRow(n){
  const d=h('details','nbrow');const s=h('summary');s.appendChild(rich(h('span','name'),n.bd?.title||n.id,true));
- s.appendChild(h('span','meta',[n.kind==='concept'?'Concept note':'',fmtDate(n.ts),talkLen(n)?'paper chat':'',(n.chats||[]).length?(n.chats.length+' saved chat'+(n.chats.length>1?'s':'')):''].filter(Boolean).join(' · ')));d.appendChild(s);
+ s.appendChild(h('span','meta',[n.kind==='concept'?'Concept note':'',fmtDate(n.ts),talkLen(n)?'assistant chat':'',(n.chats||[]).length?(n.chats.length+' saved chat'+(n.chats.length>1?'s':'')):''].filter(Boolean).join(' · ')));d.appendChild(s);
  const body=h('div','nbbody');if(n.bd?.tldr)body.appendChild(rich(h('p'),n.bd.tldr,true));
  const meta=[n.bd?.authors,n.bd?.year,n.arxiv?'arXiv:'+n.arxiv:'',n.via?'reached via "'+n.via+'"':'','level '+(n.depth||0)+' of its trail'].filter(Boolean).join(' · ');body.appendChild(h('p','note',meta));
  const row=h('div','row');const b=h('button','btn small','Open');b.type='button';b.onclick=()=>show(n.id);row.appendChild(b);body.appendChild(row);
@@ -1525,8 +1563,8 @@ function termsOf(node){return Object.values(S.terms).filter(t=>t.paperId===node?
 function notesCount(node){return (talkLen(node)?1:0)+chatsOf(node).length+termsOf(node).length}
 function notesListEl(node,inSheet){
  const wrap=h('div','notes');const chats=chatsOf(node),terms=termsOf(node),talk=node?.talk;
- if(!chats.length&&!terms.length&&!talkLen(node)){wrap.appendChild(h('p','note','Nothing yet. Tap Chat to ask about the whole paper, highlight any text and tap Ask about it, or tap a highlighted term. Everything you ask is saved here with this paper.'));return wrap}
- if(talkLen(node)){wrap.appendChild(h('h5','nh','Paper chat'));const b=h('button','chatitem');b.type='button';const last=talk.qa[talk.qa.length-1];
+ if(!chats.length&&!terms.length&&!talkLen(node)){wrap.appendChild(h('p','note','Nothing yet. Tap the assistant button to ask about the whole paper, highlight any text and tap Ask about it, or tap a highlighted term. Everything you ask is saved here with this paper.'));return wrap}
+ if(talkLen(node)){wrap.appendChild(h('h5','nh','Assistant chat'));const b=h('button','chatitem');b.type='button';const last=talk.qa[talk.qa.length-1];
   const q=h('span','cq');rich(q,shortT(last.q,140),true);b.appendChild(q);b.appendChild(h('span','cm',(talk.qa.length===1?'1 question':talk.qa.length+' questions')+' · '+fmtDate(talk.upd||talk.ts)));
   b.onclick=()=>{if(!inSheet)openSheet();openChat()};wrap.appendChild(b)}
  if(chats.length){wrap.appendChild(h('h5','nh','Questions you asked ('+chats.length+')'));
@@ -1731,18 +1769,29 @@ async function figureFor(node,q){
  return {im:await toBlob(await cropCanvas(S.pdf[node.id],loc.page,loc.box,1500),.9),which:it.id||''};
 }
 function talkLen(node){return (node?.talk?.qa||[]).length}
+// Icons for the chat (same 24px stroke style as the tab bar).
+const ICON={bot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="3.5"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9.5 12.5v1.5M14.5 12.5v1.5M2.5 12.5v2.5M21.5 12.5v2.5"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.4 6.3-1.2 9.5 1 3.2-2.2 6.5-2.4 9.5-1V19c-3-1.4-6.3-1.2-9.5 1-3.2-2.2-6.5-2.4-9.5-1z"/><path d="M12 6.5V20"/></svg>',
+ steps:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.5M4 12h.5M4 18h.5"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
+ limit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>'};
+const botMark=()=>{const b=h('span','botmark');b.innerHTML=ICON.bot;return b};
 function talkCardFill(node){
  const c=$('#talkCard');if(!c||S.cur!==node.id)return;c.textContent='';const t=node.talk;if(!talkLen(node))return;
- const b=h('button','talkcard');b.type='button';b.appendChild(h('b',null,'Paper chat'));
- const last=t.qa[t.qa.length-1];const q=h('span','cq');rich(q,shortT(last.q,140),true);b.appendChild(q);
- b.appendChild(h('span','cm',(t.qa.length===1?'1 question':t.qa.length+' questions')+' · '+fmtDate(t.upd||t.ts)+' · Open chat →'));
- b.onclick=()=>openChat();c.appendChild(b);
+ const b=h('button','talkcard');b.type='button';b.appendChild(botMark());const tx=h('span');tx.appendChild(h('b',null,'Assistant chat'));
+ const last=t.qa[t.qa.length-1];const q=h('span','cq');rich(q,shortT(last.q,140),true);tx.appendChild(q);
+ tx.appendChild(h('span','cm',(t.qa.length===1?'1 question':t.qa.length+' questions')+' · '+fmtDate(t.upd||t.ts)+' · Continue →'));
+ b.appendChild(tx);b.onclick=()=>openChat();c.appendChild(b);
 }
 function refreshTalk(node){talkCardFill(node);refreshNotes(node)}
 function talkMarkdown(node){
  const b=node.bd||{};const qa=node.talk?.qa||[];
  return ['# Chat about "'+(b.title||'this paper')+'"',[b.authors,b.year].filter(Boolean).join(' · '),node.arxiv?absUrl(node.arxiv):'','',
-  ...qa.flatMap(x=>['**You:** '+x.q,'',x.a,'']),'_From Paper Lens_'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
+  ...qa.flatMap(x=>['**You:** '+x.q,'','**Assistant:** '+x.a,'']),'_From Paper Lens_'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
 }
 // Copy text; if the clipboard is blocked, save it as a file; failing that, show it to select by hand.
 async function copyOut(text,btn,label,name){
@@ -1752,47 +1801,60 @@ async function copyOut(text,btn,label,name){
   if(!saved){const ta=h('textarea');ta.value=text;ta.readOnly=true;ta.style.cssText='width:100%;min-height:180px;margin-top:8px';btn.parentNode.after(ta);ta.select();btn.textContent='Select and copy below'}}
  setTimeout(()=>{btn.textContent=label;btn.disabled=false},2500);
 }
-async function shareTalk(node,btn){
+// Share sheet where there is one; otherwise copy as Markdown, then a .md file, then text to select.
+async function shareTalk(node,say,wrap){
  const text=talkMarkdown(node),title='Chat about '+shortT(node.bd?.title||'a paper',60);
- const name='paper-chat-'+safeId(node.bd?.title||node.id).slice(0,40)+'.md';
  if(navigator.share){try{await navigator.share({title,text});return}catch(e){if(e&&e.name==='AbortError')return}}
- btn.disabled=true;await copyOut(text,btn,btn.textContent,name);
+ try{await navigator.clipboard.writeText(text);say('Chat copied as Markdown. Paste it anywhere to share it.');return}catch(e){}
+ const dl=(window.claude&&window.claude.use)?await window.claude.use('downloads').catch(()=>null):null;
+ if(dl){try{await dl.save({filename:'paper-chat-'+safeId(node.bd?.title||node.id).slice(0,40)+'.md',data:new Blob([text],{type:'text/markdown'})});say('Chat saved as a Markdown file.');return}catch(x){}}
+ const ta=h('textarea','talkout');ta.value=text;ta.readOnly=true;wrap.prepend(ta);ta.select();margin.scrollTop=0;say('Copying is blocked here. Select the text at the top and copy it.');
 }
 function openChat(opts={}){
  const node=S.nodes[S.cur];if(!node||!node.bd)return;const talk=node.talk||{qa:[],ts:Date.now()};
  pushNote({type:'talk'},opts);S.sheetTerm=null;openSheet();sheet.textContent='';
- $('#sheetFrom').textContent='Paper chat · '+shortT(node.bd.title||'',36);
+ $('#sheetFrom').textContent='Assistant';
+ const setHas=()=>document.body.classList.toggle('talk-has',talk.qa.length>0);setHas();
  const wrap=h('div','talk');sheet.appendChild(wrap);
- wrap.appendChild(h('h3',null,'Chat about this paper'));
- const lede=h('p','lede');wrap.appendChild(lede);
- const setLede=()=>{lede.textContent=talk.qa.length?'Saved with this paper · '+(talk.qa.length===1?'1 question':talk.qa.length+' questions'):'General questions about the whole paper. To ask about one passage, highlight it and tap Ask about it.'};setLede();
- const foot=h('div','talkfoot');wrap.appendChild(foot);
+ // Empty state: what it's for, and four ways to start.
+ const hero=h('div','talkhero');hero.appendChild(botMark());hero.appendChild(h('h3',null,'What do you want to know?'));
+ const sub=h('p');sub.append('Ask anything about ');sub.appendChild(rich(h('i'),shortT(node.bd.title||'this paper',90),true));sub.append('. Answers come from the paper and point to the pages they use.');hero.appendChild(sub);
+ const sug=h('div','suggest');
+ [['book','Summary','Summarise the main idea in plain words'],['steps','Method','Walk me through the method step by step'],['spark','What\'s new','What is new compared with earlier work?'],['limit','Limits','What are the weaknesses or open questions?']].forEach(([ic,t,q])=>{
+  const b=h('button');b.type='button';const ti=h('b');ti.innerHTML=ICON[ic];ti.append(t);b.append(ti,h('span',null,q));b.onclick=()=>ask(q);sug.appendChild(b)});
+ hero.appendChild(sug);hero.appendChild(h('p','talkhint','To ask about one passage, highlight it in the paper and tap Ask about it.'));
+ if(!talk.qa.length)wrap.appendChild(hero);
  const thread=h('div','thread talkthread');wrap.appendChild(thread);
- const addMsg=(q,a)=>{thread.appendChild(h('p','msg me',q));const out=h('div','msg ai explain');if(a!=null)rich(out,a);thread.appendChild(out);return out};
+ const copyBtn=(getText)=>{const c=h('button','iconbtn');c.type='button';c.setAttribute('aria-label','Copy answer');c.title='Copy answer';c.innerHTML=ICON.copy;
+  c.onclick=async()=>{try{await navigator.clipboard.writeText(getText());c.innerHTML=ICON.check;say('Answer copied.');setTimeout(()=>{c.innerHTML=ICON.copy},1800)}catch(e){say('Copying is blocked here. Select the answer and copy it.')}};return c};
+ const addMsg=(q,a)=>{thread.appendChild(h('p','msg me',q));const turn=h('div','turn ai');const who=h('div','who');who.append(botMark(),'Assistant');
+  const out=h('div','msg ai explain');const acts=h('div','acts');turn.append(who,out,acts);thread.appendChild(turn);
+  const done=text=>{out.textContent='';rich(out,text);acts.textContent='';acts.appendChild(copyBtn(()=>text))};
+  if(a!=null)done(a);return {out,done}};
  talk.qa.forEach(x=>addMsg(x.q,x.a));
- const chips=h('div','qs');['Summarise the main idea','What is new compared with earlier work?','Walk me through the method','What are the weaknesses?'].forEach(t=>{const b=h('button','btn small',t);b.type='button';b.onclick=()=>ask(t);chips.appendChild(b)});
- if(!talk.qa.length)wrap.appendChild(chips);
- const f=h('form','composer');const ta=h('textarea');ta.rows=1;ta.placeholder=talk.qa.length?'Ask a follow-up…':'Ask anything about this paper…';ta.setAttribute('aria-label','Message about this paper');
- const go=h('button','send');go.type='submit';go.setAttribute('aria-label','Send');go.disabled=true;
- go.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
- f.append(ta,go);const fbar=h('div','composerbar');fbar.appendChild(f);wrap.appendChild(fbar);
- const grow=()=>{ta.style.height='36px';ta.style.height=Math.min(160,ta.scrollHeight)+'px';go.disabled=busy||!ta.value.trim()};
+ // Composer: the question box, a chip showing the paper is in context, and send.
+ const fbar=h('div','composerbar');const toast=h('p','talktoast');toast.setAttribute('aria-live','polite');fbar.appendChild(toast);
+ let toastT=0;function say(m){toast.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>{toast.textContent=''},3500)}
+ const f=h('form','composer');const ta=h('textarea');ta.rows=1;ta.placeholder=talk.qa.length?'Ask a follow-up…':'Ask about this paper…';ta.setAttribute('aria-label','Message the assistant about this paper');
+ const row=h('div','crow');const pill=h('span','ctxpill');pill.innerHTML=ICON.doc;pill.append(shortT(node.bd.title||'This paper',40));pill.title='The assistant reads this paper';
+ const go=h('button','send');go.type='submit';go.setAttribute('aria-label','Send');go.disabled=true;go.innerHTML=ICON.send;
+ row.append(pill,go);f.append(ta,row);fbar.appendChild(f);wrap.appendChild(fbar);
+ const grow=()=>{ta.style.height='26px';ta.style.height=Math.min(160,ta.scrollHeight)+'px';go.disabled=busy||!ta.value.trim()};
  ta.addEventListener('input',grow);
  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();f.requestSubmit()}});
  f.onsubmit=e=>{e.preventDefault();const v=ta.value.trim();if(v&&!busy){ta.value='';grow();ask(v)}};
- const fillFoot=()=>{foot.textContent='';if(!talk.qa.length)return;
-  const sh=h('button','linkbtn','Share chat');sh.type='button';sh.onclick=()=>shareTalk(node,sh);
-  const clr=h('button','linkbtn','Start over');clr.type='button';
-  clr.onclick=()=>{foot.textContent='';foot.append('Delete this chat? ');const y=h('button','linkbtn','Delete');y.type='button';const n=h('button','linkbtn','Keep');n.type='button';foot.append(y,n);
-   n.onclick=fillFoot;y.onclick=()=>{delete node.talk;saveNode(node);refreshTalk(node);openChat({back:true})}};
-  foot.append(sh,clr)};
- fillFoot();
+ // Header actions: share, and start over (with a confirm in the panel).
+ $('#talkShare').onclick=()=>shareTalk(node,say,wrap);
+ $('#talkNew').onclick=()=>{if(wrap.querySelector('.talkconfirm'))return;const cf=h('div','talkconfirm');cf.appendChild(h('span',null,'Clear this chat and start a new one? This can\'t be undone.'));
+  const y=h('button','btn small','Clear');y.type='button';const n=h('button','linkbtn','Keep');n.type='button';cf.append(y,n);wrap.prepend(cf);margin.scrollTop=0;
+  n.onclick=()=>cf.remove();y.onclick=()=>{delete node.talk;saveNode(node);refreshTalk(node);openChat({back:true})}};
  const toEnd=()=>{margin.scrollTop=margin.scrollHeight};
  // Wide screens: the margin column only sticks once the page scrolls, so bring the whole panel (and its composer) into view.
  if(matchMedia('(min-width:961px)').matches){const r=margin.getBoundingClientRect();if(r.top>24&&r.bottom>innerHeight)window.scrollBy({top:r.top-16,behavior:'smooth'})}
  let busy=false;
  async function ask(question){
-  if(busy)return;busy=true;go.disabled=true;chips.remove();const out=addMsg(question,null);out.textContent='Thinking…';toEnd();
+  if(busy)return;busy=true;go.disabled=true;hero.remove();const m=addMsg(question,null),out=m.out;
+  const typing=h('span','typing');typing.innerHTML='<i><b></b><b></b><b></b></i>';typing.append('Reading the paper…');out.appendChild(typing);toEnd();
   try{if(!S.sample)throw {code:'not_granted'};
    await ensureSrc(node);const b=node.bd;
    const room=Math.max(20000,Math.min(120000,LIM.bytes-100000));const ctx=S.src[node.id]?sliceBytes(S.src[node.id],room):'';
@@ -1800,14 +1862,14 @@ function openChat(opts={}){
    let hist='';for(let i=talk.qa.length-1;i>=0;i--){const x=talk.qa[i];const t='You: '+x.q+'\nMentor: '+x.a+'\n\n';if(bytes(hist+t)>16000)break;hist=t+hist}
    const prompt=`You are a patient research mentor chatting with a newcomer about the paper "${b.title}". Answer their latest question in plain language, usually 60-200 words; go longer only if they ask for detail. No headings; use a short list only when it really helps. Write maths as LaTeX between $...$. Ground your answer in the paper. If the paper does not say, say so, then give the standard view and say it is general knowledge.${/\[\[Page \d+\]\]/.test(ctx)?' When you rely on a specific part of the paper, cite its page like [p5].':''}${fig?'\n\nAttached image: '+fig.which+' as printed in the paper.':''}\n\nBREAKDOWN:\n${JSON.stringify(b).slice(0,20000)}\n\n${ctx?'PAPER TEXT:\n'+ctx+'\n\n':''}${hist?'CONVERSATION SO FAR:\n'+hist:''}QUESTION: ${question}`;
    const o={modelTier:'default',cache:false,onText:({text})=>{out.textContent=text}};if(fig)o.images=[fig.im];
-   const r=await S.sample(prompt,o);out.textContent='';rich(out,r.text);
+   const r=await S.sample(prompt,o);m.done(r.text);
    talk.qa.push({q:question,a:r.text});talk.upd=Date.now();while(talk.qa.length>1&&bytes(JSON.stringify(talk))>90000)talk.qa.shift();
-   node.talk=talk;ta.placeholder='Ask a follow-up…';setLede();fillFoot();
+   node.talk=talk;ta.placeholder='Ask a follow-up…';setHas();
    try{saveNode(node);refreshTalk(node)}catch(se){out.appendChild(h('p','note','This answer could not be saved.'))}
   }catch(e){out.textContent='';out.appendChild(h('span','err',errText(e)))}
   busy=false;grow();
  }
- if(opts.ask)ask(opts.ask);else{toEnd();if(!matchMedia('(pointer:coarse)').matches&&!opts.back)setTimeout(()=>ta.focus({preventScroll:true}),50)}
+ if(opts.ask)ask(opts.ask);else{if(talk.qa.length)toEnd();else margin.scrollTop=0;if(!matchMedia('(pointer:coarse)').matches&&!opts.back)setTimeout(()=>ta.focus({preventScroll:true}),50)}
 }
 $('#chatBtn').onclick=()=>openChat();
 
