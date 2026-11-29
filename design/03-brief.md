@@ -1,26 +1,28 @@
-# Phase 3 + 4: Design brief (draft without the reference research)
+# Phase 3 + 4: Design brief
 
-**Status: partial.** Everything here that doesn't depend on looking at the reference sites is decided and built. Every value that should come from the owner's Phase 2 research is marked **`TBD-PHASE2`**, here and in the CSS. When the research arrives, fill in §3a, replace the provisional token values in §3c, and adjust §3d where the references disagree with what was built.
+**Status:** the research is in (`research/tufte.md`, `research/owid.md`, `research/extras.md`, `research/alphaxiv.md`). **Mobile is decided** (§5) and built. **Desktop (961px and up) is unchanged** and waits for its own pass, as the owner asked. Anything still marked `TBD-PHASE2` is desktop only.
 
-## 3a. Why alphaXiv feels researchy *and* modern — `TBD-PHASE2`
+## 3a. Why alphaXiv feels researchy *and* modern
 
-This needs measured values and screenshots from alphaXiv: the palette, the type sizes, the spacing unit, borders versus shadows, the density, the metadata treatment and dark mode. Leave it empty until the research arrives. Then write one paragraph each on colour, typography, spacing and density, surfaces, research signals and modern signals. End with "Five things we will copy" and "Three things we will avoid".
+The full analysis is in `research/alphaxiv.md` §4–6. In short:
 
-Questions the research should answer, because the build has places waiting for the answers:
+- **Colour:** warm near-neutrals and **one accent in two tones**: deep wine in light mode, pastel salmon on warm black in dark mode. The accent appears only on things you can tap (primary pills, links, page citations, active navigation, icon tints, progress). Each accent has a 10–15% tint for selected states.
+- **Type:** all sans in alphaXiv. A big bold title (about 30/37 on a phone). Reading text at about 17/28. Muted UPPERCASE section labels with wide tracking. Italic centred captions.
+- **Spacing and density:** a 4px grid, 16px side padding on phones and generous gaps between sections (24–48px). It's airy without feeling empty.
+- **Surfaces:** full-pill controls, filled secondary pills with no border, 1px borders only on outlined cards and sheets, 12–20px corners and no shadows in dark mode.
+- **Research signals:** the submitted date, author and organisation chips, [p3] page citations, "Paper Figure 1." captions, "Figure from Page 1", and thumbnails of real paper pages.
+- **Modern signals:** dark-first, a pastel accent, inset bottom sheets, a floating segmented switch, and navigation that follows orientation (bottom bar in portrait, rail in landscape).
 
-1. What is alphaXiv's base spacing unit (4px or 8px)? It goes into `--s1…--s8`.
-2. What are its text grey steps, its border colour and its panel background? These go into `--ink --mute --line --card`, adjusted to stay inside Paper Lens's own palette.
-3. How does it use its accent colour: links, the selected state, primary buttons, or all three? This decides where `--red` appears.
-4. Border radius on cards, buttons and inputs: `--r-*`.
-5. Does it use monospace for ids and metadata, and uppercase or small-caps labels? This decides `--mono` and the label style in `.kicker`, `.fk` and `article h3`.
-6. Header and navigation: dark band or light bar, and its height and density. This decides whether the ink header band stays.
-7. Its dark-mode palette.
+**Five things we will copy:** two-tone accent only on tappable things plus tints for active states · warm neutrals and filled pills · tracked-caps labels and a big title over generous leading · visible sources everywhere · navigation and panels that follow orientation.
+**Three things we will avoid:** floating buttons or sticky bars over reading text · more than 75 characters per line in landscape · icon-only actions without labels.
+
+Answers to the seven questions: `research/alphaxiv.md` §6.
 
 ## 3b. Which reference owns which part of the screen
 
 | Area | Owned by | Elements in Paper Lens |
 |---|---|---|
-| Chrome (frame and controls) | alphaXiv (`TBD-PHASE2`) | header band, tabs, intake form, buttons, status chips, contents bar, margin-note panel chrome, notebook rows, pager |
+| Chrome (frame and controls) | alphaXiv | header band, tabs, intake form, buttons, status chips, contents bar, margin-note panel chrome, notebook rows, pager |
 | Reading surface | Tufte CSS | `article` text, headings, **sidenotes**, protocol list, equation and figure blocks, the reading measure |
 | Takeaways | Our World in Data (OWID) Data Insights | **Results → finding cards** |
 | Shared | — | one neutral set (`--bg --ink --mute --line --card`), one accent (`--red`), one highlight (`--hl`), one spacing scale, one radius scale |
@@ -87,3 +89,44 @@ The layout switches on the **reading column's own width** (a CSS container query
 - **Between 961 and about 1060px wide**, the desktop panel takes the space the gutter would need. Sidenotes fall back to the tap-to-open form there. That's on purpose: the switch depends on the column's width, not the device.
 - **Bottom sheet for long sidenotes (plan item 3): not needed.** Every sidenote is one sentence. The app's existing bottom sheet already handles long, interactive notes (term explanations and chats). Revisit this if notes get longer.
 - **Notes index (plan item 4):** the existing Glossary section already lists every term, and Your notes lists what was looked up. A separate notes list would duplicate them.
+
+## 5. Mobile visual pass (decided, 960px and under)
+
+This applies to phones and small tablets in both orientations, through `@media (max-width: 960px)`. Portrait and landscape get different navigation and panels. Desktop is untouched.
+
+### Tokens (mobile values)
+
+The palette in CLAUDE.md stays: ink, arXiv red `#b31b1b` and highlighter yellow. alphaXiv's *structure* is applied to it: warm neutrals, a two-tone accent and tints.
+
+| Token | Light | Dark | From |
+|---|---|---|---|
+| `--bg` page | `#ffffff` | `#0f0d0d` | alphaXiv `#fff` / `#0e0c0c` |
+| `--card` surface | `#f5f4f2` | `#211e1d` | alphaXiv `#f5f5f5` / `#211f1e`, warmed |
+| `--ink` text | `#16181c` (CLAUDE.md) | `#e7e2e0` | alphaXiv `#e5e1e0` |
+| `--mute` | `#6d6764` (warm, 5.6:1) | `#a8958f` (6.6:1) | alphaXiv dark `#a28f8b`; light warmed so the two themes match |
+| `--line` | `#d9d5d0` | `#4a4646` | alphaXiv `#d4d4d4` / `#525252`, warmed |
+| `--red` accent | `#b31b1b` (CLAUDE.md) | `#f4b0aa` pastel | the two-tone rule |
+| `--on-red` | `#ffffff` | `#0f0d0d` | dark text on the pastel accent |
+| `--red-tint` | `#f6e4e2` | `#3a2e2c` | alphaXiv `#efdedc` / `#3d3230` |
+| `--rail` | `#fdfbfa` | `#141010` | alphaXiv rail |
+| Corners | `--r-md 12px`, `--r-lg 16px`, `--r-xl 20px`; every button is a full pill | | alphaXiv |
+
+### Components
+
+| Component | Portrait | Landscape (phone) |
+|---|---|---|
+| Header | **No ink band.** Page colour with a 1px bottom border, brand at 20px, tagline hidden. The intake is a composer: rounded 16px outlined input; "Read paper" as the primary pill; "Upload PDF" and "Read pasted text" as filled secondary pills; status dots in muted text | Same, to the right of the rail |
+| Reader / Trail / Notebook tabs | **Bottom tab bar**: 60px plus the iPhone home-bar area, page colour, 1px top border, icon and label. Active = accent tint with accent icon and label | **Left rail**: 76px plus the notch area, `--rail` colour, 1px right border, icon above label, same active style |
+| Contents bar | Sticky segmented switch. Active section = page colour with accent text on a surface track | Not sticky (from Phase 5) |
+| Paper header | Muted meta line (arXiv id, links). Serif title 600, 30/37. Authors as **chips** on the surface colour (36px) with year and field as muted text after them | Same, title 28/35 (the screen is only 390–440px tall) |
+| Section labels (`article h3`) | Muted UPPERCASE, 12px, 600, tracking 0.12em (was red sentence case: red is now kept for tappable things) | Same |
+| TL;DR | Lead paragraph, serif 20/29, no red bar | Same |
+| Margin note (terms, chats) | **Inset bottom sheet**: 8px from the edges, sits above the tab bar, 20px corners, 1px border, no heavy shadow. Header buttons as pills | **Right side panel**: about 460px wide (60% at most), full height minus 8px, 20px corners, 1px border, a lighter scrim |
+| Selection bar (Explain / Ask) | Lifted above the tab bar | Unchanged |
+| Cards | 16px corners, surface border | Same |
+| Finding cards (OWID) | **No card frame** (OWID drops the frame on phones). Hairline between findings. Kicker "FINDING 2 OF 5" in 11px tracked caps. Headline serif 600 18/26. Evidence link "Evidence: Table 2 ↓" | Same |
+| Sidenotes | Tap the tinted number chip and the note opens **after the paragraph**, not mid-sentence (the Tufte research verdict). Tinted box with a 2px accent rule; tap again to close | In the margin (unchanged) |
+| Buttons | Full pills. Primary = accent fill with `--on-red` text; secondary = surface fill with no border | Same |
+| Floating buttons | **None.** alphaXiv's cover the text, which we avoid | None |
+
+Still open (in `open-questions.md`): collapsing the intake once a paper is open, [pN] page citations in the text (a schema change), and the desktop pass.

@@ -40,3 +40,26 @@ These steps were built together because they share the new reading-column contai
 - **Research signal:** the arXiv id in the paper header uses IBM Plex Mono, loaded with the other Google Fonts.
 - **Tests:** `tests/ui-test.mjs` now passes fully at 390, 844×390 and 1440. The scroll check waits for smooth scrolling to finish. `server-test.sh` (26/26) and `browser-test.mjs` (Mac build, sign-in, adapter) still pass. The build.py patches all still match.
 - **Not built, waiting for the research:** Step 6 (restyling the chrome to the alphaXiv look) and the final look of the cards and sidenotes. See `03-brief.md` §3a.
+
+## Phase 2 complete: research merged
+
+- Merged the owner's `design-research` branch: Tufte, OWID and extras research, with scripts and data. The reference capture script moved to `design/scripts/capture-refs.mjs` (it clashed with `design/capture.mjs`). The `.playwright-mcp/` logs and `tests/package-lock.json` were left out and are now ignored.
+- **alphaXiv from phone screenshots** (`research/alphaxiv.md`). Headless capture of the paper page and overview only ever got Cloudflare's check page, so the owner sent 29 phone screenshots. Each one is labelled by screen, function and design. The write-up includes a portrait vs landscape table, colours sampled from the pixels, measured type and spacing, why it feels researchy and modern, its weaknesses, and answers to the brief's seven questions. Screenshots are in `screenshots/refs/alphaxiv/phone/`; sampling scripts are `scripts/alphaxiv-phone-*.py`.
+
+## Phase 3–5: mobile visual pass (960px and under; desktop unchanged)
+
+Decisions are in `03-brief.md` §5. All of it is CSS inside `@media (max-width: 960px)`, plus a few small markup and JS changes that render the same as before on desktop.
+
+- **Palette:** warm neutrals and a two-tone accent, following alphaXiv's structure but keeping the CLAUDE.md colours. Light mode keeps ink `#16181c` and red `#b31b1b`. Dark mode moves to warm black `#0f0d0d` with a pastel accent `#f4b0aa` and dark text on accent fills. New tokens: `--on-red`, `--red-tint`, `--rail`.
+- **Header:** the ink band is gone on phones. The header is page-coloured with a hairline, the intake reads as a composer (rounded outlined input, primary pill, filled secondary pills) and the tagline is hidden.
+- **Navigation follows orientation, like alphaXiv.** Upright, Reader / Trail / Notebook become a **bottom tab bar** (60px plus the iPhone home-bar area). Sideways, they become a **left rail** (76px plus the notch). The active tab is an accent tint. The buttons now carry small inline icons, which are hidden on desktop.
+- **Margin note:** upright, it's an **inset bottom sheet** above the tab bar (8px inset, 20px corners, hairline border). Sideways, it's a **right side panel**, up to 460px wide. The closed sheet is now `visibility:hidden`, so it can't be tabbed into or show in full-page captures. The header stays on one line.
+- **Contents bar and level switch** became segmented controls (surface track; active = page colour with accent text).
+- **Paper header:** authors are **chips** on phones. The markup is now spans with separators, so desktop shows the same text as before. The serif title is 30/37 upright and 28/35 sideways. The TL;DR is a plain lead paragraph with no red bar.
+- **Labels:** section labels, "Where this idea comes from", the bridge label and notes headings are muted tracked caps. Protocol step numbers are muted. Red is now only on things you can tap.
+- **Finding cards (OWID):** no frame on phones. Hairlines between findings, a tracked-caps kicker and a serif 600 headline. The evidence link now reads "Evidence: Table 2 ↓".
+- **Sidenotes (Tufte verdict):** on a narrow column, the note now opens **after its paragraph** instead of mid-sentence. The note element moves there and moves back to the margin if the screen gets wider. It's still left out of highlight-to-ask quotes.
+- **Selection bar** stays clear of the tab bar and the rail.
+- **No floating buttons:** alphaXiv's cover the text; we don't add any.
+- `design/capture.mjs` now also captures dark viewport shots of the reader top and the margin note. Comparison sheets are in `screenshots/compare-alphaxiv-mobile*.png`.
+- **Tests:** `ui-test.mjs` passes at 390×844, 844×390 and 1440×900. `browser-test.mjs` passes, `server-test.sh` passes 26/26 and `build.py` applies cleanly. Desktop screenshots match the previous ones apart from sub-pixel kerning in the authors line.

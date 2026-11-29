@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paper Lens</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -242,7 +242,7 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
 .sn-body{display:none;font:var(--fs-note)/1.45 var(--serif);color:var(--ink);text-align:left}
 .sn-t{font-weight:600}
 .sn-n{font:600 11px var(--sans);color:var(--red);margin-right:6px}
-.sn.open .sn-body{display:block;margin:6px 0 10px;padding:8px 12px;background:var(--card);border-left:2px solid var(--red);border-radius:0 var(--r-sm) var(--r-sm) 0}
+.sn-body.open{display:block;margin:8px 0 10px;padding:10px 12px;background:var(--card);border-left:2px solid var(--red);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:15px;line-height:1.5}
 .card{--sn-inset:17px}
 /* Wide column: the note sits in a gutter beside the line it explains. */
 @container col (min-width:660px){
@@ -252,7 +252,7 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
  .sn-ref{min-width:0;height:auto;padding:0;margin-left:1px;background:none;vertical-align:super;font-size:10.5px;cursor:default}
  .sn-ref::after{display:none}
  .sn-ref[aria-expanded=true]{background:none;color:var(--red)}
- .sn-body,.sn.open .sn-body{display:block;float:right;clear:right;position:relative;width:var(--sn-w);margin:.3em calc(-1*(var(--sn-w) + var(--sn-gap) + var(--sn-inset,0px))) 6px 0;padding:0;background:none;border:0;font-size:13.5px;line-height:1.42;color:var(--mute)}
+ .sn-body,.sn-body.open{display:block;float:right;clear:right;position:relative;width:var(--sn-w);margin:.3em calc(-1*(var(--sn-w) + var(--sn-gap) + var(--sn-inset,0px))) 6px 0;padding:0;background:none;border:0;font-size:13.5px;line-height:1.42;color:var(--mute)}
  .sn-t{color:var(--ink)}
  /* The paper's header uses the full width, gutter included */
  article h2.title,article .authors{margin-right:calc(-1*(var(--sn-w) + var(--sn-gap)))}
@@ -264,6 +264,89 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
 .finding .fh{font:400 18.5px/1.45 var(--serif);margin:0}
 .finding .ev{margin-top:var(--s2);font-size:var(--fs-meta)}
 @media(prefers-reduced-motion:reduce){.sn-ref{transition:none}}
+/* ---------- mobile visual pass: 960px and under (design/03-brief.md §5). Desktop is unchanged. ---------- */
+.tabs svg{display:none}
+.btn.onband{margin-top:8px;background:transparent;color:inherit;border-color:var(--band-line)}
+.finding .evl{color:var(--mute);font-weight:600}
+@media(max-width:960px){
+ :root{--bg:light-dark(#ffffff,#0f0d0d);--card:light-dark(#f5f4f2,#211e1d);--ink:light-dark(#16181c,#e7e2e0);--mute:light-dark(#6d6764,#a8958f);
+  --line:light-dark(#d9d5d0,#4a4646);--red:light-dark(#b31b1b,#f4b0aa);--on-red:light-dark(#ffffff,#0f0d0d);--red-tint:light-dark(#f6e4e2,#3a2e2c);
+  --rail:light-dark(#fdfbfa,#141010);--r-md:12px;--r-lg:16px;--r-xl:20px}
+ /* Header: page colour, no ink band; the intake becomes a composer */
+ header.band{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:14px 16px 20px}
+ .brand b{font-size:20px}.brand span{display:none}.brand .mark{width:30px;height:30px}
+ .intake{margin-top:16px}
+ .intake h1{font:600 24px/1.2 var(--serif);margin:0 0 12px}
+ form.go input{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg)}
+ form.go input:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-tint)}
+ .alt,details.paste,.status{color:var(--mute)}
+ .alt label.btn,.btn.onband{background:var(--card);color:var(--ink);border-color:transparent}
+ details.paste textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md)}
+ /* Buttons: full pills; primary = accent fill, secondary = surface fill */
+ .btn{border-radius:var(--r-pill);border-color:transparent;background:var(--card)}
+ .btn.primary{background:var(--red);border-color:var(--red);color:var(--on-red)}
+ #selBar button:first-child{color:var(--on-red)}
+ .tabs{background:none;border-radius:0}
+ .tabs svg{display:block;width:22px;height:22px;flex:none}
+ .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:var(--r-md);color:var(--mute);font:500 12px/1.2 var(--sans);padding:4px 6px}
+ .tabs button[aria-selected=true]{background:var(--red-tint);color:var(--red);font-weight:600}
+ /* Contents bar: a segmented switch */
+ .tocrow{background:var(--card);border-radius:var(--r-pill);padding:3px;gap:2px}
+ nav.toc .tocrow button{color:var(--ink)}
+ nav.toc .tocrow button.on{background:var(--bg);color:var(--red);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+ nav.toc button.all{border-color:transparent;background:var(--card)}
+ /* Paper header */
+ .kicker{margin-top:20px}
+ article h2.title{font:600 30px/1.23 var(--serif);margin:0 0 12px}
+ .authors{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-size:14px}
+ .authors .sep{display:none}
+ .authors .au{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--card);color:var(--ink)}
+ .tldr{font-size:20px;line-height:1.45;padding-left:0;border-left:0}
+ /* Section labels: muted tracked caps (red is kept for things you can tap) */
+ article h3{font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+ article p,article li{line-height:1.62}
+ /* Finding cards: OWID drops the frame on phones */
+ .findings{gap:0}
+ .card.finding{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 16px;background:none;--sn-inset:0px}
+ .card.finding:first-child{border-top:0;padding-top:2px}
+ .finding .fk{font:700 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+ .finding .fh{font:600 18px/1.45 var(--serif)}
+ /* Sidenote chip */
+ .sn-ref[aria-expanded=true],.pager button[aria-current=page]{color:var(--on-red)}
+ /* Margin note sheet: inset, rounded, light border */
+ aside#margin{border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:0 8px 32px rgba(0,0,0,.16)}
+ aside#margin{visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+ aside#margin.open{visibility:visible;transition:transform .25s ease}
+ .nbsec{border-radius:var(--r-lg)}
+ .pager button{border-radius:var(--r-pill)}
+ .sheethead .btn{display:inline-flex;align-items:center}
+ .sheethead{flex-wrap:nowrap}.sheethead small{flex:1 1 0}.sheethead .btn{flex:none}
+ /* Labels that aren't tappable lose the accent */
+ .bridge b,.notes .nh,.origin h5{color:var(--mute);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+ ol.protocol li::before{color:var(--mute)}
+ /* Level switch in the margin note: segmented, like the contents bar */
+ .seg{border:0;background:var(--card);border-radius:var(--r-pill);padding:3px;gap:2px}
+ .seg button{border-radius:var(--r-pill);min-height:38px}
+ .seg button[aria-pressed=true]{background:var(--bg);color:var(--red);box-shadow:0 0 0 1px var(--line)}
+}
+/* Phone or small tablet held upright: bottom tab bar, sheet above it */
+@media(max-width:960px) and (orientation:portrait){
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .tabs{position:fixed;z-index:18;left:0;right:0;bottom:0;display:flex;gap:8px;padding:6px 16px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+ .tabs button{flex:1;min-height:48px}
+ aside#margin{left:8px;right:8px;bottom:calc(68px + env(safe-area-inset-bottom));max-height:calc(100vh - 150px);transform:translateY(calc(100% + 120px))}
+ aside#margin.open{transform:none}
+}
+/* Phone held sideways: left rail, side panel */
+@media(max-width:960px) and (orientation:landscape){
+ body{padding-left:calc(76px + env(safe-area-inset-left))}
+ .tabs{position:fixed;z-index:18;top:0;bottom:0;left:0;width:calc(76px + env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:12px 6px 12px calc(6px + env(safe-area-inset-left));background:var(--rail);border-right:1px solid var(--line)}
+ .tabs button{min-height:56px;font-size:11px}
+ aside#margin{left:auto;top:8px;right:calc(8px + env(safe-area-inset-right));bottom:8px;width:min(460px,60vw);max-height:none;transform:translateX(calc(100% + 24px))}
+ aside#margin.open{transform:none}
+ #scrim.open{background:rgba(0,0,0,.12)}
+ article h2.title{font-size:28px;line-height:1.25}
+}
 </style>
 </head>
 <body>
@@ -271,9 +354,9 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
  <div class="bar">
   <div class="brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#f3f1ec"/><rect x="14" y="22" width="58" height="4" rx="2" fill="#cfc9bd"/><rect x="12" y="41" width="76" height="17" rx="3" fill="#ffe98a"/><rect x="14" y="75" width="46" height="4" rx="2" fill="#cfc9bd"/><circle cx="54" cy="49" r="19" fill="none" stroke="#16181c" stroke-width="5"/><line x1="68" y1="63" x2="81" y2="76" stroke="#b31b1b" stroke-width="7" stroke-linecap="round"/></svg><b>Paper Lens</b><span>read papers like a researcher</span></div>
   <div class="tabs" role="tablist">
-   <button role="tab" data-tab="reader" aria-selected="true">Reader</button>
-   <button role="tab" data-tab="trail" aria-selected="false">Trail</button>
-   <button role="tab" data-tab="notebook" aria-selected="false">Notebook</button>
+   <button role="tab" data-tab="reader" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.4 6.3-1.2 9.5 1 3.2-2.2 6.5-2.4 9.5-1V19c-3-1.4-6.3-1.2-9.5 1-3.2-2.2-6.5-2.4-9.5-1z"/><path d="M12 6.5V20"/></svg>Reader</button>
+   <button role="tab" data-tab="trail" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12c0-1.5 1-3 4-3h3.5M8 12h8"/></svg>Trail</button>
+   <button role="tab" data-tab="notebook" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>Notebook</button>
   </div>
  </div>
  <div class="intake">
@@ -289,7 +372,7 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
   </div>
   <details class="paste"><summary>Or paste the paper's text</summary>
    <textarea id="pasteText" placeholder="Paste the full text of a paper"></textarea>
-   <button class="btn small" id="pasteGo" type="button" style="margin-top:8px;background:transparent;color:inherit;border-color:var(--band-line)">Read pasted text</button>
+   <button class="btn small onband" id="pasteGo" type="button">Read pasted text</button>
   </details>
   <div class="status" id="status"></div>
  </div>
@@ -1118,7 +1201,10 @@ function renderNode(){
  if(node.arxiv){k.appendChild(h('span','aid','arXiv:'+node.arxiv));k.append(' · ');k.append(link(absUrl(node.arxiv),'abstract'));k.append(' · ');k.append(link('https://www.alphaxiv.org/abs/'+node.arxiv,'alphaXiv'));k.append(' · ')}
  k.append('Level '+(node.depth||0)+' of your trail');art.appendChild(k);
  art.appendChild(R('h2','title',b.title||'Untitled'));
- art.appendChild(h('p','authors',[b.authors,b.year,b.field].filter(Boolean).join(' · ')));
+ {const au=h('p','authors'),names=String(b.authors||'').split(/,\s*/).filter(Boolean),am=[b.year,b.field].filter(Boolean).join(' · ');
+  names.forEach((n,i)=>{if(i)au.appendChild(h('span','sep',', '));au.appendChild(h('span','au',n))});
+  if(am){if(names.length)au.appendChild(h('span','sep',' · '));au.appendChild(h('span','am',am))}
+  art.appendChild(au)}
  const bs=h('div');bs.appendChild(badge(node));
  if((node.fidelity==='text'||node.fidelity==='pdftext')&&node.kind==='paper'){const up=h('label','btn small','Upload the PDF for exact figures');up.htmlFor='pdfIn';up.style.display='inline-flex';up.style.alignItems='center';bs.appendChild(up);if(node.arxiv){bs.append(' ');bs.appendChild(link('https://arxiv.org/pdf/'+node.arxiv,'Get the PDF from arXiv'))}}
  art.appendChild(bs);
@@ -1150,7 +1236,7 @@ function evidenceFor(b,text){
 function findingCards(b){
  const g=h('div','findings');const N=b.results.length;
  b.results.forEach((x,i)=>{const c=h('div','card finding');c.appendChild(h('p','fk','Finding '+(i+1)+' of '+N));c.appendChild(R('p','fh',x));
-  const ev=evidenceFor(b,x);if(ev.length){const row=h('div','ev');ev.forEach(it=>{const a=h('button','linkbtn','See '+it.id+' ↓');a.type='button';a.onclick=()=>{const el=document.getElementById(refId(it.id));if(!el)return;const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};row.appendChild(a);row.append(' ')});c.appendChild(row)}
+  const ev=evidenceFor(b,x);if(ev.length){const row=h('div','ev');row.appendChild(h('span','evl','Evidence: '));ev.forEach(it=>{const a=h('button','linkbtn',it.id+' ↓');a.type='button';a.onclick=()=>{const el=document.getElementById(refId(it.id));if(!el)return;const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};row.appendChild(a);row.append(' ')});c.appendChild(row)}
   g.appendChild(c)});
  return g;
 }
@@ -1171,11 +1257,18 @@ function addSidenotes(node){
 function snLayout(){
  const notes=[...art.querySelectorAll('.sn-body')];notes.forEach(x=>{x.style.top=''});
  if(!notes.length||getComputedStyle(notes[0]).float!=='right')return;
+ art.querySelectorAll('.sn').forEach(snHome);
  let last=-1e9;notes.forEach(x=>{if(!x.offsetParent)return;const r=x.getBoundingClientRect(),top=r.top+scrollY,shift=Math.max(0,last+8-top);if(shift)x.style.top=shift+'px';last=top+shift+r.height});
 }
 let snRaf=0;const snQueue=()=>{if(!snRaf)snRaf=requestAnimationFrame(()=>{snRaf=0;snLayout()})};
 if(window.ResizeObserver)new ResizeObserver(snQueue).observe(art);
-document.addEventListener('click',e=>{const r=e.target.closest('.sn-ref');if(!r)return;e.preventDefault();const w=r.parentNode,open=!w.classList.contains('open');w.classList.toggle('open',open);r.setAttribute('aria-expanded',String(open))});
+function snHome(w){const r=w.querySelector('.sn-ref'),b=r&&document.getElementById(r.getAttribute('aria-controls'));if(b&&b.parentNode!==w)w.appendChild(b);if(b)b.classList.remove('open');w.classList.remove('open');if(r)r.setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{const r=e.target.closest('.sn-ref');if(!r)return;e.preventDefault();
+ const w=r.parentNode,b=document.getElementById(r.getAttribute('aria-controls')),open=r.getAttribute('aria-expanded')!=='true';if(!b)return;
+ if(getComputedStyle(b).float==='right'){w.classList.toggle('open',open);r.setAttribute('aria-expanded',String(open));return}
+ if(!open){snHome(w);return}
+ // Narrow column: show the note after the paragraph it belongs to, not in the middle of the sentence
+ const blk=r.closest('p,.fh,ol.protocol li>div,li,.card>div')||w.parentNode;blk.appendChild(b);b.classList.add('open');w.classList.add('open');r.setAttribute('aria-expanded','true')});
 function seenBadge(node,item){
  if(node.fidelity==='sample'||node.kind==='concept')return null;
  if(item.seen)return h('span','badge exact','Seen as printed');
@@ -1452,7 +1545,7 @@ const bar=$('#selBar'),bExplain=$('#selExplain'),bAsk=$('#selAsk');let selTimer=
 function texText(root){
  let out='';const walk=n=>{if(n.nodeType===3){out+=n.textContent;return}if(n.nodeType!==1&&n.nodeType!==11)return;
   if(n.nodeType===1){if(n.classList.contains('math')&&n.dataset.tex){out+=n.dataset.d==='1'?' $$'+n.dataset.tex+'$$ ':'$'+n.dataset.tex+'$';return}
-   if(/^(mjx-|svg$)/i.test(n.tagName)||n.classList.contains('sn'))return;if(/^(LI|P|DIV|TR|TD|TH|H\d|BLOCKQUOTE|B)$/.test(n.tagName))out+=' '}
+   if(/^(mjx-|svg$)/i.test(n.tagName)||n.classList.contains('sn')||n.classList.contains('sn-body'))return;if(/^(LI|P|DIV|TR|TD|TH|H\d|BLOCKQUOTE|B)$/.test(n.tagName))out+=' '}
   n.childNodes.forEach(walk);if(n.nodeType===1&&/^(LI|P|DIV|TD|TH|B)$/.test(n.tagName))out+=' '};
  walk(root);return out.replace(/\s+/g,' ').trim();
 }
@@ -1476,8 +1569,10 @@ function selInfo(){
 function placeBar(){
  const r=sel.rect;bExplain.textContent=sel.text.length<=80?'Explain “'+shortT(sel.text,24)+'”':'Explain this passage';
  bar.hidden=false;const bw=bar.offsetWidth,bh=bar.offsetHeight,touch=matchMedia('(pointer:coarse)').matches;
- let top=r.bottom+(touch?18:10);if(top+bh>innerHeight-8)top=Math.max(8,r.top-bh-10);
- bar.style.top=Math.round(top)+'px';bar.style.left=Math.round(Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2)))+'px';
+ const tb=document.querySelector('.tabs'),tr=tb&&getComputedStyle(tb).position==='fixed'?tb.getBoundingClientRect():null;
+ const maxB=innerHeight-8-(tr&&tr.top>innerHeight/2?innerHeight-tr.top:0),minL=8+(tr&&tr.height>innerHeight/2?tr.right:0);
+ let top=r.bottom+(touch?18:10);if(top+bh>maxB)top=Math.max(8,r.top-bh-10);
+ bar.style.top=Math.round(top)+'px';bar.style.left=Math.round(Math.max(minL,Math.min(innerWidth-bw-8,r.left+r.width/2-bw/2)))+'px';
 }
 document.addEventListener('selectionchange',()=>{clearTimeout(selTimer);selTimer=setTimeout(()=>{const i=selInfo();if(!i){bar.hidden=true;return}sel=i;placeBar()},160)});
 addEventListener('scroll',()=>{if(!bar.hidden){const i=selInfo();if(i){sel=i;placeBar()}else bar.hidden=true}},{passive:true});

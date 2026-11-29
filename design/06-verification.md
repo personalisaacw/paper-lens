@@ -30,3 +30,13 @@ Checked on 2026-11-29 against branch `redesign/structure`. The visual parts that
 - [ ] **Look and feel compared with the references:** waiting for the Phase 2 research.
 - [ ] **Fresh review by a separate reviewer:** to run after the visual pass.
 - [ ] **Hand checks on the Mac** (real arXiv link, PDF upload, Dive in, concept note, Back up / Restore): the redesign doesn't touch their logic, but they're worth one manual pass after `./mac/install.sh --update`.
+
+## Mobile visual pass (2026-11-29)
+
+- [x] `tests/ui-test.mjs` passes at 390×844, 844×390 and 1440×900. That includes sidenotes opening and closing after their paragraph, the bottom sheet and side panel, tabs in the bar and the rail, and no sideways scrolling.
+- [x] `tests/browser-test.mjs` passes and `tests/server-test.sh` passes 26/26. `build.py` applies every patch.
+- [x] Desktop screenshots match the previous ones, apart from sub-pixel kerning in the authors line (spans instead of one text node).
+- [x] **Compared with alphaXiv:** `screenshots/compare-alphaxiv-mobile.png` (paper header, light and dark) and `compare-alphaxiv-mobile-2.png` (sheet, sidenote). Same chrome logic: page-coloured header, bottom bar or rail, tinted active tab, pill buttons, chips, tracked-caps labels, inset sheet and pastel accent in dark. The reading surface stays serif (Tufte), on purpose.
+- [x] Contrast: mute on page is 5.6:1 in light and 6.6:1 in dark. Dark text on the pastel accent is above 9:1.
+- [ ] Hand check on a real iPhone: home-bar and notch insets (`viewport-fit=cover` is now set), the keyboard with the sheet open, and rotating with a sidenote open.
+- [ ] Desktop pass, to follow.

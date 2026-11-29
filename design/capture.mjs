@@ -69,7 +69,13 @@ try {
     await p.evaluate(() => document.fonts.ready); await sleep(1500);
     const tag = scheme === 'dark' ? '-dark' : '';
     await p.screenshot({ path: path.join(OUT, `reader-full-${vp.name}${tag}.png`), fullPage: true });
-    if (scheme === 'dark') { await p.close(); continue; }
+    if (scheme === 'dark') {
+      await p.evaluate(() => { document.querySelector('#paper').scrollIntoView({ block: 'start' }); window.scrollBy(0, -8); });
+      await sleep(300); await p.screenshot({ path: path.join(OUT, `reader-top-${vp.name}-dark.png`) });
+      await p.evaluate(() => { const t = document.querySelector('#s-the-question .term'); t.scrollIntoView({ block: 'center' }); t.click(); });
+      await sleep(700); await p.screenshot({ path: path.join(OUT, `margin-note-${vp.name}-dark.png`) });
+      await p.close(); continue;
+    }
     // Key regions, scrolled into view at the viewport size
     for (const [name, sel] of [['top', '#paper'], ['protocol', '#s-protocol'], ['results', '#s-results']]) {
       const ok = await p.evaluate(s => { const el = document.querySelector(s); if (!el) return false; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -8); return true; }, sel);
