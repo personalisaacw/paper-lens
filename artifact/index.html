@@ -438,6 +438,26 @@ body.talk-open .sheethead{position:sticky;top:0;z-index:2;background:var(--bg);p
 @media(max-width:960px){.talkcard{background:var(--card);border-color:transparent}}
 @media(max-width:960px) and (orientation:portrait){#chatBtn{right:16px;bottom:calc(76px + env(safe-area-inset-bottom))}}
 @media(max-width:960px) and (orientation:landscape){#chatBtn{z-index:18;right:auto;left:calc(12px + env(safe-area-inset-left));bottom:14px;width:52px;height:52px;box-shadow:none}}
+/* ---------- reading effects: clip-path reveal on open + agent build-up on first open (design/research/effects-video.md) ---------- */
+article#paper{position:relative}
+.kicker{padding-right:38px}
+.fxbtn{position:absolute;z-index:3;top:6px;right:-10px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);opacity:.55;cursor:pointer}
+.fxbtn:hover,.fxbtn:focus-visible{opacity:1;background:var(--card,rgba(0,0,0,.05))}
+.fxbtn:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.fxbtn svg{width:18px;height:18px}
+.fxbtn[aria-pressed="false"] .fxon,.fxbtn[aria-pressed="true"] .fxoff{display:none}
+.fx-line{position:absolute;z-index:4;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--red);pointer-events:none}
+.fx-ghost{opacity:.14}
+.fx-layer{position:absolute;inset:0;z-index:5;pointer-events:none}
+.fx-cur{position:absolute;left:0;top:0;width:20px;height:20px;transition:transform .38s cubic-bezier(.3,.7,.2,1),opacity .35s;will-change:transform;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
+.fx-cur svg{display:block;width:20px;height:20px}
+.fx-sel{position:absolute;border:1.5px solid var(--red);border-radius:2px;opacity:0;transition:opacity .16s}
+.fx-sel.on{opacity:1}
+.fx-sel i{position:absolute;width:7px;height:7px;background:var(--bg);border:1.5px solid var(--red);border-radius:1px}
+.fx-sel i:nth-of-type(1){left:-4.5px;top:-4.5px}.fx-sel i:nth-of-type(2){right:-4.5px;top:-4.5px}.fx-sel i:nth-of-type(3){left:-4.5px;bottom:-4.5px}.fx-sel i:nth-of-type(4){right:-4.5px;bottom:-4.5px}
+.fx-sel b{position:absolute;left:-1.5px;top:-21px;font:600 10.5px/1 var(--mono);letter-spacing:.02em;background:var(--red);color:var(--on-red,#fff);padding:4px 6px;border-radius:3px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.fx-ghost{opacity:1!important}.fx-layer,.fx-line{display:none}}
+@media print{.fx-ghost{opacity:1!important}.fxbtn,.fx-layer,.fx-line{display:none}}
 </style>
 </head>
 <body>
@@ -1232,7 +1252,7 @@ function renderNode(){
  const zb=h('p','zoom');zb.id='zoomBanner';zb.hidden=true;art.appendChild(zb);setTimeout(()=>zoomBanner(node),0);
  if(b.bridge){const br=h('div','bridge');br.appendChild(h('b',null,node.via?'How this explains "'+node.via+'"':'How this connects'));br.appendChild(R('div',null,b.bridge));art.appendChild(br)}
  if(b.tldr)art.appendChild(R('p','tldr',b.tldr));
- if(node.kind==='concept'){renderConcept(node);addSidenotes(node);buildToc();return}
+ if(node.kind==='concept'){renderConcept(node);addSidenotes(node);buildToc();fxAfterRender(node);return}
  if(b.question||b.hypothesis){const s=sec('The question','What they set out to find');if(b.question)s.appendChild(R('p',null,b.question));if(b.hypothesis){const p=h('p');p.appendChild(h('b',null,'Hypothesis: '));rich(p,b.hypothesis);s.appendChild(p)}}
  if(b.background?.length){const s=sec('Background','What you need to know first');const ul=h('ul');b.background.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
  if(b.protocol?.length){const s=sec('Protocol','What they literally did');const ol=h('ol','protocol');b.protocol.forEach(p=>{const li=h('li');const d=h('div');d.appendChild(h('b',null,p.label||''));rich(d,p.what);li.appendChild(d);ol.appendChild(li)});s.appendChild(ol)}
@@ -1245,6 +1265,7 @@ function renderNode(){
  glossaryAndAsk(node);
  addSidenotes(node);
  buildToc();
+ fxAfterRender(node);
 }
 // Results as takeaway cards (OWID Data Insights): "Finding n of N", the finding as the headline,
 // and a link to the figure, table or equation it names, when that item is in the breakdown.
@@ -1260,6 +1281,113 @@ function findingCards(b){
   const ev=evidenceFor(b,x);if(ev.length){const row=h('div','ev');row.appendChild(h('span','evl','Evidence: '));ev.forEach(it=>{const a=h('button','linkbtn',it.id+' ↓');a.type='button';a.onclick=()=>{const el=document.getElementById(refId(it.id));if(!el)return;const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};row.appendChild(a);row.append(' ')});c.appendChild(row)}
   g.appendChild(c)});
  return g;
+}
+/* ---------- reading effects (design/research/effects-video.md) ----------
+   1. Clip-path reveal: each time a paper opens, it opens out from a thin red rule at the centre.
+   2. Agent build-up: the first time a paper is opened on this device, small cursors select each block
+      and write it in as it scrolls into view. Built blocks stay built. Text is always in the DOM.
+   Both are off when the switch at the top right of the paper is off, or when the device asks for reduced motion. */
+const FX={last:null,run:null};
+const fxReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fxOn=()=>LS.get('fx',true)!==false&&!fxReduced();
+const fxMem=new Set(); // also remembered in memory, in case this browser can't store anything
+const fxSeen=id=>fxMem.has(id)||(LS.get('fxSeen',[])||[]).includes(id);
+function fxMarkSeen(id){fxMem.add(id);const a=(LS.get('fxSeen',[])||[]).filter(x=>x!==id);a.push(id);LS.set('fxSeen',a.slice(-400))}
+const fxWait=ms=>new Promise(r=>setTimeout(r,ms));
+function fxButton(){
+ const b=h('button','fxbtn');b.type='button';
+ b.innerHTML='<svg class="fxon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><svg class="fxoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M3.5 3.5l17 17"/></svg>';
+ const sync=()=>{const on=fxOn();b.setAttribute('aria-pressed',String(on));
+  const t=fxReduced()?'Reading effects are off because your device asks for reduced motion':on?'Reading effects are on. Turn them off':'Reading effects are off. Turn them on';
+  b.setAttribute('aria-label',t);b.title=t};
+ sync();b.onclick=()=>{const on=LS.get('fx',true)!==false;LS.set('fx',!on);if(on)fxStop();sync()};
+ return b;
+}
+// Stop everything now: finish the reveal, show every block, remove the cursors.
+function fxStop(){
+ art.getAnimations().forEach(a=>{try{a.finish()}catch(e){}});
+ art.querySelectorAll('.fx-line').forEach(x=>x.remove());
+ const r=FX.run;FX.run=null;if(!r)return;r.stopped=true;clearInterval(r.timer);removeEventListener('scroll',r.onScroll);removeEventListener('resize',r.onScroll);
+ art.querySelectorAll('.fx-ghost').forEach(x=>x.classList.remove('fx-ghost'));
+ art.querySelectorAll('.fx-layer').forEach(x=>x.remove());
+ r.blocks.forEach(b=>b.el.getAnimations().forEach(a=>{try{a.finish()}catch(e){}}));
+}
+function fxAfterRender(node){
+ art.appendChild(fxButton());
+ const fresh=FX.last!==node.id;FX.last=node.id;
+ if(FX.run&&FX.run.id!==node.id)fxStop();
+ if(!fxOn())return;
+ if(fresh)fxReveal();
+ if(FX.run&&FX.run.id===node.id){FX.run.mount();return} // re-rendered mid-build (e.g. the figure check): keep what's built
+ if(fresh&&node.bd&&!fxSeen(node.id)){fxMarkSeen(node.id);fxBuild(node)}
+}
+function fxReveal(){
+ FX.reveals=(FX.reveals||0)+1;
+ const line=h('div','fx-line');line.setAttribute('aria-hidden','true');art.appendChild(line);
+ const ease='cubic-bezier(.7,0,.2,1)';
+ art.animate([{clipPath:'inset(0 calc(50% - 1px) 0 calc(50% - 1px))'},{clipPath:'inset(0 0 0 0)'}],{duration:720,easing:ease});
+ line.animate([{opacity:1},{opacity:1,offset:.35},{opacity:0}],{duration:720,easing:'ease-out'}).finished.then(()=>line.remove(),()=>line.remove());
+}
+// The blocks that get built: the TL;DR and bridge, then each section's paragraphs, list items and cards.
+function fxBlocks(){
+ const out=[],add=(el,key,tag)=>out.push({el,key,tag,card:el.matches('.card,.chips,form,.talkcard,#talkCard,.findings>*')});
+ const tagFor=(el,label)=>{const pr=el.querySelector('.pref');if(pr&&pr.dataset.page)return 'p. '+pr.dataset.page;
+  if(el.id&&el.id.startsWith('ref-'))return el.id.slice(4).replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());return label};
+ [['.bridge','Bridge'],['.tldr','TL;DR']].forEach(([q,t])=>{const el=art.querySelector(':scope>'+q);if(el)add(el,q,tagFor(el,t))});
+ art.querySelectorAll(':scope>details.sec').forEach(d=>{let i=0;const label=d.dataset.short||'';
+  [...d.children].forEach(c=>{if(c.tagName==='SUMMARY')return;
+   (c.matches('ul,ol,.cards,.findings')?[...c.children]:[c]).forEach(x=>add(x,d.id+':'+(i++),tagFor(x,label)))})});
+ return out;
+}
+function fxBuild(node){
+ const COL=[['var(--red)','var(--bg)'],['var(--ink)','var(--bg)'],['#ffe98a','#16181c']];
+ const run={id:node.id,built:new Set(),blocks:[],queue:[],curs:[],stopped:false};FX.run=run;
+ const vh=()=>innerHeight;
+ const pos=el=>{const r=el.getBoundingClientRect(),a=art.getBoundingClientRect();return {x:r.left-a.left,y:r.top-a.top,w:r.width,h:r.height}};
+ run.mount=()=>{ // (re)attach the cursor layer and ghost every unbuilt block
+  art.querySelectorAll('.fx-layer').forEach(x=>x.remove());
+  const layer=h('div','fx-layer');layer.setAttribute('aria-hidden','true');art.appendChild(layer);run.layer=layer;
+  run.curs=COL.map(([f,st],i)=>{const c=h('div','fx-cur');c.innerHTML='<svg viewBox="0 0 20 20"><path d="M3 2l13.5 6.6-6 1.6-2.6 5.8z" fill="'+f+'" stroke="'+st+'" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+   const a=art.getBoundingClientRect();c.style.transform='translate('+(a.width*(.55+.15*i))+'px,'+(vh()*(.3+.12*i)-a.top)+'px)';layer.appendChild(c);return {el:c,busy:false}});
+  run.blocks=fxBlocks();run.queue=[];
+  run.blocks.forEach(b=>{const hidden=!b.el.offsetParent||!b.el.getClientRects().length;
+   if(run.built.has(b.key)||hidden){run.built.add(b.key);return}b.el.classList.add('fx-ghost')});
+  setTimeout(check,run.mounted?0:380);run.mounted=true;run.startY=scrollY;
+ };
+ const built=b=>{b.el.classList.remove('fx-ghost');run.built.add(b.key)};
+ function finish(){if(run.stopped)return;run.stopped=true;clearInterval(run.timer);removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);
+  run.curs.forEach(c=>{c.el.style.opacity='0'});setTimeout(()=>{run.layer&&run.layer.remove();if(FX.run===run)FX.run=null},400)}
+ async function buildOne(cur,b){
+  const el=b.el;if(!el.isConnected||run.stopped){built(b);return}
+  const p=pos(el);cur.el.style.transform='translate('+(p.x+Math.min(p.w*.62,260))+'px,'+(p.y+Math.min(p.h*.5,22))+'px)';
+  await fxWait(260);if(run.stopped||!el.isConnected){built(b);return}
+  const q=pos(el),sel=h('div','fx-sel');sel.style.cssText='left:'+(q.x-3)+'px;top:'+(q.y-3)+'px;width:'+(q.w+6)+'px;height:'+(q.h+6)+'px';
+  sel.innerHTML='<i></i><i></i><i></i><i></i>';sel.appendChild(h('b',null,b.tag));run.layer.appendChild(sel);requestAnimationFrame(()=>sel.classList.add('on'));
+  built(b);
+  const an=b.card?el.animate([{opacity:.14,transform:'translateY(6px) scale(.985)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})
+   :el.animate([{clipPath:'inset(-4px 100% -4px -2.5em)'},{clipPath:'inset(-4px -4px -4px -2.5em)'}],{duration:Math.min(700,260+q.h*2.2),easing:'cubic-bezier(.45,0,.25,1)'});
+  await an.finished.catch(()=>{});sel.classList.remove('on');setTimeout(()=>sel.remove(),200);
+ }
+ async function work(cur){cur.busy=true;while(!run.stopped&&run.queue.length){await buildOne(cur,run.queue.shift())}cur.busy=false;
+  if(!run.stopped&&run.built.size>=run.blocks.length&&run.curs.every(c=>!c.busy))finish()}
+ function check(){
+  if(run.stopped||!art.offsetParent)return;const H=vh(),end=scrollY+H>=document.documentElement.scrollHeight-4,moved=Math.abs(scrollY-run.startY)>40;
+  run.blocks.forEach(b=>{if(run.built.has(b.key)||run.queue.includes(b))return;const r=b.el.getBoundingClientRect();
+   if(r.bottom<0||(moved&&r.bottom<H*.3))built(b); // skipped past, or reached by the reader: show it now
+   else if(r.top<H*.88||end)run.queue.push(b)});
+  // never let the queue lag behind the reader: anything the reader has reached is shown at once
+  if(moved)run.queue=run.queue.filter(b=>{if(b.el.getBoundingClientRect().top<H*.3){built(b);return false}return true});
+  run.curs.forEach(c=>{if(!c.busy&&run.queue.length)work(c)});
+  // idle cursors wait beside the next blocks still to build (or at the foot of the screen)
+  const next=run.blocks.filter(b=>!run.built.has(b.key)&&!run.queue.includes(b)).slice(0,3),ar=art.getBoundingClientRect();
+  run.curs.forEach((c,i)=>{if(c.busy)return;const b=next[i];let x,y;
+   if(b){const p=pos(b.el);x=p.x+Math.min(p.w*(.3+.25*i),300);y=Math.min(p.y+10,H*.92-ar.top)}else{x=ar.width*(.5+.18*i);y=H*.85-ar.top}
+   c.el.style.transform='translate('+x+'px,'+y+'px)'});
+  if(run.built.size>=run.blocks.length&&!run.queue.length&&run.curs.every(c=>!c.busy))finish();
+ }
+ let raf=0;const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;check()})};run.onScroll=onScroll;
+ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);run.timer=setInterval(check,450);
+ run.mount();
 }
 // Sidenotes (Tufte): the first use of each glossary term gets a one-line gloss. CSS puts it in the margin
 // when the reading column is wide enough, or behind a tap-to-open number when it isn't.
@@ -1310,7 +1438,7 @@ $('#pageView').addEventListener('click',e=>{if(e.target.id==='pageView'||e.targe
 document.addEventListener('click',e=>{const b=e.target.closest('.pref');if(!b)return;e.preventDefault();openPage(S.nodes[S.cur],+b.dataset.page)});
 // On phones, fold the intake away while a real paper is open; "New paper" brings it back.
 let intakeFor=null;
-window.__paperLens={get state(){return S}};  // for tests/ui-test.mjs
+window.__paperLens={get state(){return S},get fx(){return FX}};  // for tests/ui-test.mjs
 function syncIntake(){const n=S.nodes[S.cur],has=!!(n&&n.fidelity!=='sample');
  if(has&&n.id!==intakeFor){document.body.classList.remove('intake-open')}if(n)intakeFor=n.id;
  const open=!has||document.body.classList.contains('intake-open');document.body.classList.toggle('has-paper',has);

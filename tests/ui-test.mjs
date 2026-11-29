@@ -15,6 +15,8 @@ try {
     console.log(`\n${vp.n} (${vp.w}×${vp.h})`);
     const p = await browser.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
     await p.setViewport({ width: vp.w, height: vp.h, isMobile: vp.m, hasTouch: vp.m });
+    // the reader checks run with the reading effects off; the effects have their own checks below
+    await p.evaluateOnNewDocument(() => { try { localStorage.setItem('pl:fx', 'false'); } catch (e) {} });
     await p.goto(URL, { waitUntil: 'load' }); await sleep(800);
     const q = (fn, ...a) => p.evaluate(fn, ...a);
 
@@ -151,6 +153,44 @@ try {
     if (vp.n === 'phone sideways') ok('nothing sticky when the phone is sideways', await q(() => getComputedStyle(document.querySelector('#toc')).position !== 'sticky'));
     ok('no page errors', errors.length === 0, errors.join(' | '));
     await p.close();
+
+    // Reading effects: clip-path reveal on every open, agent build-up on the first open only, off switch
+    const f = await browser.newPage(); const ferr = []; f.on('pageerror', e => ferr.push(e.message));
+    await f.setViewport({ width: vp.w, height: vp.h, isMobile: vp.m, hasTouch: vp.m });
+    const fq = (fn, ...a) => f.evaluate(fn, ...a);
+    const fresh = async () => { await f.goto(URL, { waitUntil: 'domcontentloaded' }); await fq(() => localStorage.clear()); await f.reload({ waitUntil: 'domcontentloaded' }); };
+    const fxState = () => fq(() => ({ line: !!document.querySelector('#paper .fx-line') || (window.__paperLens.fx.reveals || 0) > 0, clip: document.querySelector('#paper').getAnimations().length + (window.__paperLens.fx.reveals || 0), curs: document.querySelectorAll('#paper .fx-cur').length, ghosts: document.querySelectorAll('#paper .fx-ghost').length, layer: !!document.querySelector('#paper .fx-layer'), btn: document.querySelector('#paper .fxbtn')?.getAttribute('aria-pressed'), label: document.querySelector('#paper .fxbtn')?.getAttribute('aria-label') }));
+    const until = async (fn, ms = 4000) => { for (let t = 0; t < ms; t += 100) { if (await fq(fn)) return true; await sleep(100); } return false; };
+    await fresh(); await until(() => (window.__paperLens.fx.reveals || 0) > 0, 1500);
+    let st = await fxState();
+    ok('opening a paper plays the clip-path reveal', st.line && st.clip > 0, JSON.stringify(st));
+    ok('first open: three cursors, unbuilt blocks wait as ghost text', st.curs === 3 && st.ghosts > 10, JSON.stringify(st));
+    ok('the effects switch says it is on', st.btn === 'true' && /are on/.test(st.label), st.label);
+    ok('ghost text stays in the page for screen readers and find', await fq(() => /relies entirely on/.test(document.querySelector('#s-the-question').textContent)));
+    await sleep(800); await fq(() => window.scrollBy(0, innerHeight * .7));
+    let tag = ''; for (let i = 0; i < 40 && !tag; i++) { await sleep(100); tag = await fq(() => document.querySelector('#paper .fx-sel b')?.textContent || ''); }
+    ok('scrolling builds blocks: selected with a provenance tag', tag.length > 0, tag);
+    await fq(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    ok('reaching the end builds everything', await until(() => !document.querySelector('#paper .fx-ghost'), 8000), JSON.stringify(await fxState()));
+    await fq(() => window.scrollTo(0, 0)); await sleep(300);
+    ok('built blocks stay built when scrolling back', (await fxState()).ghosts === 0);
+    ok('the cursors leave when the build is done', await until(() => !document.querySelector('#paper .fx-layer'), 6000));
+    await f.reload({ waitUntil: 'domcontentloaded' }); await until(() => (window.__paperLens.fx.reveals || 0) > 0, 1500); st = await fxState();
+    ok('re-opening the paper plays the reveal again', st.line, JSON.stringify(st));
+    ok('re-opening the paper does not build it again', st.ghosts === 0 && st.curs === 0, JSON.stringify(st));
+    await fresh(); await sleep(900);
+    await fq(() => document.querySelector('#toc button[data-for="s-results"]').click());
+    await until(() => { const r = document.querySelector('#s-results').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }); await sleep(400);
+    ok('jumping ahead leaves no skipped or reached text as ghosts', await fq(() => [...document.querySelectorAll('#paper .fx-ghost')].every(x => x.getBoundingClientRect().top > innerHeight * .3)));
+    await fq(() => document.querySelector('#paper .fxbtn').click()); await sleep(100); st = await fxState();
+    ok('the switch stops the build at once', st.ghosts === 0 && !st.layer && st.btn === 'false', JSON.stringify(st));
+    ok('the switch is remembered on this device', await fq(() => localStorage.getItem('pl:fx') === 'false'));
+    await fq(() => localStorage.removeItem('pl:fxSeen')); await f.reload({ waitUntil: 'domcontentloaded' }); await sleep(300); st = await fxState();
+    ok('with the switch off, nothing plays on open', !st.line && st.ghosts === 0 && st.clip === 0 && /are off\. Turn them on/.test(st.label), JSON.stringify(st));
+    await f.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]); await fresh(); await sleep(300); st = await fxState();
+    ok('reduced motion turns both effects off and says why', !st.line && st.ghosts === 0 && st.btn === 'false' && /reduced motion/.test(st.label), JSON.stringify(st));
+    ok('no page errors with the effects', ferr.length === 0, ferr.join(' | '));
+    await f.close();
   }
 } finally { await browser.close(); }
 console.log(failed ? `\n${failed} failed` : '\nall passed'); process.exit(failed ? 1 : 0);

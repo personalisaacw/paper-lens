@@ -118,3 +118,18 @@ The owner wanted the chat simpler, more recognisably AI and easier to approach, 
 - **Composer:** an alphaXiv-style card with the text box on top and, below it, a pill showing which paper is in context, plus a round send button that stays grey until there's text.
 - **Share:** feedback now appears as a short line above the composer ("Chat copied as Markdown…"). Start over asks for confirmation in a card at the top of the panel.
 - **Naming:** "Assistant chat" in the Ask card, Your notes and the Notebook.
+
+## Reading effects: clip-path reveal + agent build-up (first open only)
+
+Picked by the owner from a "10 website effects that don't feel like AI slop" video. The reference frames and the full plan are in `design/research/effects-video.md` and `design/screenshots/refs/video/`. Results are in `design/screenshots/after/fx-*.png`.
+
+- **Clip-path reveal**, every time a paper opens: the paper (title to last section) opens out from a thin arXiv-red vertical rule at the centre of the column in 0.72 s, then the rule fades. It plays on open, not on scroll, so the breakdown is never hidden from a reader (NN/g on scroll-jacking).
+- **Agent build-up**, the first time a paper is opened on this device:
+  - Three small arrow cursors (red, ink, yellow) select each block with a red box, corner handles and a tag showing where it came from ("p. 3" when the block cites a page, otherwise the section, "TL;DR" or the figure id).
+  - Text blocks are written in with a left-to-right wipe; cards fade and settle.
+  - Before that, unbuilt blocks show as ghost text at 14 % opacity, so the layout never jumps and the text stays in the DOM for screen readers and find-in-page.
+  - It's scroll-driven but latched. A block builds when it passes 88 % of the window height, and blocks on screen at open build straight away. Reaching the end builds the rest, and built blocks never un-build.
+  - Anything you've skipped past or are reading builds at once. Idle cursors wait beside the next blocks.
+  - Re-rendering during the figure check keeps what's built. Seen papers are kept in `pl:fxSeen` (and in memory, in case storage is blocked).
+- **Off switch:** a muted sparkle icon at the top right of every paper (40 px target, `aria-pressed`, plain label). It stops a running build at once, and the choice is saved on this device (`pl:fx`). `prefers-reduced-motion: reduce` turns both effects off, and the label says so. Print always shows everything.
+- **Tests:** `tests/ui-test.mjs` runs its reader checks with the effects off and adds 16 effect checks per viewport. They cover the reveal, ghosts and cursors on first open, provenance tags while scrolling, building everything at the end, staying built, cursors leaving, no rebuild on re-open, jumping ahead, the switch (immediate and remembered), the switch off on open, and reduced motion. A reveal counter on `window.__paperLens.fx` avoids racing the 0.72 s animation.
