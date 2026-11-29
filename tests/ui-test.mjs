@@ -1,0 +1,101 @@
+// Reader UI checks on the artifact itself, opened from disk with the built-in sample paper.
+// No server, no Claude: covers rendering, navigation, margin notes, sidenotes, findings,
+// selection, Trail and Notebook at a phone, a phone held sideways and a desktop size.
+//   cd tests && npm install && node ui-test.mjs        (CHROME_PATH to use an installed Chrome)
+import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname(HERE);
+let puppeteer; try { puppeteer = (await import('puppeteer')).default; } catch { puppeteer = (await import('puppeteer-core')).default; }
+const URL = pathToFileURL(path.join(ROOT, 'artifact', 'index.html')).href;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let failed = 0; const ok = (name, cond, got) => { console.log((cond ? '  ok    ' : '  FAIL  ') + name + (cond ? '' : '  (got: ' + got + ')')); if (!cond) failed++; };
+
+const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'], executablePath: process.env.CHROME_PATH || undefined });
+try {
+  for (const vp of [{ n: 'phone', w: 390, h: 844, m: true }, { n: 'phone sideways', w: 844, h: 390, m: true }, { n: 'desktop', w: 1440, h: 900, m: false }]) {
+    console.log(`\n${vp.n} (${vp.w}×${vp.h})`);
+    const p = await browser.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
+    await p.setViewport({ width: vp.w, height: vp.h, isMobile: vp.m, hasTouch: vp.m });
+    await p.goto(URL, { waitUntil: 'load' }); await sleep(800);
+    const q = (fn, ...a) => p.evaluate(fn, ...a);
+
+    // Paper header and sections
+    ok('sample paper title renders', /Attention Is All You Need/.test(await q(() => document.querySelector('#paper h2.title')?.textContent)));
+    ok('arXiv id and source links in the header', await q(() => /arXiv:1706\.03762/.test(document.querySelector('.kicker')?.textContent) && !!document.querySelector('.kicker a[href*="arxiv.org/abs"]')));
+    const secs = await q(() => [...document.querySelectorAll('#paper details.sec')].map(d => d.id));
+    for (const s of ['s-the-question', 's-background', 's-protocol', 's-design-rationale', 's-key-equations', 's-figures-and-tables', 's-results', 's-limits', 's-glossary', 's-ask'])
+      ok('section ' + s.slice(2) + ' present', secs.includes(s), secs.join(','));
+    ok('TL;DR shown', !!(await q(() => document.querySelector('#paper .tldr')?.textContent)));
+    ok('equation cards render', (await q(() => document.querySelectorAll('#s-key-equations .card').length)) === 3);
+    ok('figure and table cards render', (await q(() => document.querySelectorAll('#s-figures-and-tables .card').length)) === 3);
+    ok('re-typed tables render', (await q(() => document.querySelectorAll('table.data').length)) === 2);
+
+    // Contents bar
+    ok('contents bar lists the sections', (await q(() => document.querySelectorAll('#toc .tocrow button').length)) >= 10);
+    await q(() => document.querySelector('#toc button[data-for="s-results"]').click()); await sleep(900);
+    ok('contents button scrolls to its section', await q(() => { const r = document.querySelector('#s-results').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }));
+    await q(() => document.querySelector('#toc .all').click()); await sleep(100);
+    ok('Collapse all folds every section', await q(() => [...document.querySelectorAll('#paper details.sec')].every(d => !d.open)));
+    await q(() => document.querySelector('#toc .all').click()); await sleep(100);
+    ok('Expand all opens them again', await q(() => [...document.querySelectorAll('#paper details.sec')].every(d => d.open)));
+
+    // Findings (Results as takeaway cards)
+    const nf = await q(() => document.querySelectorAll('#s-results .finding').length);
+    ok('each result is a finding card', nf === 5, nf);
+    ok('finding cards are numbered "n of 5"', /1 of 5/.test(await q(() => document.querySelector('#s-results .finding .fk')?.textContent || '')));
+    ok('terms are still tappable inside findings', (await q(() => document.querySelectorAll('#s-results .finding .term').length)) > 0);
+
+    // Sidenotes: first use of a term gets a gloss
+    const ns = await q(() => document.querySelectorAll('#paper .sn').length);
+    ok('glossary terms get a sidenote at first use', ns >= 8, ns);
+    const dupes = await q(() => { const seen = {}; let d = 0; document.querySelectorAll('#paper .sn').forEach(s => { const k = s.dataset.term; if (seen[k]) d++; seen[k] = 1; }); return d; });
+    ok('each term is glossed only once', dupes === 0, dupes);
+    if (ns) {
+    const mode = await q(() => { const s = document.querySelector('#paper .sn'); const b = s.querySelector('.sn-body'); return getComputedStyle(b).float === 'right' ? 'margin' : 'inline'; });
+    ok('sidenotes sit in the margin when there is room, inline otherwise', vp.n === 'phone' ? mode === 'inline' : mode === 'margin', mode);
+    if (mode === 'inline') {
+      const st = await q(() => { const s = document.querySelector('#paper .sn'); s.scrollIntoView({ block: 'center' }); const t = s.querySelector('.sn-ref'); const b = s.querySelector('.sn-body'); const before = getComputedStyle(b).display; t.click(); const after = getComputedStyle(b).display; const exp = t.getAttribute('aria-expanded'); const r = t.getBoundingClientRect(); t.click(); return { before, after, exp, closed: getComputedStyle(b).display, w: r.width, h: r.height }; });
+      ok('inline sidenote starts closed', st.before === 'none', st.before);
+      ok('tapping the marker opens it below the line', st.after === 'block' && st.exp === 'true', JSON.stringify(st));
+      ok('tapping again closes it', st.closed === 'none', st.closed);
+      const hit = await q(() => { const t = document.querySelector('#paper .sn .sn-ref'); const cs = getComputedStyle(t, '::after'); return { w: parseFloat(cs.width), h: parseFloat(cs.height) }; });
+      ok('marker tap area is at least 44×44px', hit.w >= 44 && hit.h >= 44, JSON.stringify(hit));
+    }
+    }
+
+    // Margin note for a term
+    await q(() => { const t = document.querySelector('#s-the-question .term'); t.scrollIntoView({ block: 'center' }); t.click(); }); await sleep(400);
+    ok('tapping a term opens its margin note', /attention|self-attention|BLEU/i.test(await q(() => document.querySelector('#sheet h3')?.textContent)));
+    ok('margin note has the three levels', (await q(() => document.querySelectorAll('#sheet .seg button').length)) === 3);
+    ok('margin note shows where the idea comes from', !!(await q(() => document.querySelector('#sheet .origin'))));
+    if (vp.w <= 960) {
+      ok('on small screens it opens as a bottom sheet', await q(() => document.querySelector('#margin').classList.contains('open')));
+      await q(() => document.querySelector('#closeSheet').click()); await sleep(350);
+      ok('Close hides the sheet', await q(() => !document.querySelector('#margin').classList.contains('open')));
+    }
+    // Your notes
+    await q(() => document.querySelector('#sheetNotes').click()); await sleep(200);
+    ok('Your notes lists the looked-up term', /Terms you looked up/.test(await q(() => document.querySelector('#sheet').textContent)));
+    await p.keyboard.press('Escape'); await sleep(300);
+
+    // Highlight-to-ask bar
+    await q(() => { const el = document.querySelector('#s-background li'); el.scrollIntoView({ block: 'center' }); const r = document.createRange(); r.setStart(el.firstChild, 0); r.setEnd(el.firstChild, 20); const s = getSelection(); s.removeAllRanges(); s.addRange(r); });
+    await sleep(500);
+    ok('selecting text shows Explain / Ask', await q(() => !document.querySelector('#selBar').hidden));
+    await q(() => getSelection().removeAllRanges()); await sleep(300);
+
+    // Trail and Notebook
+    await q(() => document.querySelector('[data-tab=trail]').click()); await sleep(200);
+    ok('Trail tab shows the tree', await q(() => !document.querySelector('#v-trail').hidden && !!document.querySelector('#tree').textContent));
+    await q(() => document.querySelector('[data-tab=notebook]').click()); await sleep(200);
+    ok('Notebook shows saved terms', /attention|self-attention|BLEU/i.test(await q(() => document.querySelector('#nb_terms_rows').textContent)));
+    await q(() => document.querySelector('[data-tab=reader]').click()); await sleep(200);
+    ok('back to Reader keeps the paper', /Attention Is All You Need/.test(await q(() => document.querySelector('#paper h2.title')?.textContent)));
+
+    // Layout sanity
+    ok('no sideways scrolling', await q(() => document.documentElement.scrollWidth <= innerWidth + 1), await q(() => document.documentElement.scrollWidth));
+    if (vp.n === 'phone sideways') ok('nothing sticky when the phone is sideways', await q(() => getComputedStyle(document.querySelector('#toc')).position !== 'sticky'));
+    ok('no page errors', errors.length === 0, errors.join(' | '));
+    await p.close();
+  }
+} finally { await browser.close(); }
+console.log(failed ? `\n${failed} failed` : '\nall passed'); process.exit(failed ? 1 : 0);
