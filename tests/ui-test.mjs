@@ -92,6 +92,28 @@ try {
     await q(() => document.querySelector('[data-tab=reader]').click()); await sleep(200);
     ok('back to Reader keeps the paper', /Attention Is All You Need/.test(await q(() => document.querySelector('#paper h2.title')?.textContent)));
 
+    // Page references [pN] and the page viewer
+    const nref = await q(() => document.querySelectorAll('#s-results .pref').length);
+    ok('results carry page references', nref === 5, nref);
+    ok('page references stay out of copied text', await q(() => !texText(document.querySelector('#s-results .finding .fh')).includes('[p')));
+    await q(() => { const b = document.querySelector('#s-results .pref'); b.scrollIntoView({ block: 'center' }); b.click(); }); await sleep(300);
+    const pv = await q(() => ({ open: !document.querySelector('#pageView').hidden, t: document.querySelector('#pvTitle').textContent, href: document.querySelector('#pvFoot a')?.href || '' }));
+    ok('tapping a page reference opens that page', pv.open && /^Page 8/.test(pv.t) && /1706\.03762.*#page=8/.test(pv.href), JSON.stringify(pv));
+    await p.keyboard.press('Escape'); await sleep(200);
+    ok('Escape closes the page viewer', await q(() => document.querySelector('#pageView').hidden));
+    // Intake folds away on phones once a real paper is open (not for the sample)
+    ok('intake shows with the sample paper', await q(() => getComputedStyle(document.querySelector('#intake')).display !== 'none' && document.querySelector('#newPaper').hidden));
+    await q(() => { const S = window.__paperLens.state; S.nodes[S.cur].fidelity = 'pdf'; renderNode(); }); await sleep(100);
+    const fold = await q(() => ({ intake: getComputedStyle(document.querySelector('#intake')).display, btn: getComputedStyle(document.querySelector('#newPaper')).display }));
+    if (vp.w <= 960) {
+      ok('with a real paper open, the intake folds away', fold.intake === 'none' && fold.btn !== 'none', JSON.stringify(fold));
+      await q(() => document.querySelector('#newPaper').click()); await sleep(100);
+      ok('"New paper" brings the intake back and focuses the link box', await q(() => getComputedStyle(document.querySelector('#intake')).display !== 'none' && document.activeElement === document.querySelector('#q') && document.querySelector('#newPaper').getAttribute('aria-expanded') === 'true'));
+      await q(() => document.querySelector('#newPaper').click()); await sleep(100);
+      ok('tapping again folds it', await q(() => getComputedStyle(document.querySelector('#intake')).display === 'none'));
+    } else ok('desktop keeps the intake open', fold.intake !== 'none' && fold.btn === 'none', JSON.stringify(fold));
+    await q(() => { const S = window.__paperLens.state; S.nodes[S.cur].fidelity = 'sample'; renderNode(); window.scrollTo(0, 0); }); await sleep(100);
+
     // Layout sanity
     ok('no sideways scrolling', await q(() => document.documentElement.scrollWidth <= innerWidth + 1), await q(() => document.documentElement.scrollWidth));
     if (vp.n === 'phone sideways') ok('nothing sticky when the phone is sideways', await q(() => getComputedStyle(document.querySelector('#toc')).position !== 'sticky'));

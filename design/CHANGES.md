@@ -63,3 +63,17 @@ Decisions are in `03-brief.md` §5. All of it is CSS inside `@media (max-width: 
 - **No floating buttons:** alphaXiv's cover the text; we don't add any.
 - `design/capture.mjs` now also captures dark viewport shots of the reader top and the margin note. Comparison sheets are in `screenshots/compare-alphaxiv-mobile*.png`.
 - **Tests:** `ui-test.mjs` passes at 390×844, 844×390 and 1440×900. `browser-test.mjs` passes, `server-test.sh` passes 26/26 and `build.py` applies cleanly. Desktop screenshots match the previous ones apart from sub-pixel kerning in the authors line.
+
+## Follow-ups from the owner (2026-11-29)
+
+### Intake folds away on phones
+- When a real paper is open (anything but the built-in sample), the intake (heading, link box, upload, paste, status) is hidden at 960px and under. A **"New paper"** pill in the header brings it back and puts the cursor in the link box. The pill reads "Hide" while the intake is open. Opening a different paper folds it again. Desktop is unchanged.
+- The sample paper keeps the intake open, so first-time users still see where to paste.
+
+### Page references [pN]
+- **Prompt:** when the paper text has `[[Page n]]` markers (PDF reads, and text with page markers), Claude now ends each item in question, hypothesis, background, design ("why"), protocol ("what"), results and limits with `[p3]` or `[p3-4]`. Without page markers it writes none. No schema change: references live inside the existing text fields, so saved papers still render exactly as before.
+- **Rendering:** `rich()` turns `[p3]` into a small accent button, raised like alphaXiv's, with a 44px tap area. It's left out of highlight-to-ask quotes.
+- **Tap a reference:** a full-screen page viewer opens. If the PDF is loaded in this session, the page is drawn from it (same `cropCanvas` as the figure snaps). Otherwise it explains that the PDF isn't loaded and offers "Open the PDF at page N" (arXiv, `#page=N`). Close or Escape returns to the reader.
+- The sample paper now has page references on its question, protocol and results (Attention Is All You Need, arXiv v7 page numbers).
+- `window.__paperLens.state` exposes app state read-only, for the UI tests.
+- **Tests:** `ui-test.mjs` now checks references, the viewer and intake folding at all three sizes. All pass, along with `browser-test.mjs` and `server-test.sh` (26/26).
