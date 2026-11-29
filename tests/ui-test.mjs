@@ -31,8 +31,9 @@ try {
 
     // Contents bar
     ok('contents bar lists the sections', (await q(() => document.querySelectorAll('#toc .tocrow button').length)) >= 10);
-    await q(() => document.querySelector('#toc button[data-for="s-results"]').click()); await sleep(900);
-    ok('contents button scrolls to its section', await q(() => { const r = document.querySelector('#s-results').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }));
+    await q(() => document.querySelector('#toc button[data-for="s-results"]').click());
+    let inView = false; for (let i = 0; i < 30 && !inView; i++) { await sleep(150); inView = await q(() => { const r = document.querySelector('#s-results').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }); }
+    ok('contents button scrolls to its section', inView);
     await q(() => document.querySelector('#toc .all').click()); await sleep(100);
     ok('Collapse all folds every section', await q(() => [...document.querySelectorAll('#paper details.sec')].every(d => !d.open)));
     await q(() => document.querySelector('#toc .all').click()); await sleep(100);

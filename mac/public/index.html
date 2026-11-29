@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <script>
 window.MathJax={loader:{load:['ui/safe']},tex:{inlineMath:[],displayMath:[]},svg:{fontCache:'local'},startup:{typeset:false}};
 </script>
@@ -30,7 +30,7 @@ window.MathJax={loader:{load:['ui/safe']},tex:{inlineMath:[],displayMath:[]},svg
 --fs-meta:13px;--fs-ui:15px;--fs-body:17px;--fs-note:14px;--fs-h4:22px;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
 --r-sm:8px;--r-md:10px;--r-lg:12px;--r-xl:14px;--r-pill:999px;--dur:150ms;
---margin-w:370px;--sn-w:200px;--sn-gap:28px}
+--margin-w:320px;--sn-w:200px;--sn-gap:28px}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#131519);--ink:light-dark(#16181c,#ebe8e1);--mute:light-dark(#5b6068,#9da3ab);
 --line:light-dark(#e3e1dc,#2b2e35);--card:light-dark(#f6f6f4,#1b1e23);--red:light-dark(#b31b1b,#ff7b70);
@@ -66,7 +66,7 @@ form.go input:focus{outline:none;border-color:#ff7b70}
 .status .on i{background:#5fd08f}.status .warn i{background:#ffb648}
 details.paste{margin-top:10px;color:var(--band-soft);font-size:14px}
 details.paste textarea{width:100%;min-height:120px;border-radius:var(--r-md);padding:10px;background:#fff;color:#16181c;margin-top:8px;font-size:16px}
-main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 80px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:40px}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,72px) 80px;display:grid;grid-template-columns:minmax(0,1fr) var(--margin-w);gap:var(--s6)}
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
 #progress:empty{display:none}
 #progress{margin:24px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card)}
@@ -95,8 +95,8 @@ article .sec>summary .chev::after{content:"";position:absolute;left:10px;top:8px
 article .sec:not([open])>summary .chev::after{transform:rotate(-45deg);left:9px;top:10px}
 article .sec:not([open])>summary h4{margin-bottom:0;color:var(--mute)}
 article .sec>summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-nav.toc{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:6px;background:var(--bg);border-bottom:1px solid var(--line);margin:22px calc(-1*max(5vw,16px)) 0;padding:6px max(5vw,16px)}
-@media(min-width:961px){nav.toc{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+nav.toc{--bleed:max(5vw,16px);position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:6px;background:var(--bg);border-bottom:1px solid var(--line);margin:22px calc(-1*var(--bleed)) 0;padding:6px var(--bleed)}
+@media(min-width:961px){nav.toc{--bleed:0px}}
 .tocrow{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
 .tocrow::-webkit-scrollbar{display:none}
 nav.toc button{flex:none;border:0;background:none;font:500 14px var(--sans);color:var(--mute);padding:8px 11px;border-radius:var(--r-pill);cursor:pointer;min-height:38px;white-space:nowrap}
@@ -229,6 +229,41 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}aside#margin{transition:none}}
 @media(max-width:600px){table.data{font-size:13px}.brand span{display:none}}
+/* ---------- redesign: reading column, sidenotes, findings (see design/03-brief.md) ---------- */
+.col{container:col/inline-size}
+.kicker .aid{font-family:var(--mono);font-size:12.5px}
+/* Phone held sideways: too little height for anything sticky */
+@media(orientation:landscape) and (max-height:500px){nav.toc{position:static}}
+/* Sidenotes (Tufte). Default = narrow column: tap the number to open the note below the line. */
+.sn-ref{all:unset;position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:18px;height:18px;padding:0 4px;margin-left:2px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);font:600 11px/1 var(--sans);vertical-align:3px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sn-ref::after{content:"";position:absolute;left:-4px;top:50%;width:44px;height:44px;transform:translateY(-50%)}
+.sn-ref:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sn-ref[aria-expanded=true]{background:var(--red);color:#fff}
+.sn-body{display:none;font:var(--fs-note)/1.45 var(--serif);color:var(--ink);text-align:left}
+.sn-t{font-weight:600}
+.sn-n{font:600 11px var(--sans);color:var(--red);margin-right:6px}
+.sn.open .sn-body{display:block;margin:6px 0 10px;padding:8px 12px;background:var(--card);border-left:2px solid var(--red);border-radius:0 var(--r-sm) var(--r-sm) 0}
+.card{--sn-inset:17px}
+/* Wide column: the note sits in a gutter beside the line it explains. */
+@container col (min-width:660px){
+ article{padding-right:calc(var(--sn-w) + var(--sn-gap))}
+ article p,article ul,ol.protocol{max-width:none}
+ nav.toc{margin-right:calc(-1*(var(--bleed) + var(--sn-w) + var(--sn-gap)))}
+ .sn-ref{min-width:0;height:auto;padding:0;margin-left:1px;background:none;vertical-align:super;font-size:10.5px;cursor:default}
+ .sn-ref::after{display:none}
+ .sn-ref[aria-expanded=true]{background:none;color:var(--red)}
+ .sn-body,.sn.open .sn-body{display:block;float:right;clear:right;position:relative;width:var(--sn-w);margin:.3em calc(-1*(var(--sn-w) + var(--sn-gap) + var(--sn-inset,0px))) 6px 0;padding:0;background:none;border:0;font-size:13.5px;line-height:1.42;color:var(--mute)}
+ .sn-t{color:var(--ink)}
+ /* The paper's header uses the full width, gutter included */
+ article h2.title,article .authors{margin-right:calc(-1*(var(--sn-w) + var(--sn-gap)))}
+}
+/* Finding cards (OWID Data Insights). TBD-PHASE2: border, rule, headline size from the OWID research. */
+.findings{display:grid;gap:var(--s3)}
+.card.finding{border-left:3px solid var(--red);padding:var(--s3) var(--s4) var(--s4)}
+.finding .fk{font:500 var(--fs-meta)/1.3 var(--sans);color:var(--mute);margin:0 0 var(--s1)}
+.finding .fh{font:400 18.5px/1.45 var(--serif);margin:0}
+.finding .ev{margin-top:var(--s2);font-size:var(--fs-meta)}
+@media(prefers-reduced-motion:reduce){.sn-ref{transition:none}}
 </style>
 </head>
 <body>
@@ -262,7 +297,7 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
 
 <div class="view" id="v-reader">
 <main>
- <div>
+ <div class="col">
   <div class="syncbar" hidden></div>
   <div id="progress"></div>
   <nav class="crumbs" id="crumbs" aria-label="Research trail"></nav>
@@ -1080,7 +1115,7 @@ function badge(node){
 function renderNode(){
  const node=S.nodes[S.cur];art.textContent='';if(!node)return;buildTermRe(node);const b=node.bd||{};
  const k=h('p','kicker');
- if(node.arxiv){k.append('arXiv:'+node.arxiv+' · ');k.append(link(absUrl(node.arxiv),'abstract'));k.append(' · ');k.append(link('https://www.alphaxiv.org/abs/'+node.arxiv,'alphaXiv'));k.append(' · ')}
+ if(node.arxiv){k.appendChild(h('span','aid','arXiv:'+node.arxiv));k.append(' · ');k.append(link(absUrl(node.arxiv),'abstract'));k.append(' · ');k.append(link('https://www.alphaxiv.org/abs/'+node.arxiv,'alphaXiv'));k.append(' · ')}
  k.append('Level '+(node.depth||0)+' of your trail');art.appendChild(k);
  art.appendChild(R('h2','title',b.title||'Untitled'));
  art.appendChild(h('p','authors',[b.authors,b.year,b.field].filter(Boolean).join(' · ')));
@@ -1090,7 +1125,7 @@ function renderNode(){
  const zb=h('p','zoom');zb.id='zoomBanner';zb.hidden=true;art.appendChild(zb);setTimeout(()=>zoomBanner(node),0);
  if(b.bridge){const br=h('div','bridge');br.appendChild(h('b',null,node.via?'How this explains "'+node.via+'"':'How this connects'));br.appendChild(R('div',null,b.bridge));art.appendChild(br)}
  if(b.tldr)art.appendChild(R('p','tldr',b.tldr));
- if(node.kind==='concept'){renderConcept(node);buildToc();return}
+ if(node.kind==='concept'){renderConcept(node);addSidenotes(node);buildToc();return}
  if(b.question||b.hypothesis){const s=sec('The question','What they set out to find');if(b.question)s.appendChild(R('p',null,b.question));if(b.hypothesis){const p=h('p');p.appendChild(h('b',null,'Hypothesis: '));rich(p,b.hypothesis);s.appendChild(p)}}
  if(b.background?.length){const s=sec('Background','What you need to know first');const ul=h('ul');b.background.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
  if(b.protocol?.length){const s=sec('Protocol','What they literally did');const ol=h('ol','protocol');b.protocol.forEach(p=>{const li=h('li');const d=h('div');d.appendChild(h('b',null,p.label||''));rich(d,p.what);li.appendChild(d);ol.appendChild(li)});s.appendChild(ol)}
@@ -1098,11 +1133,49 @@ function renderNode(){
  if(b.equations?.length){const s=sec('Key equations','The maths behind the method');const g=h('div','cards');b.equations.forEach(e=>g.appendChild(eqCard(node,e)));s.appendChild(g)}
  if(b.visuals?.length){const s=sec('Figures and tables','What each one shows and how to read it');const g=h('div','cards');b.visuals.forEach(v=>g.appendChild(visCard(node,v)));s.appendChild(g);
   if(!S.pdf[node.id]&&node.fidelity!=='sample')s.appendChild(h('p','note',(node.fidelity==='pages'||node.fidelity==='pdf')?'Upload the same PDF again to see the original figures and check more of them on this device.':'Upload the PDF to see each original figure next to its explanation.'))}
- if(b.results?.length){const s=sec('Results','What they found');const ul=h('ul');b.results.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
+ if(b.results?.length){const s=sec('Results','What they found');s.appendChild(findingCards(b))}
  if(b.limits?.length){const s=sec('Limits','What this does not show');const ul=h('ul');b.limits.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
  glossaryAndAsk(node);
+ addSidenotes(node);
  buildToc();
 }
+// Results as takeaway cards (OWID Data Insights): "Finding n of N", the finding as the headline,
+// and a link to the figure, table or equation it names, when that item is in the breakdown.
+const refId=id=>'ref-'+String(id).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function evidenceFor(b,text){
+ const items=[...(b.visuals||[]),...(b.equations||[])].filter(x=>x.id);
+ return items.filter(x=>{const m=String(x.id).match(/^(fig(?:ure)?|table|eq(?:uation)?)\.?\s*(\d+)/i);if(!m)return false;
+  const w=/^t/i.test(m[1])?'tables?':/^e/i.test(m[1])?'eq(?:uation)?s?\\.?':'fig(?:ure)?s?\\.?';return new RegExp('\\b'+w+'\\s*'+m[2]+'\\b','i').test(text)}).slice(0,2);
+}
+function findingCards(b){
+ const g=h('div','findings');const N=b.results.length;
+ b.results.forEach((x,i)=>{const c=h('div','card finding');c.appendChild(h('p','fk','Finding '+(i+1)+' of '+N));c.appendChild(R('p','fh',x));
+  const ev=evidenceFor(b,x);if(ev.length){const row=h('div','ev');ev.forEach(it=>{const a=h('button','linkbtn','See '+it.id+' ↓');a.type='button';a.onclick=()=>{const el=document.getElementById(refId(it.id));if(!el)return;const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};row.appendChild(a);row.append(' ')});c.appendChild(row)}
+  g.appendChild(c)});
+ return g;
+}
+// Sidenotes (Tufte): the first use of each glossary term gets a one-line gloss. CSS puts it in the margin
+// when the reading column is wide enough, or behind a tap-to-open number when it isn't.
+const SN_SKIP='h2,h3,h4,table,.chips,.bridge,.badge,.kicker,.authors,.snapcap,.answer,.zoom,.empty,nav,.sn';
+function addSidenotes(node){
+ const done=new Set();let n=0;
+ art.querySelectorAll('.term').forEach(b=>{
+  if(b.closest(SN_SKIP))return;const t=findTerm(b.dataset.term);if(!t||!t.meaning)return;const k=termKey(t.term);if(done.has(k))return;done.add(k);n++;
+  const id='sn-'+n,w=h('span','sn');w.dataset.term=t.term;
+  const ref=h('button','sn-ref',String(n));ref.type='button';ref.setAttribute('aria-expanded','false');ref.setAttribute('aria-controls',id);ref.setAttribute('aria-label','Note '+n+' on '+t.term);
+  const body=h('span','sn-body');body.id=id;body.setAttribute('role','note');body.appendChild(h('span','sn-n',String(n)));body.appendChild(rich(h('span','sn-t'),t.term,true));body.append(' ');rich(body,t.meaning,true);
+  w.append(ref,body);b.after(w)});
+ snLayout();
+}
+// In the margin, push a note down if it would overlap the one above it.
+function snLayout(){
+ const notes=[...art.querySelectorAll('.sn-body')];notes.forEach(x=>{x.style.top=''});
+ if(!notes.length||getComputedStyle(notes[0]).float!=='right')return;
+ let last=-1e9;notes.forEach(x=>{if(!x.offsetParent)return;const r=x.getBoundingClientRect(),top=r.top+scrollY,shift=Math.max(0,last+8-top);if(shift)x.style.top=shift+'px';last=top+shift+r.height});
+}
+let snRaf=0;const snQueue=()=>{if(!snRaf)snRaf=requestAnimationFrame(()=>{snRaf=0;snLayout()})};
+if(window.ResizeObserver)new ResizeObserver(snQueue).observe(art);
+document.addEventListener('click',e=>{const r=e.target.closest('.sn-ref');if(!r)return;e.preventDefault();const w=r.parentNode,open=!w.classList.contains('open');w.classList.toggle('open',open);r.setAttribute('aria-expanded',String(open))});
 function seenBadge(node,item){
  if(node.fidelity==='sample'||node.kind==='concept')return null;
  if(item.seen)return h('span','badge exact','Seen as printed');
@@ -1116,7 +1189,7 @@ function closerBtn(node,item,isEq){
  return b;
 }
 function eqCard(node,e){
- const c=h('div','card eq');c.appendChild(h('span','lab',(e.id||'Equation')+(e.page?' · page '+e.page:'')));
+ const c=h('div','card eq');if(e.id)c.id=refId(e.id);c.appendChild(h('span','lab',(e.id||'Equation')+(e.page?' · page '+e.page:'')));
  const bg=seenBadge(node,e);if(bg)c.appendChild(bg);
  if(e.latex)c.appendChild(mathNode(e.latex,true));
  if(S.pdf[node.id]&&locate(node,e,'eq'))c.appendChild(snapEl(node,e,'eq'));
@@ -1126,7 +1199,7 @@ function eqCard(node,e){
  return c;
 }
 function visCard(node,v){
- const c=h('div','card');c.appendChild(h('span','lab',(v.id||'')+(v.page?' · page '+v.page:'')));
+ const c=h('div','card');if(v.id)c.id=refId(v.id);c.appendChild(h('span','lab',(v.id||'')+(v.page?' · page '+v.page:'')));
  const bg=seenBadge(node,v);if(bg)c.appendChild(bg);
  if(v.caption)c.appendChild(R('p',null,v.caption)).style.fontWeight='600';
  if(S.pdf[node.id]&&(v.page||v.region))c.appendChild(snapEl(node,v,v.kind==='table'?'table':'figure'));
@@ -1379,7 +1452,7 @@ const bar=$('#selBar'),bExplain=$('#selExplain'),bAsk=$('#selAsk');let selTimer=
 function texText(root){
  let out='';const walk=n=>{if(n.nodeType===3){out+=n.textContent;return}if(n.nodeType!==1&&n.nodeType!==11)return;
   if(n.nodeType===1){if(n.classList.contains('math')&&n.dataset.tex){out+=n.dataset.d==='1'?' $$'+n.dataset.tex+'$$ ':'$'+n.dataset.tex+'$';return}
-   if(/^(mjx-|svg$)/i.test(n.tagName))return;if(/^(LI|P|DIV|TR|TD|TH|H\d|BLOCKQUOTE|B)$/.test(n.tagName))out+=' '}
+   if(/^(mjx-|svg$)/i.test(n.tagName)||n.classList.contains('sn'))return;if(/^(LI|P|DIV|TR|TD|TH|H\d|BLOCKQUOTE|B)$/.test(n.tagName))out+=' '}
   n.childNodes.forEach(walk);if(n.nodeType===1&&/^(LI|P|DIV|TD|TH|B)$/.test(n.tagName))out+=' '};
  walk(root);return out.replace(/\s+/g,' ').trim();
 }

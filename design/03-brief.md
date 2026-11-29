@@ -40,7 +40,7 @@ All tokens are defined in `:root` in `artifact/index.html`. Values marked *prov.
 | Spacing | `--s1…--s8` = 4 8 12 16 24 32 48 64px | *prov.* (4px base assumed) | `TBD-PHASE2` |
 | Radius | `--r-sm 8px` `--r-md 10px` `--r-lg 12px` `--r-xl 14px` `--r-pill 999px` | existing values, now tokens; *prov.* | `TBD-PHASE2` |
 | Motion | `--dur 150ms` | | plan (150ms or less, respects reduced motion) |
-| Layout | `--margin-w 320px` (was 370) `--sn-w 200px` `--sn-gap 28px` `--sn-at 660px` | | Tufte measure; see §4 |
+| Layout | `--margin-w 320px` (was 370) `--sn-w 200px` `--sn-gap 28px`; sidenotes go to the margin when the column is 660px or wider; page padding `clamp(16px,5vw,72px)` | | Tufte measure; see §4 |
 
 Contrast: the existing pairs already pass (ink on bg is above 15:1, mute on bg is about 6:1, and red links on white are about 6.5:1). New elements only use existing colour tokens.
 

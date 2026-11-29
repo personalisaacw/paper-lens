@@ -75,6 +75,9 @@ try {
       const ok = await p.evaluate(s => { const el = document.querySelector(s); if (!el) return false; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -8); return true; }, sel);
       if (ok) { await sleep(300); await p.screenshot({ path: path.join(OUT, `reader-${name}-${vp.name}.png`) }); }
     }
+    // A sidenote: opened below its line in a narrow column, beside it in a wide one
+    const hasSn = await p.evaluate(() => { const s = document.querySelector('#s-protocol .sn') || document.querySelector('#paper .sn'); if (!s) return false; s.scrollIntoView({ block: 'center' }); if (getComputedStyle(s.querySelector('.sn-body')).float !== 'right') s.querySelector('.sn-ref').click(); return true; });
+    if (hasSn) { await sleep(300); await p.screenshot({ path: path.join(OUT, `sidenote-${vp.name}.png`) }); await p.evaluate(() => document.querySelectorAll('.sn.open .sn-ref').forEach(r => r.click())); }
     // A term's margin note
     await p.evaluate(() => { const t = document.querySelector('#s-the-question .term') || document.querySelector('#paper .term'); t.scrollIntoView({ block: 'center' }); t.click(); });
     await sleep(700); await p.screenshot({ path: path.join(OUT, `margin-note-${vp.name}.png`) });
