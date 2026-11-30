@@ -24,7 +24,7 @@ try {
     ok('sample paper title renders', /Attention Is All You Need/.test(await q(() => document.querySelector('#paper h2.title')?.textContent)));
     ok('arXiv id and source links in the header', await q(() => /arXiv:1706\.03762/.test(document.querySelector('.kicker')?.textContent) && !!document.querySelector('.kicker a[href*="arxiv.org/abs"]')));
     const secs = await q(() => [...document.querySelectorAll('#paper details.sec')].map(d => d.id));
-    for (const s of ['s-the-question', 's-background', 's-protocol', 's-design-rationale', 's-key-equations', 's-figures-and-tables', 's-results', 's-limits', 's-glossary', 's-ask'])
+    for (const s of ['s-the-question', 's-background', 's-protocol', 's-design-rationale', 's-key-equations', 's-figures-and-tables', 's-results', 's-conclusion', 's-limits', 's-glossary', 's-ask'])
       ok('section ' + s.slice(2) + ' present', secs.includes(s), secs.join(','));
     ok('TL;DR shown', !!(await q(() => document.querySelector('#paper .tldr')?.textContent)));
     ok('equation cards render', (await q(() => document.querySelectorAll('#s-key-equations .card').length)) === 3);
@@ -147,6 +147,25 @@ try {
     await q(() => { const S = window.__paperLens.state; S.sample = S._sample; closeSheet(); document.querySelector('.tabs button[data-tab="notebook"]').click(); }); await sleep(100);
     ok('Chat button is hidden outside the Reader', await q(() => document.querySelector('#chatBtn').getBoundingClientRect().width === 0));
     await q(() => { document.querySelector('.tabs button[data-tab="reader"]').click(); localStorage.clear(); }); await sleep(100);
+
+    // Conclusion: after the findings, the authors' own take, then how it fits; general context is tagged
+    const cs = await q(() => { const ids = [...document.querySelectorAll('#paper details.sec')].map(d => d.id), c = document.querySelector('#s-conclusion');
+      return { order: ids.indexOf('s-results') < ids.indexOf('s-conclusion') && ids.indexOf('s-conclusion') < ids.indexOf('s-limits'), overall: c?.querySelector('.concl')?.textContent || '', labs: [...(c?.querySelectorAll('.sublab') || [])].map(x => x.textContent), views: c?.querySelectorAll('ul')[0]?.children.length, gc: c?.querySelectorAll('.gc').length, gcText: c?.querySelector('.gc')?.closest('li')?.textContent || '', prefs: c?.querySelectorAll('.pref').length, toc: !!document.querySelector('#toc button[data-for="s-conclusion"]') }; });
+    ok('Conclusion comes right after the findings', cs.order, JSON.stringify(cs));
+    ok('it opens with what the authors conclude', /authors conclude that attention alone/.test(cs.overall), cs.overall);
+    ok('then the authors\u2019 view and where it fits', cs.labs.join('|') === 'The authors\u2019 view|Where it fits' && cs.views === 3, cs.labs.join('|'));
+    ok('context Claude added is tagged General context, without the raw marker', cs.gc === 1 && !/\(general context\)/i.test(cs.gcText), cs.gcText);
+    ok('conclusion items carry page references', cs.prefs >= 4, cs.prefs);
+    ok('the contents bar has a Conclusion button', cs.toc);
+    // Older papers: no conclusion yet, so offer to add it from the saved paper text
+    await q(() => { const S = window.__paperLens.state, n = S.nodes[S.cur]; S._bd = n.bd; n.bd = { ...n.bd }; delete n.bd.conclusion; n.fidelity = 'pdf'; S.src[n.id] = '[[Page 9]] 7 Conclusion. We presented the Transformer.'; S._sample = S.sample;
+      window.__cprompt = ''; S.sample = async p => { window.__cprompt = p; return { text: JSON.stringify({ conclusion: { overall: 'Attention is all you need, they conclude. [p9]', views: ['They plan to try images next. [p9]'], context: ['It shaped later models. (general context)'] } }) }; }; renderNode(); });
+    ok('an older paper offers Add the conclusion', await q(() => /Add the conclusion/.test(document.querySelector('#s-conclusion button')?.textContent || '')));
+    await q(() => document.querySelector('#s-conclusion button').click()); await sleep(300);
+    const ac = await q(() => { const S = window.__paperLens.state, n = S.nodes[S.cur]; return { saved: n.bd.conclusion?.views?.length, shown: document.querySelector('#s-conclusion .concl')?.textContent || '', p: window.__cprompt }; });
+    ok('Add the conclusion fills the section and saves it with the paper', ac.saved === 1 && /they conclude/.test(ac.shown), JSON.stringify({ saved: ac.saved, shown: ac.shown }));
+    ok('its prompt asks for the conclusion only, with page references', /\{"conclusion":\{"overall"/.test(ac.p) && /\[p3\]/.test(ac.p) && /PAPER TEXT:\n\[\[Page 9\]\]/.test(ac.p));
+    await q(() => { const S = window.__paperLens.state, n = S.nodes[S.cur]; n.bd = S._bd; n.fidelity = 'sample'; S.sample = S._sample; delete S.src[n.id]; renderNode(); localStorage.clear(); }); await sleep(100);
 
     // Layout sanity
     ok('no sideways scrolling', await q(() => document.documentElement.scrollWidth <= innerWidth + 1), await q(() => document.documentElement.scrollWidth));

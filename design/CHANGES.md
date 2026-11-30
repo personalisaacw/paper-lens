@@ -133,3 +133,20 @@ Picked by the owner from a "10 website effects that don't feel like AI slop" vid
   - Re-rendering during the figure check keeps what's built. Seen papers are kept in `pl:fxSeen` (and in memory, in case storage is blocked).
 - **Off switch:** a muted sparkle icon at the top right of every paper (40 px target, `aria-pressed`, plain label). It stops a running build at once, and the choice is saved on this device (`pl:fx`). `prefers-reduced-motion: reduce` turns both effects off, and the label says so. Print always shows everything.
 - **Tests:** `tests/ui-test.mjs` runs its reader checks with the effects off and adds 16 effect checks per viewport. They cover the reveal, ghosts and cursors on first open, provenance tags while scrolling, building everything at the end, staying built, cursors leaving, no rebuild on re-open, jumping ahead, the switch (immediate and remembered), the switch off on open, and reduced motion. A reveal counter on `window.__paperLens.fx` avoids racing the 0.72 s animation.
+
+## Conclusion section (after the findings)
+
+The owner asked for a summary of what the authors conclude, kept separate from the findings: their own thoughts if they have any, and how the work relates to other research and the field.
+
+- **Schema:** `conclusion: {overall, views[], context[]}`, shared by the main read and the add-on request through `CONCL_SCHEMA` / `CONCL_RULE`.
+  - `overall` is what the authors conclude.
+  - `views` holds their interpretation, opinions, recommendations and proposed next steps, attributed to them ("They plan to…"). It's empty if they offer none.
+  - `context` first gives what the paper says about related work. Claude may add 1–2 well-established items about the field, each ending "(general context)".
+  - The rules say not to repeat the results' numbers and never to invent citations or later developments.
+  - Page references are required, as for the other sections. Concise mode allows at most 3 views and 3 context items.
+- **Reader:** a "Conclusion · What the authors take from it" section between Results and Limits, with its own contents-bar button.
+  - It shows the overall conclusion as a slightly larger serif lead, then "The authors' view" and "Where it fits" lists.
+  - Items Claude added show a small "General context" tag instead of the raw marker. Its tooltip says to check it against a source.
+- **Older papers** (read before this existed) show "Add the conclusion". It sends one request with the saved paper text (kept within the view's prompt limit, keeping the start and the end of the body where conclusions live) and saves the result with the paper. If the text isn't on this device, it says to read the paper again.
+- **Sample paper** (Attention Is All You Need) has a conclusion: its own claim [p10], three author views ([p7], [p10]), related work [p2], and one general-context item (BERT and GPT).
+- **Tests:** `tests/ui-test.mjs` adds 9 checks per viewport: placement after Results, the lead, the two lists, the general-context tag, page references, the contents button, and the add-on flow (button, saved result, prompt shape).

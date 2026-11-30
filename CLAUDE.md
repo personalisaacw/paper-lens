@@ -1,6 +1,6 @@
 # Paper Lens: notes for Claude Code
 
-Paper Lens is a personal app for learning from arXiv papers fast. You paste a link or upload a PDF and get a newcomer-friendly breakdown: question, hypothesis, background, protocol, design rationale, equations, figures and tables (with crops), results and limits. Tap any term for a plain-language explanation and the paper that introduced it, recursively. A notebook keeps the papers, terms, highlight chats and explanations.
+Paper Lens is a personal app for learning from arXiv papers fast. You paste a link or upload a PDF and get a newcomer-friendly breakdown: question, hypothesis, background, protocol, design rationale, equations, figures and tables (with crops), results, conclusion (the authors' take and how it fits other research) and limits. Tap any term for a plain-language explanation and the paper that introduced it, recursively. A notebook keeps the papers, terms, highlight chats and explanations.
 
 It runs in two places from **one source file**:
 

@@ -101,6 +101,9 @@ nav.toc .tocrow button.folded:not(.on){opacity:.6}
 nav.toc button.all{border:1px solid var(--line);color:var(--ink);font-size:13px}
 @media(prefers-reduced-motion:reduce){article .sec>summary .chev::after{transition:none}}
 article h3{font:600 13px/1.3 var(--sans);color:var(--red);margin:0 0 4px}
+.concl{font-size:1.12em;line-height:1.5;margin:6px 0 4px}
+.sublab{font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 2px}
+.gc{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font:500 11.5px/1.5 var(--sans);color:var(--mute);vertical-align:2px;white-space:nowrap}
 article h4{font:600 22px/1.2 var(--serif);margin:0 0 12px;text-wrap:balance}
 article p{margin:0 0 10px;max-width:68ch}
 article ul{margin:0;padding-left:20px;max-width:68ch}article li{margin:0 0 8px}
@@ -590,6 +593,9 @@ visuals:[
 {id:'Table 1',kind:'table',page:6,caption:'Cost of different layer types',shows:'How self-attention compares with recurrent and convolutional layers.',how_to_read:'$n$ is sentence length, $d$ the vector size, $k$ the kernel size. Lower is better in every column; "Sequential operations" is what limits parallel training.',why:'This is the theoretical argument for dropping recurrence, made before any experiment is run.',table:{columns:['Layer type','Complexity per layer','Sequential operations','Maximum path length'],rows:[['Self-Attention','$O(n^2\\cdot d)$','$O(1)$','$O(1)$'],['Recurrent','$O(n\\cdot d^2)$','$O(n)$','$O(n)$'],['Convolutional','$O(k\\cdot n\\cdot d^2)$','$O(1)$','$O(\\log_k(n))$'],['Self-Attention (restricted)','$O(r\\cdot n\\cdot d)$','$O(1)$','$O(n/r)$']]}},
 {id:'Table 2',kind:'table',page:8,caption:'BLEU on newstest2014 (selected rows)',shows:'Translation quality of the Transformer against earlier single models.',how_to_read:'Higher BLEU is better. Compare the bottom two rows with everything above them.',why:'The main evidence for the quality claim.',table:{columns:['Model','EN-DE BLEU','EN-FR BLEU'],rows:[['ByteNet','23.75','–'],['GNMT + RL','24.6','39.92'],['ConvS2S','25.16','40.46'],['MoE','26.03','40.56'],['Transformer (base)','27.3','38.1'],['Transformer (big)','28.4','41.8']]}}],
 results:['The big model reaches 28.4 BLEU on English→German, more than 2 BLEU above the best earlier results, ensembles included. [p8]','On English→French the big model scores 41.8 BLEU, a new single-model best, for a fraction of the training cost of earlier systems. [p8]','Even the base model, trained for 12 hours, beats every previously published model and ensemble on English→German. [p8]','In the ablation study, a single head is 0.9 BLEU worse than the best setting and too many heads also hurts; bigger models and dropout help; learned positions score about the same as sinusoidal ones. [p9]','On constituency parsing it reaches 91.3 F1 trained on the WSJ data alone and 92.7 semi-supervised, competitive with specialised parsers. [p10]'],
+conclusion:{overall:'The authors conclude that attention alone, with no recurrence or convolution, is enough to build a state-of-the-art translation model, and that it trains much faster because its work runs in parallel. [p10]',
+views:['They expect attention-based models to work well beyond translation and say they plan to apply them to other tasks. [p10]','They suggest self-attention may also make models easier to interpret: individual heads seem to take on different jobs, some tied to the grammar and meaning of the sentence. [p7]','Next steps they name: inputs and outputs other than text (images, audio, video), local or restricted attention for very long inputs, and making generation less step-by-step. [p10]'],
+context:['It builds on attention as an add-on to recurrent encoder-decoder models, and on earlier attempts to cut sequential computation with convolutions, such as ByteNet and ConvS2S. [p2]','The Transformer became the basis of later language models such as BERT and GPT, and was adapted to images, speech and other data. (general context)']},
 limits:['Self-attention cost grows with the square of sentence length, $O(n^2)$, a problem for very long inputs; restricted attention is only sketched.','Only translation and one parsing task are tested; images, audio and other inputs are left for future work.','Many tuned choices change at once (warm-up, label smoothing, checkpoint averaging), so not every improvement is isolated.','The attention visualisations in the appendix are suggestive, not a rigorous account of what the model learned.'],
 terms:[
 {term:'encoder-decoder',eli5:'Like two friends playing telephone across languages: one listens and squeezes the sentence into notes, the other reads the notes and says it in the new language.',meaning:'An architecture where one network reads the input sequence and a second network generates the output sequence.',origin:{title:'Sequence to Sequence Learning with Neural Networks',authors:'Sutskever, Vinyals, Le',year:'2014',arxiv:'1409.3215',basis:'cited in this paper'}},
@@ -796,6 +802,8 @@ async function askJSON(prompt,o={}){
 function parseJ(t){t=String(t||'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw {code:'bad_json',message:'Claude did not return the expected format.'};return JSON.parse(t.slice(a,b+1))}
 const HARD=['not_granted','rate_limited','capability_disabled','sampling_disabled','not_declared','session_expired','cancelled'];
 
+const CONCL_SCHEMA=`{"overall":"what the authors conclude from the work as a whole, 1-3 plain sentences","views":["the authors' own thoughts: how they interpret the results, what they believe it means, recommendations, speculation, and next steps they propose; attributed to them"],"context":["how the work relates to other research or the field: what it builds on, challenges or makes possible"]}`;
+const CONCL_RULE=`- "conclusion" is what the authors take from their work, usually from the conclusion and discussion sections. Keep it apart from "results": don't repeat the numbers; give their interpretation. Put only what the authors actually say in "overall" and "views" ("The authors argue…", "They plan to…"); leave "views" empty if they offer no opinions or plans. In "context", first give what the paper itself says about related work it builds on, competes with or enables. You may add 1-2 items of well-established context about how the work fits the field; end each of those with "(general context)". Never invent citations or later developments you are unsure of.`;
 const SCHEMA=`{
 "title":"","authors":"short author list","year":"","field":"field and venue if known",
 "tldr":"one plain sentence",
@@ -808,6 +816,7 @@ const SCHEMA=`{
 "equations":[{"id":"Eq. 3 (the paper's own number when it has one)","page":0,"region":"equation region id from the list, or empty","latex":"LaTeX with no $ delimiters","says":"what it says in one plain sentence","symbols":[{"sym":"LaTeX for one symbol, no $","meaning":"what it stands for"}],"reconstructed":false}],
 "visuals":[{"id":"Figure 2 or Table 1, exactly as labelled","kind":"figure|table","page":0,"region":"figure region id from the list, or empty","rank":1,"caption":"short caption","shows":"what it shows","how_to_read":"axes, colours, rows and columns, what to look at first","why":"which claim it supports","table":{"columns":[""],"rows":[[""]]},"reconstructed":false}],
 "results":["finding, with the numbers"],
+"conclusion":${CONCL_SCHEMA},
 "limits":["limitation, threat to validity, or open question"],
 "terms":[{"term":"surface form exactly as it appears in your text above","eli5":"1-2 sentences for a 5-year-old using one everyday analogy","meaning":"precise meaning in this paper, one sentence","origin":{"title":"paper that introduced or defined it","authors":"","year":"","arxiv":"arXiv id or empty","basis":"cited in this paper|from memory"}}]
 }`;
@@ -818,7 +827,8 @@ const RULES=`Rules:
 - "equations": the 2-6 equations that matter most for understanding the method. Give every symbol a plain meaning.
 - "visuals": up to 10 figures and tables that define the method or carry key results. "rank" 1 is the most important for understanding the method and results. "page" is the PDF page number from the [[Page n]] markers. Fill "table" only for tables (exact cell values, at most 14 rows and 8 columns, maths in cells as $...$); omit it for figures.
 - "terms": 10-18 technical terms, acronyms or techniques that appear in your text above and that a newcomer would not know. Each "term" must appear word for word in one of your text fields. For "origin", prefer the reference this paper cites for it; give an arXiv id only if you are sure of it. Leave origin fields empty for general concepts with no single source.
-- Page references: when the text has [[Page n]] markers, end each item in "question", "hypothesis", "background", "design" (in "why"), "protocol" (in "what"), "results" and "limits" with the page it comes from, written as [p3], or [p3-4] for a range. Put it after the full stop and outside any $...$ maths, and add one after each sentence that draws on a different page. Use only page numbers you can see in the markers. If there are no page markers, write no page references.
+${CONCL_RULE}
+- Page references: when the text has [[Page n]] markers, end each item in "question", "hypothesis", "background", "design" (in "why"), "protocol" (in "what"), "results", "limits" and "conclusion" (except "(general context)" items) with the page it comes from, written as [p3], or [p3-4] for a range. Put it after the full stop and outside any $...$ maths, and add one after each sentence that draws on a different page. Use only page numbers you can see in the markers. If there are no page markers, write no page references.
 - Never invent results, numbers or citations. If something is not in the paper, leave it out.`;
 
 function bdHead({fidelity,via,concise,catalog}){
@@ -826,7 +836,7 @@ function bdHead({fidelity,via,concise,catalog}){
   ?'You are given the text of every page of the paper, extracted from its PDF, plus a list of the figure, table and equation regions detected on its pages. Extraction can garble equations and tables: rebuild LaTeX only when you are confident, and set "reconstructed": true when you do. The key figures, tables and equations will be shown to you as images in a second step, so here describe each from its caption and the text that discusses it, and point it to the matching region id (match by page, position and caption).'
   :'You are given text extracted from the paper. Extraction can garble equations and tables: rebuild LaTeX only when you are confident, and set "reconstructed": true on any equation or table you rebuilt. For figures, rely on their captions and the text that discusses them. Use the [[Page n]] markers for page numbers when present.';
  const bridge=via?`The reader came here from the paper "${via.from}" to understand "${via.term}". Fill "bridge" with 2-3 sentences: how this paper introduces or defines "${via.term}", and how that connects back to "${via.from}".`:'Leave "bridge" empty.';
- return ['You are an expert research mentor. Help a newcomer understand this paper\'s methodology: the question it asks, why its experiments were designed the way they were, and exactly how they were run.',intro,bridge,'Return JSON in exactly this shape:',SCHEMA,RULES,concise?'Be concise: at most 5 design items, 9 protocol items, 4 equations, 6 visuals and 12 terms.':'',catalog?'REGIONS DETECTED IN THE PDF (id · page · kind · position · caption or text):\n'+catalog:''].filter(Boolean).join('\n\n');
+ return ['You are an expert research mentor. Help a newcomer understand this paper\'s methodology: the question it asks, why its experiments were designed the way they were, and exactly how they were run.',intro,bridge,'Return JSON in exactly this shape:',SCHEMA,RULES,concise?'Be concise: at most 5 design items, 9 protocol items, 4 equations, 6 visuals, 3 conclusion views, 3 conclusion context items and 12 terms.':'',catalog?'REGIONS DETECTED IN THE PDF (id · page · kind · position · caption or text):\n'+catalog:''].filter(Boolean).join('\n\n');
 }
 // Fit the paper into one request: keep the body, a compact reference list, then as much appendix as fits.
 function fitText(full,budget){
@@ -1202,7 +1212,7 @@ async function searchTopic(q){
 
 /* ---------- rendering a node ---------- */
 const art=$('#paper');
-const SHORT={"The question": "Question", "Background": "Background", "Protocol": "Protocol", "Design rationale": "Design", "Key equations": "Equations", "Figures and tables": "Figures", "Results": "Results", "Limits": "Limits", "Glossary": "Glossary", "Ask": "Ask", "Your notes": "Notes", "Like you're five": "ELI5", "How it works": "How it works", "The maths": "Maths", "Worked example": "Example", "Why researchers use it": "Why used", "Where it comes from": "Origin"};
+const SHORT={"The question": "Question", "Background": "Background", "Protocol": "Protocol", "Design rationale": "Design", "Key equations": "Equations", "Figures and tables": "Figures", "Results": "Results", "Conclusion": "Conclusion", "Limits": "Limits", "Glossary": "Glossary", "Ask": "Ask", "Your notes": "Notes", "Like you're five": "ELI5", "How it works": "How it works", "The maths": "Maths", "Worked example": "Example", "Why researchers use it": "Why used", "Where it comes from": "Origin"};
 // A collapsible section: tap its heading to fold it. Folded sections are remembered across papers.
 function sec(label,heading){
  const key=label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -1261,6 +1271,7 @@ function renderNode(){
  if(b.visuals?.length){const s=sec('Figures and tables','What each one shows and how to read it');const g=h('div','cards');b.visuals.forEach(v=>g.appendChild(visCard(node,v)));s.appendChild(g);
   if(!S.pdf[node.id]&&node.fidelity!=='sample')s.appendChild(h('p','note',(node.fidelity==='pages'||node.fidelity==='pdf')?'Upload the same PDF again to see the original figures and check more of them on this device.':'Upload the PDF to see each original figure next to its explanation.'))}
  if(b.results?.length){const s=sec('Results','What they found');s.appendChild(findingCards(b))}
+ conclusionSec(node);
  if(b.limits?.length){const s=sec('Limits','What this does not show');const ul=h('ul');b.limits.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
  glossaryAndAsk(node);
  addSidenotes(node);
@@ -1388,6 +1399,40 @@ function fxBuild(node){
  let raf=0;const onScroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;check()})};run.onScroll=onScroll;
  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);run.timer=setInterval(check,450);
  run.mount();
+}
+// Conclusion: what the authors take from the work (their interpretation, views and plans) and how it fits
+// other research. Items Claude adds from general knowledge end with "(general context)" and get a tag.
+const GC=/\s*\(general context\)\s*\.?\s*$/i;
+function conclusionSec(node){
+ const b=node.bd||{},c=b.conclusion,has=c&&(c.overall||(c.views||[]).length||(c.context||[]).length);
+ if(!has&&(node.kind==='concept'||node.fidelity==='sample'))return;
+ const s=sec('Conclusion','What the authors take from it');
+ if(!has){s.appendChild(h('p','note','This paper was read before Paper Lens gathered conclusions.'));
+  const row=h('p');const btn=h('button','btn small','Add the conclusion');btn.type='button';const out=h('span','note');out.setAttribute('aria-live','polite');
+  row.append(btn,' ',out);s.appendChild(row);btn.onclick=()=>addConclusion(node,btn,out);return}
+ if(c.overall)s.appendChild(R('p','concl',c.overall));
+ const list=(label,items)=>{items=(items||[]).filter(x=>x&&String(x).trim());if(!items.length)return;s.appendChild(h('p','sublab',label));const ul=h('ul');
+  items.forEach(x=>{x=String(x);const gc=GC.test(x),li=R('li',null,x.replace(GC,''));
+   if(gc){const t=h('span','gc','General context');t.title='Not from the paper: background Claude added about the field. Check it against a source.';li.appendChild(t)}ul.appendChild(li)});s.appendChild(ul)};
+ list('The authors’ view',c.views);list('Where it fits',c.context);
+}
+// Papers read before conclusions existed: gather just the conclusion from the stored paper text.
+async function addConclusion(node,btn,out){
+ btn.disabled=true;out.textContent='Reading the paper’s conclusion…';
+ try{if(!S.sample)throw {code:'not_granted'};
+  const src=await ensureSrc(node);if(!src)throw {message:'This paper’s text isn’t saved on this device. Read it again from its link or PDF and the conclusion will be included.'};
+  const room=Math.max(30000,Math.min(200000,LIM.bytes-40000));let text=src;
+  if(bytes(src)>room){const m=src.search(/\n\s*(References|REFERENCES|Bibliography)\s*\n/),body=m>0?src.slice(0,m):src;text=sliceBytes(body,Math.floor(room*.35))+'\n[…]\n'+body.slice(-Math.floor(room*.55))}
+  const pages=/\[\[Page \d+\]\]/.test(text),b=node.bd||{};
+  const prompt=['You are an expert research mentor. Gather what the authors of "'+(b.title||'this paper')+'" conclude from their work, for a newcomer.','Return JSON only, in exactly this shape:','{"conclusion":'+CONCL_SCHEMA+'}',
+   'Rules:\n'+CONCL_RULE+'\n- Write every symbol or formula as LaTeX between $...$.\n'+(pages?'- End each item, except "(general context)" ones, with the page it comes from, written as [p3]; use only page numbers you can see in the [[Page n]] markers.':'- Write no page references.'),
+   'WHAT THE READER ALREADY HAS (do not repeat these results):\n'+JSON.stringify({title:b.title,question:b.question,results:b.results}).slice(0,12000),'PAPER TEXT:\n'+text].join('\n\n');
+  const r=await S.sample(prompt,{modelTier:'default'});const j=parseJ(r.text),c=j.conclusion||j;
+  if(!c||typeof c!=='object'||!(c.overall||(c.views||[]).length))throw {code:'bad_json'};
+  const arr=v=>Array.isArray(v)?v.map(String).filter(x=>x.trim()):[];
+  node.bd={...node.bd,conclusion:{overall:String(c.overall||''),views:arr(c.views),context:arr(c.context)}};
+  saveNode(node);if(S.cur===node.id){const y=scrollY;renderNode();scrollTo(0,y)}
+ }catch(e){out.textContent=errText(e);btn.disabled=false}
 }
 // Sidenotes (Tufte): the first use of each glossary term gets a one-line gloss. CSS puts it in the margin
 // when the reading column is wide enough, or behind a tap-to-open number when it isn't.
