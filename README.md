@@ -1,6 +1,45 @@
+<p align="center"><img src="artifact/thumb.png" alt="Paper Lens: read papers like a researcher. Tap any word you don't know." width="760"></p>
+
 # Paper Lens
 
+**Paste any arXiv paper and get it explained like a researcher would. Tap any word you don't know.**
+
+<p>
+<img alt="Demo: coming soon" src="https://img.shields.io/badge/demo-coming_soon-lightgrey">
+<img alt="Runs on claude.ai or your own Mac" src="https://img.shields.io/badge/runs_on-claude.ai_%7C_your_Mac-0969da">
+<img alt="Tests: server and browser" src="https://img.shields.io/badge/tests-server_%2B_browser-2ea043">
+</p>
+
+<!-- DEMO: replace this comment with ![Paper Lens demo](docs/demo.gif) once recorded (keep it under 5 MB) -->
+
+## Why it exists
+
+Research papers are written for experts, so most people stall on the second paragraph. Paper Lens turns a paper into the parts a researcher looks for, explains every term down to the basics, and keeps what you learn in a notebook.
+
+## What you get
+
 Read arXiv papers like a researcher, fast. Paste a link or drop in a PDF and get the question, hypothesis, background, exactly what was done, why the experiment was designed that way, the key equations, figures and tables (with crops of the originals), results and limits. Tap any term for an explain-like-I'm-5 answer and the paper that introduced it, then keep going as deep as you like. Everything you read, ask and learn is saved in your notebook.
+
+## How it works
+
+```
+arXiv link or PDF -> pdf.js text + figure/table/equation regions
+                  -> pass 1: Claude writes the breakdown (question, method, results, limits)
+                  -> pass 2: Claude checks the cropped figures and equations
+                  -> tap any term: plain-language explanation + the paper that introduced it
+                  -> everything saved to your notebook
+```
+
+## Benchmarks
+
+| Metric | Result |
+|---|---|
+| Time from arXiv link to full breakdown (typical 10-page paper) | coming soon |
+| Figures and tables cropped and described per paper | coming soon |
+
+---
+
+## Run it
 
 **Two ways to run it:**
 
