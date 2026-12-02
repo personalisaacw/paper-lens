@@ -15,6 +15,7 @@ Goal (the owner's words): learn from the kinds of questions asked while reading,
 - The sample paper never counts.
 
 ## Learning
+- **Papers read** counts only papers read since learning began (`prefs/learn.since`, recorded the first time; or the first labelled question, if that's earlier), plus any older paper with a labelled question on it. Papers already in the notebook don't dilute the rates.
 - **A topic is learned** when it has at least 5 questions, across at least 3 papers, at 0.5 or more per paper read, making up at least 15 % of labelled questions. At most 3 topics are active at once, strongest first.
 - **Examples:** answers that scored 1.5 or more and weren't disliked, at most one per paper, best first. **Avoid notes** come from 👎 reasons given at least twice.
 

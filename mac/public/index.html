@@ -1577,15 +1577,24 @@ function splitTag(text){text=String(text||'');const m=text.match(TAG_RE);
  if(/^\s*\[\[/.test(text)&&!/\]\]/.test(text))return {text:'',t:'',r:''};return {text,t:'',r:''}}
 // Settings (synced with the notebook): topics turned off, hold-out on/off, reset time, per-topic retry time.
 let LEARN=LS.get('learnPrefs',null)||{off:{},holdout:true,resetAt:0,retry:{}};
-async function loadLearnPrefs(){const ref=labColl('prefs');if(!ref)return;try{const d=await timeout(ref.doc('learn').get(),10000);if(d.exists){const v=JSON.parse(JSON.stringify(d.data()));if((v._saved||0)>=(LEARN._saved||0)){LEARN=v;LS.set('learnPrefs',LEARN)}}}catch(e){}}
+// Loads the synced settings. The first time ever, it records when labelling began ("since"), so papers read
+// before then don't dilute the per-paper rates.
+async function loadLearnPrefs(){const ref=labColl('prefs');
+ if(ref){try{const d=await timeout(ref.doc('learn').get(),10000);if(d.exists){const v=JSON.parse(JSON.stringify(d.data()));if((v._saved||0)>=(LEARN._saved||0)){LEARN=v;LS.set('learnPrefs',LEARN)}}}catch(e){return}}
+ if(!LEARN.since){LEARN.since=Date.now();saveLearn()}}
 function saveLearn(){LEARN={...LEARN,_saved:Date.now()};LS.set('learnPrefs',LEARN);persist('prefs','learn',JSON.parse(JSON.stringify(LEARN)))}
 // Every question you asked on real papers, in order per paper, with the signals around each answer.
 function learnEvents(){
  const R0=LEARN.resetAt||0,all=Object.values(S.nodes).filter(n=>n&&n.bd&&n.fidelity!=='sample'),ev=[],papers=[];
+ // Learning began at the recorded start, or at the first labelled question if that is earlier (or nothing was recorded).
+ let first=Infinity;all.forEach(n=>[...chatsOf(n).flatMap(c=>c.qa||[]),...(n.talk?.qa||[])].forEach(x=>{if(x.t&&x.ts&&x.ts<first)first=x.ts}));
+ const start=Math.max(R0,Math.min(LEARN.since||Infinity,first));
  all.forEach(n=>{let list=[];
   chatsOf(n).forEach(c=>(c.qa||[]).forEach((x,i)=>list.push({x,n,chat:c.id,i,ts:x.ts||(c.ts||0)+i})));
   (n.talk?.qa||[]).forEach((x,i)=>list.push({x,n,chat:'talk',i,ts:x.ts||(n.talk.ts||0)+i}));
-  list=list.filter(e=>e.ts>=R0).sort((a,b)=>a.ts-b.ts);if((n.ts||0)>=R0||list.length)papers.push(n);
+  list=list.filter(e=>e.ts>=R0).sort((a,b)=>a.ts-b.ts);
+  // a paper counts as "read" if it was read after learning began, or if you asked a labelled question on it
+  if((n.ts||0)>=start||list.some(e=>e.x.t))papers.push(n);
   list.forEach((e,k)=>{const nx=list[k+1];e.settled=e.landed=e.missed=false;
    if(nx){if(nx.chat!==e.chat)e.settled=true;else if(nx.x.r==='new')e.settled=true;else if(nx.x.r==='build')e.landed=true;else if(nx.x.r==='repair'||nx.x.r==='same')e.missed=true}
    e.score=(e.x.f===1?3:e.x.f===-1?-3:0)+(e.x.k?2:0)+(e.settled?1.5:0)+(e.landed?1:0)-(e.missed?2:0);ev.push(e)})});
@@ -1669,7 +1678,7 @@ function renderLearnPanel(){
   const r=h('div','lrow');const top=h('div','ltop');top.appendChild(h('b',null,t.name));
   const st={none:'',gathering:'Gathering',learned:'Learned',checking:'Checking the effect',helping:'Helping','not helping':'Not helping'}[t.status];
   if(st)top.appendChild(h('span','lst '+t.status.replace(' ','-'),t.off?'Off':st));r.appendChild(top);
-  r.appendChild(h('p','note',t.count+' question'+(t.count===1?'':'s')+' across '+t.papers+' paper'+(t.papers===1?'':'s')+' · '+t.rate.toFixed(1)+' per paper read'));
+  r.appendChild(h('p','note',t.count+' question'+(t.count===1?'':'s')+' across '+t.papers+' paper'+(t.papers===1?'':'s')+' · '+t.rate.toFixed(1)+' per paper read since learning began'));
   if(t.effect){const e=t.effect;r.appendChild(h('p','note',t.status==='helping'?'Since summaries put this first: '+e.rA.toFixed(1)+' questions per paper ('+e.adapted+' papers) vs '+e.rB.toFixed(1)+' on '+e.vs+' ('+e.base+').'
     :t.status==='not helping'?'Putting this first did not reduce your questions ('+e.rA.toFixed(1)+' vs '+e.rB.toFixed(1)+' per paper), so summaries no longer change for it.'
     :'Summaries put this first on '+e.adapted+' paper'+(e.adapted===1?'':'s')+'. The effect is shown after 3, compared with '+e.vs+'.'))}
@@ -1684,7 +1693,7 @@ function renderLearnPanel(){
  ho.append(cb,' Leave 1 in 5 new papers unchanged, so Paper Lens can check that this really helps');box.appendChild(ho);
  const rs=h('p');const rb=h('button','linkbtn','Reset learning');rb.type='button';rs.appendChild(rb);box.appendChild(rs);
  rb.onclick=()=>{rs.textContent='';rs.append('Start learning from scratch? Your papers and chats are kept. ');const y=h('button','linkbtn','Reset');y.type='button';const n=h('button','linkbtn','Keep');n.type='button';rs.append(y,' · ',n);
-  n.onclick=()=>renderLearnPanel();y.onclick=()=>{LEARN={off:{},holdout:LEARN.holdout,resetAt:Date.now(),retry:{}};saveLearn();renderLearnPanel()}};
+  n.onclick=()=>renderLearnPanel();y.onclick=()=>{LEARN={off:{},holdout:LEARN.holdout,since:LEARN.since,resetAt:Date.now(),retry:{}};saveLearn();renderLearnPanel()}};
 }
 // Sidenotes (Tufte): the first use of each glossary term gets a one-line gloss. CSS puts it in the margin
 // when the reading column is wide enough, or behind a tap-to-open number when it isn't.

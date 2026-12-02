@@ -165,3 +165,5 @@ See `design/research/learning.md` for the full design.
 - **Adapted papers:** the summary prompt gets a reader profile and examples, and the learned sections come straight after the question, with an "Arranged for how you read" note.
 - **Held-out papers** are unchanged and serve as the comparison.
 - **Tests:** 17 new checks covering labels (also while streaming), ratings, highlight chats, chain signals, learning thresholds, examples, prompt profile, hold-out, layout order, verification against held-out papers, and the panel controls.
+
+- **Fix:** "papers read" now counts only papers read since learning began, plus older papers with labelled questions. Before, every paper already in the notebook counted, so with 30 old papers a topic needed 15 questions instead of 5. The start time is saved in `prefs/learn.since` the first time and kept on reset. 1 new check: 12 older papers with no labelled questions don't change the rate.

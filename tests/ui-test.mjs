@@ -193,15 +193,17 @@ try {
         mk('L2', T + 10, [{ id: 'c3', ts: T + 10, qa: [qa('Why this baseline?', 'why', 'new', T + 11), qa('Why warm-up?', 'why', 'new', T + 12, { f: 1 })] }]);
         mk('L3', T + 20, [{ id: 'c4', ts: T + 20, qa: [qa('Why these metrics?', 'why', 'new', T + 21)] }]);
         mk('L4', T + 30, []);
+        for (let i = 0; i < 12; i++) mk('OLD' + i, 1000 + i, []); // papers read before labelling began, no labelled questions
         const L = computeLearning(), ev = learnEvents().ev, by = q => ev.find(e => e.x.q === q), why = L.topics.find(t => t.key === 'why');
         const r0 = Math.random; Math.random = () => .5; const plan = learnPlan(); Math.random = () => .1; const held = learnPlan(); Math.random = r0;
-        return { missed: by('Why this data?').missed, settled: by('What do you mean?').settled, endNone: ['Why this optimiser?', 'Why warm-up?'].every(q => !by(q).settled && !by(q).missed && !by(q).landed), crossChat: by('How many layers?').settled === true,
+        return { N: L.N, rate: why.rate, missed: by('Why this data?').missed, settled: by('What do you mean?').settled, endNone: ['Why this optimiser?', 'Why warm-up?'].every(q => !by(q).settled && !by(q).missed && !by(q).landed), crossChat: by('How many layers?').settled === true,
           count: why.count, papers: why.papers, learned: why.learned, active: L.active.map(t => t.key), ex: L.examples(['why'], 3).map(e => e.x.q),
           plan: plan && { holdout: plan.meta.holdout, topics: plan.meta.topics, profile: /READER PROFILE/.test(plan.reader) && /never their facts/.test(plan.reader) && /Q: Why warm-up\?/.test(plan.reader) },
           held: held && { holdout: held.meta.holdout, reader: held.reader }, head: /READER PROFILE/.test(bdHead({ fidelity: 'text', reader: plan ? plan.reader : '' })) }; });
       ok('a repair marks the answer before it as missed; moving on marks the chain’s last answer settled', lp.missed && lp.settled, JSON.stringify(lp));
       ok('the last question on a paper is no signal (closing the app counts for nothing)', lp.endNone, JSON.stringify(lp));
       ok('asking in another chat on the same paper settles the previous chain', lp.crossChat);
+      ok('papers read before labelling began don\u2019t count as papers read', lp.N === 4 && lp.rate === 1.5, JSON.stringify({ N: lp.N, rate: lp.rate }));
       ok('a topic is learned from enough evidence across papers', lp.count === 6 && lp.papers === 3 && lp.learned && lp.active.includes('why'), JSON.stringify(lp));
       ok('liked and settled answers become examples, one per paper', lp.ex[0] === 'Why warm-up?' && new Set(lp.ex).size === lp.ex.length, JSON.stringify(lp.ex));
       ok('a new paper gets the reader profile with examples in its summary prompt', lp.plan && !lp.plan.holdout && lp.plan.profile && lp.head, JSON.stringify(lp.plan));
@@ -224,7 +226,7 @@ try {
         const hold = box.querySelector('.lcheck input').checked; return { helping: /Helping/.test(txt) && /questions per paper/.test(txt), name: /Why they set it up that way/.test(txt), off, hold, chip: box.querySelector('.lst.helping, .lst')?.textContent }; });
       ok('the Notebook shows what was learned and whether it helps', pn.helping && pn.name, JSON.stringify(pn));
       ok('you can stop using a learned topic, and the hold-out is on by default', pn.off && pn.hold, JSON.stringify(pn));
-      await q(() => { const S = window.__paperLens.state; ['L1', 'L2', 'L3', 'L4', 'A1', 'A2', 'A3', 'H1', 'H2'].forEach(k => delete S.nodes[k]); window.__paperLens.learn = { off: {}, holdout: true, resetAt: 0, retry: {} }; localStorage.clear(); setTab('reader'); renderNode(); }); await sleep(100);
+      await q(() => { const S = window.__paperLens.state; Object.keys(S.nodes).filter(k => /^(L\d|A\d|H\d|OLD\d+)$/.test(k)).forEach(k => delete S.nodes[k]); window.__paperLens.learn = { off: {}, holdout: true, resetAt: 0, retry: {} }; localStorage.clear(); setTab('reader'); renderNode(); }); await sleep(100);
     }
 
     // Layout sanity
