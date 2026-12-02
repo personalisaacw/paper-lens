@@ -1,0 +1,363 @@
+{
+ "desktop1440": {
+  "sidenoteCount": 0,
+  "leftCol": {
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "20px",
+   "lineHeight": "32px",
+   "color": "rgb(0, 0, 0)",
+   "textAlign": "start",
+   "hyphens": "manual",
+   "padding": "0px",
+   "borderTop": "0px none rgb(0, 0, 0)",
+   "borderLeft": "0px none rgb(0, 0, 0)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "rightCol": {
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "20px",
+   "lineHeight": "32px",
+   "color": "rgb(0, 0, 0)",
+   "textAlign": "start",
+   "hyphens": "manual",
+   "padding": "0px",
+   "borderTop": "0px none rgb(0, 0, 0)",
+   "borderLeft": "0px none rgb(0, 0, 0)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "sidenotes": [],
+  "sidenoteInner": {
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "17px",
+   "lineHeight": "26px",
+   "color": "rgb(0, 0, 0)",
+   "textAlign": "start",
+   "hyphens": "manual",
+   "padding": "0px",
+   "borderTop": "0px none rgb(0, 0, 0)",
+   "borderLeft": "0px none rgb(0, 0, 0)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "sidenoteNum": {
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "17px",
+   "lineHeight": "26px",
+   "color": "rgb(51, 51, 51)",
+   "textAlign": "start",
+   "hyphens": "manual",
+   "padding": "0px",
+   "borderTop": "1px dotted rgb(170, 170, 170)",
+   "borderLeft": "1px dotted rgb(170, 170, 170)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "bodyP": {
+   "rect": {
+    "x": 661,
+    "y": 527,
+    "w": 481,
+    "h": 248
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "19px",
+   "lineHeight": "31px",
+   "color": "rgb(0, 0, 0)",
+   "textAlign": "justify",
+   "hyphens": "auto",
+   "padding": "0px",
+   "borderTop": "0px none rgb(0, 0, 0)",
+   "borderLeft": "0px none rgb(0, 0, 0)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "markdownBody": {
+   "rect": {
+    "x": 273,
+    "y": 415,
+    "w": 895,
+    "h": 34417
+   },
+   "maxWidth": "none",
+   "width": "895px"
+  },
+  "marker": {
+   "rect": {
+    "x": 309,
+    "y": 2286,
+    "w": 11,
+    "h": 28
+   },
+   "fontSize": "20px",
+   "verticalAlign": "super",
+   "padding": "0px 1px",
+   "color": "rgb(51, 51, 51)",
+   "lineHeight": "6px"
+  },
+  "hoverPopup": {
+   "cls": "logo has-content spawns-popup",
+   "rect": {
+    "x": 173,
+    "y": -2016,
+    "w": 85,
+    "h": 99
+   },
+   "fontSize": "20px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(136, 136, 136)",
+   "shadow": "none"
+  }
+ },
+ "desktop1920": {
+  "sidenoteCount": 11,
+  "leftCol": {
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "20px",
+   "lineHeight": "32px",
+   "color": "rgb(0, 0, 0)",
+   "textAlign": "start",
+   "hyphens": "manual",
+   "padding": "0px",
+   "borderTop": "0px none rgb(0, 0, 0)",
+   "borderLeft": "0px none rgb(0, 0, 0)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "rightCol": {
+   "rect": {
+    "x": 1472,
+    "y": 415,
+    "w": 397,
+    "h": 34597
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "20px",
+   "lineHeight": "32px",
+   "color": "rgb(0, 0, 0)",
+   "textAlign": "start",
+   "hyphens": "manual",
+   "padding": "0px",
+   "borderTop": "0px none rgb(0, 0, 0)",
+   "borderLeft": "0px none rgb(0, 0, 0)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "sidenotes": [
+   {
+    "rect": {
+     "x": 1472,
+     "y": 2289,
+     "w": 397,
+     "h": 79
+    },
+    "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+    "fontSize": "17px",
+    "lineHeight": "26px",
+    "color": "rgb(0, 0, 0)",
+    "textAlign": "start",
+    "hyphens": "manual",
+    "padding": "34px 0px 0px",
+    "borderTop": "0px none rgb(0, 0, 0)",
+    "borderLeft": "0px none rgb(0, 0, 0)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "cls": "sidenote",
+    "text": ""
+   },
+   {
+    "rect": {
+     "x": 1472,
+     "y": 2732,
+     "w": 397,
+     "h": 79
+    },
+    "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+    "fontSize": "17px",
+    "lineHeight": "26px",
+    "color": "rgb(0, 0, 0)",
+    "textAlign": "start",
+    "hyphens": "manual",
+    "padding": "34px 0px 0px",
+    "borderTop": "0px none rgb(0, 0, 0)",
+    "borderLeft": "0px none rgb(0, 0, 0)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "cls": "sidenote",
+    "text": ""
+   },
+   {
+    "rect": {
+     "x": 1472,
+     "y": 2871,
+     "w": 397,
+     "h": 79
+    },
+    "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+    "fontSize": "17px",
+    "lineHeight": "26px",
+    "color": "rgb(0, 0, 0)",
+    "textAlign": "start",
+    "hyphens": "manual",
+    "padding": "34px 0px 0px",
+    "borderTop": "0px none rgb(0, 0, 0)",
+    "borderLeft": "0px none rgb(0, 0, 0)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "cls": "sidenote",
+    "text": ""
+   },
+   {
+    "rect": {
+     "x": 1472,
+     "y": 3010,
+     "w": 397,
+     "h": 79
+    },
+    "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+    "fontSize": "17px",
+    "lineHeight": "26px",
+    "color": "rgb(0, 0, 0)",
+    "textAlign": "start",
+    "hyphens": "manual",
+    "padding": "34px 0px 0px",
+    "borderTop": "0px none rgb(0, 0, 0)",
+    "borderLeft": "0px none rgb(0, 0, 0)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "cls": "sidenote",
+    "text": ""
+   }
+  ],
+  "sidenoteInner": {
+   "rect": {
+    "x": 1472,
+    "y": 2333,
+    "w": 397,
+    "h": 26
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "17px",
+   "lineHeight": "26px",
+   "color": "rgb(0, 0, 0)",
+   "textAlign": "start",
+   "hyphens": "manual",
+   "padding": "0px",
+   "borderTop": "0px none rgb(0, 0, 0)",
+   "borderLeft": "0px none rgb(0, 0, 0)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "sidenoteNum": {
+   "rect": {
+    "x": 1472,
+    "y": 2288,
+    "w": 36,
+    "h": 35
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "17px",
+   "lineHeight": "26px",
+   "color": "rgb(51, 51, 51)",
+   "textAlign": "start",
+   "hyphens": "manual",
+   "padding": "0px",
+   "borderTop": "1px dotted rgb(170, 170, 170)",
+   "borderLeft": "1px dotted rgb(170, 170, 170)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "bodyP": {
+   "rect": {
+    "x": 901,
+    "y": 527,
+    "w": 481,
+    "h": 248
+   },
+   "fontFamily": "\"Source Serif 4\", \"Apple Garamond\", Baskerville, \"Libre Baskerville\", \"Droid Serif\", \"Times New Roman\", Times, serif, \"Noto Emoji\", Quivira",
+   "fontSize": "19px",
+   "lineHeight": "31px",
+   "color": "rgb(0, 0, 0)",
+   "textAlign": "justify",
+   "hyphens": "auto",
+   "padding": "0px",
+   "borderTop": "0px none rgb(0, 0, 0)",
+   "borderLeft": "0px none rgb(0, 0, 0)",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "markdownBody": {
+   "rect": {
+    "x": 513,
+    "y": 415,
+    "w": 895,
+    "h": 34597
+   },
+   "maxWidth": "none",
+   "width": "895px"
+  },
+  "marker": {
+   "rect": {
+    "x": 549,
+    "y": 2286,
+    "w": 11,
+    "h": 28
+   },
+   "fontSize": "20px",
+   "verticalAlign": "super",
+   "padding": "0px 1px",
+   "color": "rgb(51, 51, 51)",
+   "lineHeight": "6px"
+  },
+  "hoverPopup": {
+   "cls": "logo has-content spawns-popup",
+   "rect": {
+    "x": 413,
+    "y": -2019,
+    "w": 85,
+    "h": 99
+   },
+   "fontSize": "20px",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "0px none rgb(136, 136, 136)",
+   "shadow": "none"
+  }
+ },
+ "phoneMarker": {
+  "count": 32,
+  "sidenotesVisible": 0,
+  "href": "https://gwern.net/design#fn1",
+  "text": "⁠1⁠",
+  "rect": {
+   "w": 10.2,
+   "h": 25
+  },
+  "fontSize": "18px",
+  "padding": "0px 0.9px",
+  "margin": "0px 0px 0px 2.25px"
+ },
+ "phoneAfter": {
+  "urlChanged": true,
+  "url": "https://gwern.net/design#;fnref1",
+  "scrollY": 3298,
+  "popCount": 0,
+  "pop": null
+ }
+}

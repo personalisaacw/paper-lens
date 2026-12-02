@@ -10,3 +10,7 @@ node_modules/
 .wrangler/
 dist/
 __pycache__/
+
+# local tool output
+.playwright-mcp/
+tests/package-lock.json

@@ -1,6 +1,6 @@
 # Paper Lens: notes for Claude Code
 
-Paper Lens is a personal app for learning from arXiv papers fast. You paste a link or upload a PDF and get a newcomer-friendly breakdown: question, hypothesis, background, protocol, design rationale, equations, figures and tables (with crops), results and limits. Tap any term for a plain-language explanation and the paper that introduced it, recursively. A notebook keeps the papers, terms, highlight chats and explanations.
+Paper Lens is a personal app for learning from arXiv papers fast. You paste a link or upload a PDF and get a newcomer-friendly breakdown: question, hypothesis, background, protocol, design rationale, equations, figures and tables (with crops), results, conclusion (the authors' take and how it fits other research) and limits. Tap any term for a plain-language explanation and the paper that introduced it, recursively. A notebook keeps the papers, terms, highlight chats and explanations.
 
 It runs in two places from **one source file**:
 
@@ -78,6 +78,13 @@ Models come from `PL_MODEL_QUICK` / `DEFAULT` / `COMPLEX` (haiku / sonnet / opus
 **Rendering.** MathJax 3 (tex-svg) renders the maths. Highlight-to-ask keeps maths via `texText` / `selectionTex`.
 
 **Storage.** Each record has a `_saved` timestamp and the newer copy wins. Failed saves are queued (`SYNC.pending`) and retried. Paper text is chunked into the `texts` collection. Notebook → Back up / Restore exports and imports everything as JSON.
+
+**Learning how the owner reads** (`design/research/learning.md`).
+- Every assistant and highlight-chat answer starts with a hidden `[[topic: T; follows: F]]` line (`TAG_RULE`). `splitTag` strips it, also while streaming, and saves `t`/`r` on the question.
+- 👍/👎 (`f`, `why`) and copy/share (`k`) are saved on the question too, so all the evidence lives on the papers and syncs and backs up with them.
+- `computeLearning()` derives everything from those papers: chains, topics, examples and the measured effect.
+- `learnPlan()` decides at read time whether a paper is adapted or held out (1 in 5) and records `bd.adapt`. `adaptOrder()` moves the learned sections up.
+- Settings live in the `prefs/learn` record.
 
 **Gotchas.**
 - Docs loaded from the artifact db are frozen, so clone them before mutating.

@@ -1,0 +1,2646 @@
+{
+ "controls": [
+  {
+   "tag": "BUTTON",
+   "text": "Sign In",
+   "aria": "Sign In",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--no-ico",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Create Free Account",
+   "aria": "Create Free Account",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--no-ico",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Navigate Paper",
+   "aria": "Navigate Paper",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "Download\n(opens in a new tab)",
+   "aria": null,
+   "cls": "",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Download",
+   "aria": "Download PDF",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Share",
+   "aria": "Copy a shareable link to your clipboard",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Zoom Out",
+   "cls": "reader__zoom-btn zoom-out ",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Zoom In",
+   "cls": "reader__zoom-btn zoom-in ",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "100%",
+   "aria": "Zoom Options",
+   "cls": "cl-button cl-button--has-arrow-divider cl-button--not-icon-only cl-button--no-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Save To Library",
+   "aria": "Save to Library",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Create Alert",
+   "aria": "Subscribe to email alerts for citations of this paper",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Cite",
+   "aria": "Cite this paper",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "About",
+   "aria": null,
+   "cls": "reader__link link-button--no-underline link-button--in-new-tab",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "About",
+   "aria": "About Semantic Reader",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Give Feedback",
+   "aria": "Give Feedback",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Skimming Assist",
+   "aria": "Highlight key points of this paper",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Citation Cards",
+   "aria": "Citation Cards",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "13",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 13",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "7",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 7",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "35",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 35",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "5",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 5",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "24",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 24",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "15",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 15",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "21",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 21",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "32",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 32",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "19",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 19",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "27",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 27",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "16",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 16",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "18",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 18",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "12",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 12",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "4",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 4",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "27",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 27",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "28",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 28",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "22",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 22",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "34",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 34",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "17",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 17",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "18",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 18",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "5",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 5",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "35",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 35",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "10",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 10",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "11",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 11",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "1",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 1",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "3",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 3",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "30",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 30",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "12",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 12",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "31",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 31",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "18",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 18",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "6",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 6",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "3",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 3",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "20",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 20",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "18",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 18",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "39",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 39",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "32",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 32",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "39",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 39",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "33",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 33",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "36",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 36",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "25",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 25",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "29",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 29",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "40",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 40",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "8",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 8",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "40",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 40",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "14",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 14",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "26",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 26",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "23",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 23",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "8",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 8",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "8",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 8",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "29",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 29",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  }
+ ],
+ "skimClicked": "Skimming Assist",
+ "afterSkim": [
+  {
+   "tag": "BUTTON",
+   "text": "Sign In",
+   "aria": "Sign In",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--no-ico",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Create Free Account",
+   "aria": "Create Free Account",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--no-ico",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Navigate Paper",
+   "aria": "Navigate Paper",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "Download\n(opens in a new tab)",
+   "aria": null,
+   "cls": "",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Download",
+   "aria": "Download PDF",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Share",
+   "aria": "Copy a shareable link to your clipboard",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Zoom Out",
+   "cls": "reader__zoom-btn zoom-out ",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Zoom In",
+   "cls": "reader__zoom-btn zoom-in ",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "100%",
+   "aria": "Zoom Options",
+   "cls": "cl-button cl-button--has-arrow-divider cl-button--not-icon-only cl-button--no-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Save To Library",
+   "aria": "Save to Library",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Create Alert",
+   "aria": "Subscribe to email alerts for citations of this paper",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Cite",
+   "aria": "Cite this paper",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "About",
+   "aria": null,
+   "cls": "reader__link link-button--no-underline link-button--in-new-tab",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "About",
+   "aria": "About Semantic Reader",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Give Feedback",
+   "aria": "Give Feedback",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--has-ic",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Highlight key points of this paper",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--is-icon-only cl-button--has-ico",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Cards",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--is-icon-only cl-button--has-ico",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Close Skimming panel",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--is-icon-only cl-button--has-ico",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Back",
+   "aria": null,
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--no-ico",
+   "checked": null
+  },
+  {
+   "tag": "INPUT",
+   "text": "",
+   "aria": "Goals",
+   "cls": "cl-checkbox-input__input",
+   "checked": "false"
+  },
+  {
+   "tag": "INPUT",
+   "text": "",
+   "aria": "Methods",
+   "cls": "cl-checkbox-input__input",
+   "checked": "false"
+  },
+  {
+   "tag": "INPUT",
+   "text": "",
+   "aria": "Results",
+   "cls": "cl-checkbox-input__input",
+   "checked": "false"
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Few Highlights",
+   "aria": null,
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--no-ico",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Contact Us",
+   "aria": "If you have feedback on this experience, contact us",
+   "cls": "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--no-ico",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "FAQ: What are skimming highlights",
+   "cls": "reader__skimming-panel__faq-link link-button--no-underline link-button--in-new-t",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "13",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 13",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "7",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 7",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "35",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 35",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "5",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 5",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "24",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 24",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "15",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 15",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "21",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 21",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "32",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 32",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "19",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 19",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "27",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 27",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "16",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 16",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "18",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 18",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "12",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 12",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "4",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 4",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "27",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 27",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "28",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 28",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "22",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 22",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "34",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 34",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "17",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 17",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "18",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 18",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "5",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 5",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "35",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 35",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "10",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 10",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "11",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 11",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "1",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 1",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "3",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 3",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "2",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 2",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "30",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 30",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "12",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 12",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "31",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 31",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "18",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 18",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "6",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 6",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "3",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 3",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "20",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 20",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "18",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 18",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "39",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 39",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "32",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 32",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "39",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 39",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "33",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 33",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "36",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 36",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "38",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 38",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "9",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 9",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "25",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 25",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "29",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 29",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "40",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 40",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "8",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 8",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "40",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 40",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "14",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 14",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "26",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 26",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "23",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 23",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "8",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 8",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "8",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 8",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "37",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 37",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "aria": "29",
+   "cls": "internalLink",
+   "checked": null
+  },
+  {
+   "tag": "BUTTON",
+   "text": "",
+   "aria": "Citation Card: 29",
+   "cls": "reader__citation-a11y-trigger",
+   "checked": null
+  }
+ ],
+ "signInPrompt": [],
+ "toggles": [
+  {
+   "label": "",
+   "aria": null,
+   "checked": false
+  },
+  {
+   "label": "",
+   "aria": "Goals",
+   "checked": false
+  },
+  {
+   "label": "",
+   "aria": "Methods",
+   "checked": false
+  },
+  {
+   "label": "",
+   "aria": "Results",
+   "checked": false
+  },
+  {
+   "label": "",
+   "aria": null,
+   "checked": true
+  }
+ ],
+ "enableClicked": true,
+ "togglesAfter": [
+  {
+   "aria": null,
+   "checked": true
+  },
+  {
+   "aria": "Goals",
+   "checked": true
+  },
+  {
+   "aria": "Methods",
+   "checked": true
+  },
+  {
+   "aria": "Results",
+   "checked": true
+  },
+  {
+   "aria": null,
+   "checked": true
+  }
+ ],
+ "highlights": {
+  "count": 281,
+  "groups": [
+   [
+    "[object SVGAnimatedString] | bg rgba(0, 0, 0, 0) | border 0px none rgb(156, 196, 255) | op 1",
+    1
+   ],
+   [
+    "pdf-reader__side-panel reader__skimming-panel reader__widget-panel__content | bg rgb(255, 255, 255) | border 0px none rgb(46, 65, 79) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-panel__header-description | bg rgba(0, 0, 0, 0) | border 0px none rgb(83, 100, 121) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-panel__content | bg rgba(0, 0, 0, 0) | border 0px none rgb(46, 65, 79) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-panel__example reader__skimming-box | bg rgba(0, 0, 0, 0) | border 0px none rgb(83, 100, 121) | op 1",
+    3
+   ],
+   [
+    "reader__skimming-panel__example-text reader__skimming-highlights reader__skimmin | bg rgba(0, 177, 253, 0.1) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-panel__example-text reader__skimming-highlights reader__skimmin | bg rgba(254, 97, 0, 0.1) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-panel__example-text reader__skimming-highlights reader__skimmin | bg rgba(220, 38, 127, 0.1) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-panel__example | bg rgba(0, 0, 0, 0) | border 0px none rgb(0, 0, 0) | op 1",
+    3
+   ],
+   [
+    "reader__skimming-box | bg rgba(0, 0, 0, 0) | border 0px none rgb(0, 0, 0) | op 1",
+    9
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--objective reader__skimming-c | bg rgba(0, 177, 253, 0.8) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--method reader__skimming-colo | bg rgba(254, 97, 0, 0.8) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--result reader__skimming-colo | bg rgba(220, 38, 127, 0.8) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--objective reader__skimming-c | bg rgba(0, 177, 253, 0.22) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--method reader__skimming-colo | bg rgba(254, 97, 0, 0.22) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--result reader__skimming-colo | bg rgba(220, 38, 127, 0.22) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--objective reader__skimming-c | bg rgba(0, 177, 253, 0.1) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--method reader__skimming-colo | bg rgba(254, 97, 0, 0.1) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-highlights reader__skimming-color--result reader__skimming-colo | bg rgba(220, 38, 127, 0.1) | border 0px none rgb(0, 0, 0) | op 1",
+    1
+   ],
+   [
+    "reader__widget-panel__footer reader__skimming-panel__footer | bg rgb(255, 255, 255) | border 0px none rgb(83, 100, 121) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-panel__footer-description | bg rgba(0, 0, 0, 0) | border 0px none rgb(83, 100, 121) | op 1",
+    1
+   ],
+   [
+    "cl-button cl-button--no-arrow-divider cl-button--not-icon-only cl-button--no-ico | bg rgba(0, 0, 0, 0) | border 0px none rgb(83, 100, 121) | op 1",
+    1
+   ],
+   [
+    "reader__skimming-panel__faq-link link-button--no-underline link-button--in-new-t | bg rgba(0, 0, 0, 0) | border 0px none rgb(24, 87, 182) | op 1",
+    1
+   ],
+   [
+    "pdf-reader__overlay-bounding-box pdf-reader__overlay-bounding-box-highlighted re | bg rgba(0, 177, 253, 0.1) | border 0px none rgb(46, 65, 79) | op 1",
+    17
+   ],
+   [
+    "pdf-reader__overlay-bounding-box pdf-reader__overlay-bounding-box-highlighted re | bg rgba(220, 38, 127, 0.1) | border 0px none rgb(46, 65, 79) | op 1",
+    13
+   ]
+  ]
+ },
+ "pageHighlights": {
+  "count": 218,
+  "groups": [
+   [
+    "reader__skimming-box | bg rgba(0, 0, 0, 0) | color rgb(46, 65, 79) | border 0px none rgb(46, 65, 79) | font 14px 400 none",
+    95
+   ],
+   [
+    "pdf-reader__overlay-bounding-box pdf-reader__overlay-bounding-box-highlighted reader__skim | bg rgba(0, 177, 253, 0.1) | color rgb(46, 65, 79) | border 0px none rgb(46, 65, 79) | font 14px 400 none",
+    17
+   ],
+   [
+    "pdf-reader__overlay-bounding-box pdf-reader__overlay-bounding-box-highlighted reader__skim | bg rgba(220, 38, 127, 0.1) | color rgb(46, 65, 79) | border 0px none rgb(46, 65, 79) | font 14px 400 none",
+    13
+   ],
+   [
+    "pdf-reader__arrow-flag reader__skimming__arrow-flag reader__skimming-color--objective read | bg rgba(0, 0, 0, 0) | color rgb(46, 65, 79) | border 0px none rgb(46, 65, 79) | font 14px 400 none",
+    5
+   ],
+   [
+    "pdf-reader__arrow-flag reader__skimming__arrow-flag reader__skimming-color--result reader_ | bg rgba(0, 0, 0, 0) | color rgb(46, 65, 79) | border 0px none rgb(46, 65, 79) | font 14px 400 none",
+    5
+   ],
+   [
+    "pdf-reader__overlay-bounding-box pdf-reader__overlay-bounding-box-highlighted reader__skim | bg rgba(254, 97, 0, 0.1) | color rgb(46, 65, 79) | border 0px none rgb(46, 65, 79) | font 14px 400 none",
+    64
+   ],
+   [
+    "pdf-reader__arrow-flag reader__skimming__arrow-flag reader__skimming-color--method reader_ | bg rgba(0, 0, 0, 0) | color rgb(46, 65, 79) | border 0px none rgb(46, 65, 79) | font 14px 400 none",
+    19
+   ]
+  ],
+  "flagText": "Goal"
+ },
+ "citeTarget": {
+  "count": 95,
+  "aria": "13",
+  "x": 560.2408752441406,
+  "y": 450.4181213378906,
+  "w": 13.3,
+  "h": 9.1,
+  "bg": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(24, 87, 182)",
+  "outline": "rgb(24, 87, 182) none 3px"
+ },
+ "card": {
+  "cls": "cl-popover__content",
+  "rect": {
+   "x": 156,
+   "y": 468,
+   "w": 420,
+   "h": 415
+  },
+  "bg": "rgb(255, 255, 255)",
+  "border": "4px solid rgb(24, 87, 182)",
+  "radius": "0px",
+  "shadow": "none",
+  "font": "Roboto, \"Helvetica Neue\", Arial, sans-serif",
+  "fontSize": "14px",
+  "text": "Long Short-Term Memory\nS. HochreiterJ. Schmidhuber\nNeural Computation\n1 November 1997\nTLDR\n A novel, efficient, gradient based method called long short-term memory (LSTM) is introduced, which can learn to bridge minimal time lags in excess of 1000 discrete-time steps by enforcing constant error flow"
+ }
+}

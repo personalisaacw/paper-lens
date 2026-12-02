@@ -1,0 +1,659 @@
+{
+ "url": "https://ourworldindata.org/latest?type=data-insight",
+ "expanded": {
+  "parts": {
+   "pageBg": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgb(247, 247, 247)",
+    "padding": "0px 0px 56px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "0px 16px",
+    "display": "grid",
+    "gridTemplateColumns": "0px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 0px",
+    "rect": [
+     0,
+     68,
+     390,
+     23842
+    ],
+    "text": "Latest\n\nOur latest articles, data updates, and announcements\n\nAll\nEner"
+   },
+   "header": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "padding": "24px 0px",
+    "margin": "0px 0px 16px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "0px 16px",
+    "display": "grid",
+    "gridTemplateColumns": "0px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 15.1562px 0px",
+    "rect": [
+     0,
+     68,
+     390,
+     132
+    ],
+    "text": "Latest\n\nOur latest articles, data updates, and announcements"
+   },
+   "article": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px 16px 40px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "rect": [
+     16,
+     337,
+     358,
+     1162
+    ],
+    "text": "DATA INSIGHT\n\nNOVEMBER 27\n\nThe US and EU have sharply reduced emission"
+   },
+   "meta": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px 0px 8px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "flex",
+    "gridTemplateColumns": "none",
+    "rect": [
+     16,
+     337,
+     358,
+     17
+    ],
+    "text": "DATA INSIGHT\n\nNOVEMBER 27"
+   },
+   "metaType": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "10px",
+    "lineHeight": "12.5px",
+    "fontWeight": "900",
+    "letterSpacing": "1px",
+    "textTransform": "uppercase",
+    "color": "rgb(66, 101, 145)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(66, 101, 145)",
+    "borderBottom": "0px none rgb(66, 101, 145)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(66, 101, 145) none 3px",
+    "gap": "4px",
+    "display": "flex",
+    "gridTemplateColumns": "none",
+    "rect": [
+     16,
+     339,
+     93,
+     13
+    ],
+    "text": "DATA INSIGHT"
+   },
+   "metaTag": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "10px",
+    "lineHeight": "12.5px",
+    "fontWeight": "900",
+    "letterSpacing": "1px",
+    "textTransform": "uppercase",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "none",
+    "gridTemplateColumns": "none",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "text": "Health"
+   },
+   "metaDate": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "10px",
+    "lineHeight": "12.5px",
+    "fontWeight": "900",
+    "letterSpacing": "1px",
+    "textTransform": "uppercase",
+    "color": "rgb(66, 101, 145)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px 0px 4px",
+    "borderTop": "0px none rgb(66, 101, 145)",
+    "borderBottom": "0px none rgb(66, 101, 145)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(66, 101, 145) none 3px",
+    "gap": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "rect": [
+     279,
+     337,
+     95,
+     13
+    ],
+    "text": "NOVEMBER 27"
+   },
+   "card": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgb(219, 229, 240)",
+    "padding": "16px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "rect": [
+     16,
+     362,
+     358,
+     1138
+    ],
+    "text": "The US and EU have sharply reduced emissions of sulfur dioxide, one of"
+   },
+   "title": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "18px",
+    "lineHeight": "27.9px",
+    "fontWeight": "700",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px 0px 8px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "rect": [
+     32,
+     378,
+     326,
+     84
+    ],
+    "text": "The US and EU have sharply reduced emissions of sulfur dioxide, one of"
+   },
+   "byline": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "14px",
+    "lineHeight": "21px",
+    "fontWeight": "500",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(66, 101, 145)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px 0px 16px",
+    "borderTop": "0px none rgb(66, 101, 145)",
+    "borderBottom": "0px none rgb(66, 101, 145)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(66, 101, 145) none 3px",
+    "gap": "4px 16px",
+    "display": "flex",
+    "gridTemplateColumns": "none",
+    "rect": [
+     32,
+     470,
+     326,
+     24
+    ],
+    "text": "Esteban Ortiz-Ospina"
+   },
+   "image": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px 0px 16px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "rect": [
+     32,
+     510,
+     326,
+     326
+    ],
+    "text": ""
+   },
+   "imageImg": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(235, 238, 242) solid 1px",
+    "gap": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "rect": [
+     32,
+     510,
+     326,
+     326
+    ],
+    "text": ""
+   },
+   "blocks": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "rect": [
+     32,
+     852,
+     326,
+     584
+    ],
+    "text": "Acid rain was one of the biggest environmental problems in the news wh"
+   },
+   "p": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "14px",
+    "lineHeight": "21px",
+    "fontWeight": "500",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px 0px 16px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "block",
+    "gridTemplateColumns": "none",
+    "rect": [
+     32,
+     852,
+     326,
+     63
+    ],
+    "text": "Acid rain was one of the biggest environmental problems in the news wh"
+   },
+   "cta": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "14px",
+    "lineHeight": "21px",
+    "fontWeight": "700",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "inline",
+    "gridTemplateColumns": "none",
+    "rect": [
+     32,
+     1333,
+     320,
+     101
+    ],
+    "text": "My colleague Hannah Ritchie wrote an article on air pollution, where s"
+   },
+   "copy": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "14px",
+    "lineHeight": "21px",
+    "fontWeight": "700",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(66, 101, 145)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "4px 0px",
+    "margin": "16px 0px 0px 246.234px",
+    "borderTop": "0px none rgb(66, 101, 145)",
+    "borderBottom": "0px none rgb(66, 101, 145)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(66, 101, 145) none 3px",
+    "gap": "8px",
+    "display": "flex",
+    "gridTemplateColumns": "none",
+    "rect": [
+     278,
+     1452,
+     80,
+     32
+    ],
+    "text": "Copy link"
+   },
+   "pill": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "12px",
+    "lineHeight": "15.96px",
+    "fontWeight": "500",
+    "letterSpacing": "0.12px",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgb(219, 229, 240)",
+    "padding": "8px 12px",
+    "margin": "0px",
+    "borderTop": "1px solid rgb(219, 229, 240)",
+    "borderBottom": "1px solid rgb(219, 229, 240)",
+    "borderRadius": "1000px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "normal",
+    "display": "inline-flex",
+    "gridTemplateColumns": "none",
+    "rect": [
+     16,
+     216,
+     40,
+     32
+    ],
+    "text": "All"
+   },
+   "viewToggle": {
+    "fontFamily": "Lato, \"Helvetica Neue\", Helvetica, Arial, \"Liberation Sans\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "25.6px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "textTransform": "none",
+    "color": "rgb(29, 61, 99)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "padding": "0px",
+    "margin": "0px",
+    "borderTop": "0px none rgb(29, 61, 99)",
+    "borderBottom": "0px none rgb(29, 61, 99)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "outline": "rgb(29, 61, 99) none 3px",
+    "gap": "16px",
+    "display": "none",
+    "gridTemplateColumns": "none",
+    "rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "text": "View:ExpandedCompact"
+   }
+  },
+  "seq": [
+   {
+    "el": "div.latest-hit-metadata",
+    "top": 337,
+    "h": 17,
+    "x": 16,
+    "w": 358
+   },
+   {
+    "el": "span.latest-hit-metadata__left",
+    "top": 339,
+    "h": 13,
+    "x": 16,
+    "w": 93
+   },
+   {
+    "el": "p.data-insight-dateline",
+    "top": 337,
+    "h": 13,
+    "x": 279,
+    "w": 95
+   },
+   {
+    "el": "div.latest-data-insight-expanded__card",
+    "top": 362,
+    "h": 1138,
+    "x": 16,
+    "w": 358
+   },
+   {
+    "el": "h2.latest-data-insight-expanded__title",
+    "top": 378,
+    "h": 84,
+    "x": 32,
+    "w": 326
+   },
+   {
+    "el": "div.avatar-byline",
+    "top": 470,
+    "h": 24,
+    "x": 32,
+    "w": 326
+   },
+   {
+    "el": "div.image",
+    "top": 510,
+    "h": 326,
+    "x": 32,
+    "w": 326
+   },
+   {
+    "el": "div.latest-data-insight-expanded__blocks",
+    "top": 852,
+    "h": 584,
+    "x": 32,
+    "w": 326
+   },
+   {
+    "el": "button.copy-link-button",
+    "top": 1452,
+    "h": 32,
+    "x": 278,
+    "w": 80
+   },
+   {
+    "el": "span.sr-only",
+    "top": 1483,
+    "h": 1,
+    "x": 31,
+    "w": 1
+   }
+  ],
+  "articles": [
+   [
+    16,
+    337,
+    358,
+    1162,
+    "latest-data-insight-expanded"
+   ],
+   [
+    16,
+    1540,
+    358,
+    1184,
+    "latest-data-insight-expanded"
+   ],
+   [
+    16,
+    3163,
+    358,
+    1071,
+    "latest-data-insight-expanded"
+   ]
+  ]
+ },
+ "compactSwitched": true,
+ "compact": [
+  {
+   "cls": "latest-data-insight-hit span-cols-8 col-start-2 span-md-cols-12 col-md-start-2 span-sm-col",
+   "rect": [
+    16,
+    337,
+    358,
+    685
+   ],
+   "title": "The US and EU have sharply reduced emissions of sulfur dioxi",
+   "titleFont": "18px/24px w700",
+   "img": [
+    326,
+    326
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "text": "DATA INSIGHT\n\nNOVEMBER 27\n\nThe US and EU have sharply reduced emissions of sulfur dioxide, one of the main causes of acid rain\n\nEsteban Ortiz-Ospina\n\nAcid rain "
+  },
+  {
+   "cls": "latest-data-insight-hit span-cols-8 col-start-2 span-md-cols-12 col-md-start-2 span-sm-col",
+   "rect": [
+    16,
+    1062,
+    358,
+    793
+   ],
+   "title": "Many people feel lonely, especially in poorer countries",
+   "titleFont": "18px/24px w700",
+   "img": [
+    326,
+    434
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "text": "DATA INSIGHT\n\nNOVEMBER 25\n\nMany people feel lonely, especially in poorer countries\n\nMax Roser\n\nOn any given day, more than one in five adults in the world — 23%"
+  },
+  {
+   "cls": "latest-data-insight-hit span-cols-8 col-start-2 span-md-cols-12 col-md-start-2 span-sm-col",
+   "rect": [
+    16,
+    2294,
+    358,
+    685
+   ],
+   "title": "Almost three-quarters of the world regularly uses the Intern",
+   "titleFont": "18px/24px w700",
+   "img": [
+    326,
+    326
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "text": "DATA INSIGHT\n\nNOVEMBER 23\n\nAlmost three-quarters of the world regularly uses the Internet\n\nHannah Ritchie and Pablo Arriagada\n\nThe Internet remains one of the w"
+  },
+  {
+   "cls": "latest-data-insight-hit span-cols-8 col-start-2 span-md-cols-12 col-md-start-2 span-sm-col",
+   "rect": [
+    16,
+    3018,
+    358,
+    685
+   ],
+   "title": "Electricity demand per person has tripled in Asia this centu",
+   "titleFont": "18px/24px w700",
+   "img": [
+    326,
+    326
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "text": "DATA INSIGHT\n\nNOVEMBER 20\n\nElectricity demand per person has tripled in Asia this century, but barely changed elsewhere\n\nHannah Ritchie\n\nIn a previous data insi"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Paper Lens
 
-Read arXiv papers like a researcher, fast. Paste a link or drop in a PDF and get the question, hypothesis, background, exactly what was done, why the experiment was designed that way, the key equations, figures and tables (with crops of the originals), results and limits. Tap any term for an explain-like-I'm-5 answer and the paper that introduced it, then keep going as deep as you like. Everything you read, ask and learn is saved in your notebook.
+Read arXiv papers like a researcher, fast. Paste a link or drop in a PDF and get the question, hypothesis, background, exactly what was done, why the experiment was designed that way, the key equations, figures and tables (with crops of the originals), results, what the authors conclude and how it fits other research, and limits. Tap any term for an explain-like-I'm-5 answer and the paper that introduced it, then keep going as deep as you like. Everything you read, ask and learn is saved in your notebook.
 
 **Two ways to run it:**
 

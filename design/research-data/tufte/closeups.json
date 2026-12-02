@@ -1,0 +1,288 @@
+{
+ "desktopShots": {
+  "sidenote-desktop.png": {
+   "x": 0,
+   "y": 2467.65625,
+   "width": 1440,
+   "height": 167.4375
+  },
+  "marginnote-desktop.png": {
+   "x": 0,
+   "y": 5093.09375,
+   "width": 1440,
+   "height": 162.875
+  },
+  "newthought-desktop.png": {
+   "x": 0,
+   "y": 2008.15625,
+   "width": 1440,
+   "height": 151
+  },
+  "epigraph-desktop.png": {
+   "x": 150,
+   "y": 3252.15625,
+   "width": 1290,
+   "height": 463
+  },
+  "headings-desktop.png": {
+   "x": 150,
+   "y": 113,
+   "width": 1290,
+   "height": 157.5
+  },
+  "h2-desktop.png": {
+   "x": 0,
+   "y": 3144.15625,
+   "width": 1440,
+   "height": 93
+  },
+  "figure-fullwidth-desktop.png": {
+   "x": 0,
+   "y": 6930.484375,
+   "width": 1440,
+   "height": 684.015625
+  },
+  "figure-margin-desktop.png": {
+   "x": 0,
+   "y": 6539.171875,
+   "width": 1440,
+   "height": 511.3125
+  },
+  "figure-main-desktop.png": {
+   "x": 0,
+   "y": 5995.875,
+   "width": 1440,
+   "height": 613.796875
+  },
+  "h3-desktop.png": {
+   "x": 0,
+   "y": 1387.65625,
+   "width": 1440,
+   "height": 85.5
+  }
+ },
+ "baseline": [
+  {
+   "id": "sn-proprietary-monotype-bembo",
+   "refLineTop": 2530,
+   "refLineBottom": 2555,
+   "noteTop": 2532,
+   "noteFirstCharTop": 2532,
+   "noteFirstCharBottom": 2552
+  },
+  {
+   "id": "sn-extensive-use-of-sidenotes",
+   "refLineTop": 4169,
+   "refLineBottom": 4194,
+   "noteTop": 4171,
+   "noteFirstCharTop": 4171,
+   "noteFirstCharBottom": 4191
+  },
+  {
+   "id": "mn-demo",
+   "refLineTop": 5151,
+   "refLineBottom": 5176,
+   "noteTop": 5153,
+   "noteFirstCharTop": 5153,
+   "noteFirstCharBottom": 5173
+  },
+  {
+   "id": "mn-exports-imports",
+   "noteTop": 6060,
+   "noteFirstCharTop": 6060,
+   "noteFirstCharBottom": 6080
+  }
+ ],
+ "desktopTabOrder": [
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "CODE",
+  "BODY",
+  "IFRAME",
+  "IFRAME",
+  "IFRAME",
+  "IFRAME",
+  "IFRAME",
+  "IFRAME",
+  "IFRAME",
+  "CODE",
+  "A",
+  "A",
+  "BODY",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A",
+  "A"
+ ],
+ "phone": {
+  "vw": 390,
+  "dpr": 2,
+  "htmlFont": "15px",
+  "body": {
+   "width": "327.594px",
+   "padL": "31.1875px",
+   "padR": "31.1875px"
+  },
+  "pWidth": 327.59375,
+  "pFont": "21px",
+  "pLH": "30px",
+  "numberLabel": {
+   "rect": [
+    184.5,
+    4287.7,
+    7.3,
+    30
+   ],
+   "cursor": "pointer",
+   "display": "inline-block",
+   "maxHeight": "30px",
+   "afterFont": "15px",
+   "afterColor": "rgb(17, 17, 17)",
+   "afterTop": "-7.5px",
+   "tabIndex": -1,
+   "role": null,
+   "ariaExpanded": null
+  },
+  "plusLabel": {
+   "rect": [
+    203.2,
+    8708.6,
+    15.2,
+    25
+   ],
+   "font": "21px",
+   "display": "inline",
+   "cursor": "pointer",
+   "color": "rgb(17, 17, 17)",
+   "tabIndex": -1
+  },
+  "checkbox": {
+   "display": "none",
+   "tabIndex": 0
+  },
+  "noteDisplayClosed": "none",
+  "cpl": [
+   38,
+   36,
+   35,
+   36,
+   32,
+   37,
+   39,
+   37,
+   35,
+   36,
+   37,
+   40,
+   37,
+   40,
+   40
+  ],
+  "afterTap": {
+   "checked": true,
+   "display": "block",
+   "float": "left",
+   "width": "311.203px",
+   "margin": "15px 8.1875px",
+   "left": "15px",
+   "fontSize": "16.5px",
+   "lineHeight": "21.45px",
+   "color": "rgb(17, 17, 17)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderLeft": "0px none rgb(17, 17, 17)",
+   "fontStyle": "normal",
+   "rect": [
+    54,
+    195,
+    311,
+    43
+   ],
+   "rightEdgeOverflow": -24,
+   "docOverflowX": false,
+   "beforeContent": "counter(sidenote-counter) \" \""
+  },
+  "afterSecondTap": {
+   "checked": false,
+   "display": "none"
+  },
+  "nearMiss": {
+   "center": true,
+   "8px right": true,
+   "8px left": true,
+   "12px above": false
+  },
+  "marginOpen": {
+   "display": "block",
+   "rect": [
+    54,
+    243,
+    311,
+    43
+   ]
+  },
+  "tabOrder": [
+   "A",
+   "A",
+   "CODE",
+   "CODE",
+   "CODE",
+   "BODY",
+   "IFRAME",
+   "IFRAME",
+   "IFRAME",
+   "IFRAME",
+   "CODE",
+   "A",
+   "A",
+   "BODY",
+   "A",
+   "A",
+   "A",
+   "A",
+   "A",
+   "CODE",
+   "A",
+   "A",
+   "A",
+   "A",
+   "CODE",
+   "CODE",
+   "CODE",
+   "IFRAME",
+   "IFRAME",
+   "IFRAME"
+  ],
+  "labelOrCheckboxFocused": false,
+  "labelProgrammaticFocus": false
+ },
+ "darkShot": {
+  "x": 0,
+  "y": 2467.65625,
+  "width": 1440,
+  "height": 167.4375
+ },
+ "landscape": {
+  "noteDisplay": "block",
+  "note": [
+   552,
+   203
+  ],
+  "p": [
+   106,
+   406
+  ],
+  "pFont": "21px",
+  "noteFont": "16.5px"
+ }
+}
