@@ -198,7 +198,7 @@ blockquote.quote{margin:4px 0 12px;padding:8px 12px;border-left:3px solid var(--
 .nbsec>summary::-webkit-details-marker{display:none}
 .nbsec>summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:4px}
 .nbsec[open]>summary::before{transform:rotate(45deg)}
-.nbsec .count{font:600 13px var(--sans);background:var(--card);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 9px;color:var(--mute)}
+.nbsec .count{white-space:nowrap;flex:none;font:600 13px var(--sans);background:var(--card);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 9px;color:var(--mute)}
 .nbsec .count:empty{display:none}
 .pbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 16px 10px;font-size:14px;color:var(--mute)}
 .pbar select{min-height:36px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg);padding:0 6px;font-size:16px}
@@ -461,6 +461,29 @@ article#paper{position:relative}
 .fx-sel b{position:absolute;left:-1.5px;top:-21px;font:600 10.5px/1 var(--mono);letter-spacing:.02em;background:var(--red);color:var(--on-red,#fff);padding:4px 6px;border-radius:3px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.fx-ghost{opacity:1!important}.fx-layer,.fx-line{display:none}}
 @media print{.fx-ghost{opacity:1!important}.fxbtn,.fx-layer,.fx-line{display:none}}
+/* ---------- learning how you read ---------- */
+.ratewrap{margin:2px 0 0}
+.acts.rate .iconbtn[aria-pressed="true"]{color:var(--red)}
+.acts.rate .down svg{transform:rotate(180deg)}
+.whyrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.whyrow[hidden]{display:none}
+.whyrow .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;font:13px var(--sans);cursor:pointer}
+.whyrow .chip[aria-pressed="true"]{border-color:var(--red);color:var(--red);background:var(--red-tint,#f6e4e2)}
+.qa .ratewrap{margin-left:0}
+.adaptnote{font-size:13px;margin:6px 0 0}
+.learnbody{padding:0 16px 14px}
+.learnrows{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.lrow{border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px}
+.lrow .note{margin:2px 0 0}
+.ltop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:15px var(--sans)}
+.lst{font:600 11.5px var(--sans);border-radius:999px;padding:2px 8px;background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.lst.learned,.lst.checking{color:var(--ink)}
+.lst.helping{color:var(--on-red,#fff);background:var(--red);border-color:var(--red)}
+.lst.not-helping{text-decoration:line-through}
+.lcheck{display:flex;gap:8px;align-items:flex-start;font:14px/1.4 var(--sans);margin:12px 0 4px}
+.lcheck input{margin-top:3px}
+.lex summary{cursor:pointer;font:14px var(--sans);color:var(--mute);margin:8px 0}
+.lex ul{font-size:14px}
 </style>
 </head>
 <body>
@@ -531,6 +554,10 @@ article#paper{position:relative}
  <div class="syncbar" hidden></div>
  <p class="note" id="nbSync"></p>
  <p class="note" id="nbRestoreOut" aria-live="polite"></p>
+ <details class="nbsec" id="nb_learn">
+  <summary><span class="t">How Paper Lens reads for you</span><span class="count" id="nb_learn_count"></span></summary>
+  <div class="nbbody learnbody" id="nb_learn_body"></div>
+ </details>
  <details class="nbsec" id="nb_terms">
   <summary><span class="t">Terms you've learned</span><span class="count" id="nb_terms_count"></span></summary>
   <div class="pbar"><label for="nb_terms_size">Show</label><select id="nb_terms_size"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="50">50</option></select><span>per page</span><span class="note info" id="nb_terms_info"></span></div>
@@ -756,7 +783,7 @@ async function exportAll(btn){
  const label=btn.textContent;btn.disabled=true;btn.textContent='Preparing…';
  try{const papers=Object.values(S.nodes).filter(n=>n.fidelity!=='sample'||(n.chats||[]).length||talkLen(n));const texts={};
   for(let i=0;i<papers.length;i++){btn.textContent='Preparing '+(i+1)+'/'+papers.length+'…';const t=await ensureSrc(papers[i]);if(t)texts[papers[i].id]=t}
-  const data=JSON.stringify({app:'Paper Lens',version:2,exported:new Date().toISOString(),papers,terms:Object.values(S.terms),texts});
+  const data=JSON.stringify({app:'Paper Lens',version:2,exported:new Date().toISOString(),papers,terms:Object.values(S.terms),texts,learn:LEARN});
   const name='paper-lens-backup-'+new Date().toISOString().slice(0,10)+'.json';
   const dl=(window.claude&&window.claude.use)?await window.claude.use('downloads').catch(()=>null):null;
   if(dl){try{await dl.save({filename:name,data:new Blob([data],{type:'application/json'})});btn.textContent='Saved'}catch(e){btn.textContent=e&&e.code==='declined'?'Not saved':e&&e.code==='host_unavailable'?'Open on a computer to save':'Could not save'}}
@@ -777,6 +804,7 @@ async function importAll(file,out){
   for(const t of (j.terms||[])){if(!t||!t.term)continue;const k=safeId(termKey(t.term));const cur=S.terms[k];
    const next={...(cur||{}),...t,levels:{...((cur&&cur.levels)||{}),...(t.levels||{})}};if(!cur)nt++;S.terms[k]=next;await persist('terms',k,next)}
   for(const [id,text] of Object.entries(j.texts||{})){if(!S.src[id])S.src[id]=text;await saveText(id,text)}
+  if(j.learn&&typeof j.learn==='object'&&(j.learn._saved||0)>(LEARN._saved||0)){LEARN={off:{},retry:{},...j.learn};saveLearn()}
   out.textContent='Restored '+np+' new paper'+(np===1?'':'s')+', '+nt+' new term'+(nt===1?'':'s')+' and '+nc+' new chat'+(nc===1?'':'s')+'. Existing items were kept and merged.';
   renderNotebook();
  }catch(e){out.textContent='That file is not a Paper Lens backup.'}
@@ -831,12 +859,12 @@ ${CONCL_RULE}
 - Page references: when the text has [[Page n]] markers, end each item in "question", "hypothesis", "background", "design" (in "why"), "protocol" (in "what"), "results", "limits" and "conclusion" (except "(general context)" items) with the page it comes from, written as [p3], or [p3-4] for a range. Put it after the full stop and outside any $...$ maths, and add one after each sentence that draws on a different page. Use only page numbers you can see in the markers. If there are no page markers, write no page references.
 - Never invent results, numbers or citations. If something is not in the paper, leave it out.`;
 
-function bdHead({fidelity,via,concise,catalog}){
+function bdHead({fidelity,via,concise,catalog,reader}){
  const intro=fidelity==='pdf'
   ?'You are given the text of every page of the paper, extracted from its PDF, plus a list of the figure, table and equation regions detected on its pages. Extraction can garble equations and tables: rebuild LaTeX only when you are confident, and set "reconstructed": true when you do. The key figures, tables and equations will be shown to you as images in a second step, so here describe each from its caption and the text that discusses it, and point it to the matching region id (match by page, position and caption).'
   :'You are given text extracted from the paper. Extraction can garble equations and tables: rebuild LaTeX only when you are confident, and set "reconstructed": true on any equation or table you rebuilt. For figures, rely on their captions and the text that discusses them. Use the [[Page n]] markers for page numbers when present.';
  const bridge=via?`The reader came here from the paper "${via.from}" to understand "${via.term}". Fill "bridge" with 2-3 sentences: how this paper introduces or defines "${via.term}", and how that connects back to "${via.from}".`:'Leave "bridge" empty.';
- return ['You are an expert research mentor. Help a newcomer understand this paper\'s methodology: the question it asks, why its experiments were designed the way they were, and exactly how they were run.',intro,bridge,'Return JSON in exactly this shape:',SCHEMA,RULES,concise?'Be concise: at most 5 design items, 9 protocol items, 4 equations, 6 visuals, 3 conclusion views, 3 conclusion context items and 12 terms.':'',catalog?'REGIONS DETECTED IN THE PDF (id · page · kind · position · caption or text):\n'+catalog:''].filter(Boolean).join('\n\n');
+ return ['You are an expert research mentor. Help a newcomer understand this paper\'s methodology: the question it asks, why its experiments were designed the way they were, and exactly how they were run.',intro,bridge,'Return JSON in exactly this shape:',SCHEMA,RULES,concise?'Be concise: at most 5 design items, 9 protocol items, 4 equations, 6 visuals, 3 conclusion views, 3 conclusion context items and 12 terms.':'',reader||'',catalog?'REGIONS DETECTED IN THE PDF (id · page · kind · position · caption or text):\n'+catalog:''].filter(Boolean).join('\n\n');
 }
 // Fit the paper into one request: keep the body, a compact reference list, then as much appendix as fits.
 function fitText(full,budget){
@@ -867,15 +895,16 @@ async function prepText(full,head,st){
  if(f.text!=null)return f.text;
  const d=await digestBody(f.body,f.refs,budget,st);return sliceBytes(d,budget);
 }
-async function makeBreakdown({text,fidelity,via,catalog,concise,st}){
- const head=bdHead({fidelity,via,concise,catalog});
+async function makeBreakdown({text,fidelity,via,catalog,concise,st,reader}){
+ const head=bdHead({fidelity,via,concise,catalog,reader});
  const body=await prepText(text,head,st);
  if(st&&st.live)st.live('');
  return askJSON(head+'\n\nPAPER TEXT:\n'+body,{tier:'complex',onText:st&&st.live?({text})=>st.live('Claude is writing… '+(Math.round(text.length/100)/10)+'k characters'):undefined});
 }
 async function breakdownSafe(args){
- let bd;
+ let bd;const plan=learnPlan();if(plan)args={...args,reader:plan.reader};
  try{bd=await makeBreakdown(args)}catch(e){if(HARD.includes(e&&e.code))throw e;bd=await makeBreakdown({...args,concise:true})}
+ if(plan)bd.adapt=plan.meta;
  (bd.visuals||[]).forEach((v,i)=>{v.key='V'+(i+1)});(bd.equations||[]).forEach((e,i)=>{e.key='E'+(i+1)});
  return bd;
 }
@@ -1274,6 +1303,7 @@ function renderNode(){
  conclusionSec(node);
  if(b.limits?.length){const s=sec('Limits','What this does not show');const ul=h('ul');b.limits.forEach(x=>ul.appendChild(R('li',null,x)));s.appendChild(ul)}
  glossaryAndAsk(node);
+ adaptOrder(node);
  addSidenotes(node);
  buildToc();
  fxAfterRender(node);
@@ -1434,6 +1464,142 @@ async function addConclusion(node,btn,out){
   saveNode(node);if(S.cur===node.id){const y=scrollY;renderNode();scrollTo(0,y)}
  }catch(e){out.textContent=errText(e);btn.disabled=false}
 }
+/* ---------- learning how you read (design/research/learning.md) ----------
+   Evidence: every answer carries a hidden first line [[topic: T; follows: F]] that the app strips and keeps on the
+   saved question (qa.t, qa.r). Signals per answer: like/dislike (qa.f, qa.why), kept by copy or share (qa.k), and what
+   came next on the same paper: a new topic or another chat = settled (answered), build = landed, repair/same = missed.
+   Closing the app is no signal. A topic is learned only with enough evidence across papers; summaries then put it
+   first. 1 in 5 papers is held out unchanged so the effect on your questions can be measured. */
+const TOPICS={
+ why:{name:'Why they set it up that way',sec:'s-design-rationale',note:'For every experimental choice (data, model, training, baselines, metrics), give the reason the authors made it and the obvious alternative they did not take.'},
+ method:{name:'Exactly what they did',sec:'s-protocol',note:'Make the protocol especially concrete: datasets and sizes, hyper-parameters and the training procedure, step by step.'},
+ maths:{name:'The maths',sec:'s-key-equations',note:'Explain every equation that matters symbol by symbol, and say in words what each one computes.'},
+ figures:{name:'Reading figures and tables',sec:'s-figures-and-tables',note:'For each key figure and table, say exactly how to read it and what to look at first.'},
+ results:{name:'What the numbers show',sec:'s-results',note:'For each finding, say what it is compared with and how big the difference is in practical terms.'},
+ prior:{name:'How it relates to earlier work',sec:'s-conclusion',note:'Say clearly what earlier work did, what this paper changes, and how it fits the field.'},
+ limits:{name:'Weaknesses and what is missing',sec:'s-limits',note:'Be thorough about limitations, threats to validity and what the experiments do not show.'},
+ terms:{name:'What terms and ideas mean',sec:'s-background',note:'Define more background concepts up front, in plain words, and include more terms in the glossary.'},
+ meaning:{name:'The big picture',sec:'s-conclusion',note:'Spell out why the work matters and what it changes, in plain words.'}
+};
+const WHY={long:'Too long',vague:'Too vague',missed:'Missed my point',wrong:'Wrong'};
+const AVOID={long:'answers too long: keep them shorter',vague:'answers too vague: be more concrete and specific',missed:'answers that missed the point: answer exactly what was asked',wrong:'answers wrong: stick closely to what the paper says'};
+const TAG_RULE='Start your reply with one line in exactly this form, then a blank line, then your answer: [[topic: T; follows: F]]. T is the one that fits the question best: why (why the authors chose their setup, data, training, baselines or metrics), method (what exactly they did), maths, figures (reading a figure or table), results (what the numbers show), prior (how it relates to earlier work), limits (weaknesses or what is missing), terms (what a term or idea means), meaning (the big picture, why it matters), other. F is how the question relates to the previous question in this conversation: new (a different topic, or there is none), same (the same question again in other words), repair (asks to clarify or simplify the previous answer), build (goes deeper from the previous answer).';
+const TAG_RE=/^\s*\[\[\s*topic:\s*([a-z]+)\s*;\s*follows:\s*([a-z]+)\s*\]\]\s*/i;
+// Split the hidden tag off an answer. While streaming, hide a tag that is still being written.
+function splitTag(text){text=String(text||'');const m=text.match(TAG_RE);
+ if(m){const t=m[1].toLowerCase(),r=m[2].toLowerCase();return {text:text.slice(m[0].length),t:TOPICS[t]||t==='other'?t:'',r:['new','same','repair','build'].includes(r)?r:''}}
+ if(/^\s*\[\[/.test(text)&&!/\]\]/.test(text))return {text:'',t:'',r:''};return {text,t:'',r:''}}
+// Settings (synced with the notebook): topics turned off, hold-out on/off, reset time, per-topic retry time.
+let LEARN=LS.get('learnPrefs',null)||{off:{},holdout:true,resetAt:0,retry:{}};
+async function loadLearnPrefs(){const ref=labColl('prefs');if(!ref)return;try{const d=await timeout(ref.doc('learn').get(),10000);if(d.exists){const v=JSON.parse(JSON.stringify(d.data()));if((v._saved||0)>=(LEARN._saved||0)){LEARN=v;LS.set('learnPrefs',LEARN)}}}catch(e){}}
+function saveLearn(){LEARN={...LEARN,_saved:Date.now()};LS.set('learnPrefs',LEARN);persist('prefs','learn',JSON.parse(JSON.stringify(LEARN)))}
+// Every question you asked on real papers, in order per paper, with the signals around each answer.
+function learnEvents(){
+ const R0=LEARN.resetAt||0,all=Object.values(S.nodes).filter(n=>n&&n.bd&&n.fidelity!=='sample'),ev=[],papers=[];
+ all.forEach(n=>{let list=[];
+  chatsOf(n).forEach(c=>(c.qa||[]).forEach((x,i)=>list.push({x,n,chat:c.id,i,ts:x.ts||(c.ts||0)+i})));
+  (n.talk?.qa||[]).forEach((x,i)=>list.push({x,n,chat:'talk',i,ts:x.ts||(n.talk.ts||0)+i}));
+  list=list.filter(e=>e.ts>=R0).sort((a,b)=>a.ts-b.ts);if((n.ts||0)>=R0||list.length)papers.push(n);
+  list.forEach((e,k)=>{const nx=list[k+1];e.settled=e.landed=e.missed=false;
+   if(nx){if(nx.chat!==e.chat)e.settled=true;else if(nx.x.r==='new')e.settled=true;else if(nx.x.r==='build')e.landed=true;else if(nx.x.r==='repair'||nx.x.r==='same')e.missed=true}
+   e.score=(e.x.f===1?3:e.x.f===-1?-3:0)+(e.x.k?2:0)+(e.settled?1.5:0)+(e.landed?1:0)-(e.missed?2:0);ev.push(e)})});
+ return {papers,ev};
+}
+// The profile: per-topic evidence, what is learned, whether adapting helped, examples and things to avoid.
+function computeLearning(){
+ const {papers,ev}=learnEvents(),N=papers.length,tagged=ev.filter(e=>e.x.t&&e.x.t!=='other');
+ const perPaper=(t,ps)=>ps.length?tagged.filter(e=>e.x.t===t&&ps.includes(e.n)).length/ps.length:0;
+ const topics=Object.keys(TOPICS).map(key=>{
+  const qs=tagged.filter(e=>e.x.t===key),pset=new Set(qs.map(e=>e.n.id)),rate=N?qs.length/N:0;
+  const learned=qs.length>=5&&pset.size>=3&&rate>=.5&&qs.length>=.15*tagged.length;
+  const since=(LEARN.retry||{})[key]||0;
+  const A=papers.filter(n=>n.bd.adapt&&!n.bd.adapt.holdout&&(n.bd.adapt.topics||[]).includes(key)&&(n.bd.adapt.ts||0)>=since);
+  const H=papers.filter(n=>n.bd.adapt&&n.bd.adapt.holdout&&(n.bd.adapt.topics||[]).includes(key));
+  const firstA=A.length?Math.min(...A.map(n=>n.bd.adapt.ts||n.ts||0)):Infinity;
+  const B=H.length>=2?H:papers.filter(n=>(n.ts||0)<firstA&&!(n.bd.adapt&&(n.bd.adapt.topics||[]).includes(key)));
+  const rA=perPaper(key,A),rB=perPaper(key,B);
+  let status=learned?'learned':qs.length?'gathering':'none',effect=null;
+  if(A.length){effect={adapted:A.length,rA,base:B.length,rB,vs:H.length>=2?'held-out papers':'papers before'};
+   if(A.length<3||!B.length)status='checking';else if(rA<=.75*rB)status='helping';else if(A.length>=6&&rA>=.9*rB)status='not helping';else status='checking'}
+  return {key,...TOPICS[key],count:qs.length,papers:pset.size,rate,learned,status,effect,off:!!(LEARN.off||{})[key]};
+ });
+ const active=topics.filter(t=>(t.learned||t.status==='helping'||t.status==='checking')&&t.status!=='not helping'&&!t.off).sort((a,b)=>b.rate-a.rate).slice(0,3);
+ const pick=(arr,k)=>{const out=[],seen=new Set();arr.forEach(e=>{if(out.length<k&&!seen.has(e.n.id)){seen.add(e.n.id);out.push(e)}});return out};
+ const good=ev.filter(e=>e.x.f!==-1&&e.score>=1.5&&e.x.a).sort((a,b)=>b.score-a.score||b.ts-a.ts);
+ const why={};ev.forEach(e=>{if(e.x.f===-1&&e.x.why)why[e.x.why]=(why[e.x.why]||0)+1});
+ return {N,events:ev.length,tagged:tagged.length,topics,active,good,
+  liked:ev.filter(e=>e.x.f===1).length,disliked:ev.filter(e=>e.x.f===-1).length,kept:ev.filter(e=>e.x.k).length,why,
+  examples:(t,k)=>pick(t?good.filter(e=>t.includes(e.x.t)):good,k),
+  avoid:Object.entries(why).filter(([,c])=>c>=2).map(([w,c])=>'They marked '+c+' '+AVOID[w]+'.')};
+}
+const clip=(t,n)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t};
+// What goes into the summary prompt for a paper that is not held out.
+function readerBlock(L,keys){
+ const ts=L.topics.filter(t=>keys.includes(t.key)),ex=L.examples(keys,3);
+ return ['READER PROFILE (learned from the questions this reader asks while reading papers; make these parts especially thorough, but keep exactly the same JSON shape):',
+  ...ts.map(t=>'- They often ask about: '+t.name.toLowerCase()+' ('+t.count+' questions across '+t.papers+' papers). '+t.note),
+  ...L.avoid.map(a=>'- '+a),
+  ex.length?'ANSWERS THIS READER FOUND USEFUL (from other papers; match their depth and kind of explanation, never their facts):\n'+ex.map(e=>'Q: '+clip(e.x.q,200)+'\nA: '+clip(e.x.a,900)).join('\n\n'):''].filter(Boolean).join('\n');
+}
+// What goes into answer prompts (assistant and highlight chats), unless this paper is held out.
+function answerBlock(node){
+ if(node?.bd?.adapt?.holdout)return '';const L=computeLearning(),ex=L.examples(null,2);if(!ex.length&&!L.avoid.length)return '';
+ return '\n\nHOW THIS READER LIKES ANSWERS (learned from their feedback; match the depth and style, never copy facts):\n'+[...L.avoid.map(a=>'- '+a),...ex.map(e=>'Q: '+clip(e.x.q,160)+'\nA: '+clip(e.x.a,600))].join('\n');
+}
+// At read time: decide whether this paper is adapted or held out, and record it on the breakdown.
+function learnPlan(){const L=computeLearning(),keys=L.active.map(t=>t.key);if(!keys.length)return null;
+ const holdout=LEARN.holdout!==false&&Math.random()<.2;return {meta:{ts:Date.now(),topics:keys,holdout},reader:holdout?'':readerBlock(L,keys)}}
+// Put the sections you ask about most right after the question, and say so.
+function adaptOrder(node){
+ const a=node.bd?.adapt;if(!a||a.holdout||!(a.topics||[]).length)return;
+ const q=art.querySelector(':scope>#s-the-question');let at=q;const moved=[];
+ a.topics.forEach(k=>{const d=art.querySelector(':scope>#'+TOPICS[k]?.sec);if(!d||d===q||moved.includes(d))return;if(at)at.after(d);else art.querySelector(':scope>details.sec')?.before(d);at=d;moved.push(d)});
+ if(!moved.length)return;
+ const p=h('p','note adaptnote');p.append('Arranged for how you read: '+moved.map(d=>d.dataset.short).join(', ')+' first. ');
+ const b=h('button','linkbtn','Why?');b.type='button';b.onclick=()=>{setTab('notebook');const d=$('#nb_learn');if(d){d.open=true;d.scrollIntoView({block:'start'})}};p.appendChild(b);
+ const tl=art.querySelector(':scope>.tldr');if(tl)tl.after(p);else (q||moved[0]).before(p);
+}
+// 👍 / 👎 (with a reason) and copy under an answer. item is the saved {q,a} object; save() stores its paper.
+const THUMB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.5v9H4.5A1.5 1.5 0 0 1 3 18v-6a1.5 1.5 0 0 1 1.5-1.5zM7 10.5l3.4-6.2a1.7 1.7 0 0 1 3.1 1.2L13 9.5h5.3a2 2 0 0 1 2 2.4l-1.2 5.9a2 2 0 0 1-2 1.7H7"/></svg>';
+function rateRow(item,save,copyText){
+ const row=h('div','acts rate');const mk=(lab,html,cls)=>{const b=h('button','iconbtn'+(cls?' '+cls:''));b.type='button';b.setAttribute('aria-label',lab);b.title=lab;b.innerHTML=html;return b};
+ const up=mk('Helpful',THUMB),down=mk('Not helpful',THUMB,'down'),why=h('div','whyrow');
+ const sync=()=>{up.setAttribute('aria-pressed',String(item.f===1));down.setAttribute('aria-pressed',String(item.f===-1));why.hidden=item.f!==-1;
+  why.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(item.why===b.dataset.w)))};
+ Object.entries(WHY).forEach(([w,l])=>{const b=h('button','chip',l);b.type='button';b.dataset.w=w;b.onclick=()=>{item.why=item.why===w?undefined:w;sync();save()};why.appendChild(b)});
+ up.onclick=()=>{item.f=item.f===1?undefined:1;if(item.f)delete item.why;sync();save()};
+ down.onclick=()=>{item.f=item.f===-1?undefined:-1;if(!item.f)delete item.why;sync();save()};
+ if(copyText){const c=mk('Copy answer',ICON.copy);c.onclick=async()=>{try{await navigator.clipboard.writeText(copyText());item.k=1;save();c.innerHTML=ICON.check;setTimeout(()=>{c.innerHTML=ICON.copy},1800)}catch(e){c.title='Copying is blocked here. Select the answer and copy it.'}};row.appendChild(c)}
+ row.append(up,down);sync();const wrap=h('div','ratewrap');wrap.append(row,why);return wrap;
+}
+// Notebook panel: what has been learned, the evidence, the measured effect, and the controls.
+function renderLearnPanel(){
+ const box=$('#nb_learn_body');if(!box)return;box.textContent='';const L=computeLearning();
+ $('#nb_learn_count').textContent=L.active.length?L.active.length+' in use':L.tagged?L.tagged+' questions':'';
+ box.appendChild(h('p','note','Learned from the questions you ask while reading, and from the answers you rate. It stays in your notebook, private to you.'));
+ if(L.tagged<5)box.appendChild(h('p',null,'Still gathering evidence: '+L.tagged+' question'+(L.tagged===1?'':'s')+' labelled so far. A topic is learned once you ask about it at least 5 times across 3 or more papers.'));
+ const rows=h('div','learnrows');
+ L.topics.filter(t=>t.count).sort((a,b)=>b.count-a.count).forEach(t=>{
+  const r=h('div','lrow');const top=h('div','ltop');top.appendChild(h('b',null,t.name));
+  const st={none:'',gathering:'Gathering',learned:'Learned',checking:'Checking the effect',helping:'Helping','not helping':'Not helping'}[t.status];
+  if(st)top.appendChild(h('span','lst '+t.status.replace(' ','-'),t.off?'Off':st));r.appendChild(top);
+  r.appendChild(h('p','note',t.count+' question'+(t.count===1?'':'s')+' across '+t.papers+' paper'+(t.papers===1?'':'s')+' · '+t.rate.toFixed(1)+' per paper read'));
+  if(t.effect){const e=t.effect;r.appendChild(h('p','note',t.status==='helping'?'Since summaries put this first: '+e.rA.toFixed(1)+' questions per paper ('+e.adapted+' papers) vs '+e.rB.toFixed(1)+' on '+e.vs+' ('+e.base+').'
+    :t.status==='not helping'?'Putting this first did not reduce your questions ('+e.rA.toFixed(1)+' vs '+e.rB.toFixed(1)+' per paper), so summaries no longer change for it.'
+    :'Summaries put this first on '+e.adapted+' paper'+(e.adapted===1?'':'s')+'. The effect is shown after 3, compared with '+e.vs+'.'))}
+  const ctl=h('div','row');
+  if(t.learned||t.effect){const b=h('button','linkbtn',t.off?'Use again':'Stop using this');b.type='button';b.onclick=()=>{LEARN.off={...(LEARN.off||{}),[t.key]:!t.off};saveLearn();renderLearnPanel()};ctl.appendChild(b)}
+  if(t.status==='not helping'){const b=h('button','linkbtn','Try again');b.type='button';b.onclick=()=>{LEARN.retry={...(LEARN.retry||{}),[t.key]:Date.now()};saveLearn();renderLearnPanel()};ctl.appendChild(b)}
+  if(ctl.children.length)r.appendChild(ctl);rows.appendChild(r)});
+ if(rows.children.length)box.appendChild(rows);
+ const sig=h('p','note','Answers you rated helpful: '+L.liked+' · not helpful: '+L.disliked+(Object.keys(L.why).length?' ('+Object.entries(L.why).map(([w,c])=>WHY[w].toLowerCase()+' ×'+c).join(', ')+')':'')+' · copied or shared: '+L.kept+'.');box.appendChild(sig);
+ const ex=L.examples(null,6);if(ex.length){const d=h('details','lex');d.appendChild(h('summary',null,ex.length+' good answer'+(ex.length===1?'':'s')+' used as examples'));const ul=h('ul');ex.forEach(e=>ul.appendChild(h('li',null,clip(e.x.q,120)+' · '+clip(e.n.bd.title,50))));d.appendChild(ul);box.appendChild(d)}
+ const ho=h('label','lcheck');const cb=h('input');cb.type='checkbox';cb.checked=LEARN.holdout!==false;cb.onchange=()=>{LEARN.holdout=cb.checked;saveLearn()};
+ ho.append(cb,' Leave 1 in 5 new papers unchanged, so Paper Lens can check that this really helps');box.appendChild(ho);
+ const rs=h('p');const rb=h('button','linkbtn','Reset learning');rb.type='button';rs.appendChild(rb);box.appendChild(rs);
+ rb.onclick=()=>{rs.textContent='';rs.append('Start learning from scratch? Your papers and chats are kept. ');const y=h('button','linkbtn','Reset');y.type='button';const n=h('button','linkbtn','Keep');n.type='button';rs.append(y,' · ',n);
+  n.onclick=()=>renderLearnPanel();y.onclick=()=>{LEARN={off:{},holdout:LEARN.holdout,resetAt:Date.now(),retry:{}};saveLearn();renderLearnPanel()}};
+}
 // Sidenotes (Tufte): the first use of each glossary term gets a one-line gloss. CSS puts it in the margin
 // when the reading column is wide enough, or behind a tap-to-open number when it isn't.
 const SN_SKIP='h2,h3,h4,table,.chips,.bridge,.badge,.kicker,.authors,.snapcap,.answer,.zoom,.empty,nav,.sn';
@@ -1483,7 +1649,7 @@ $('#pageView').addEventListener('click',e=>{if(e.target.id==='pageView'||e.targe
 document.addEventListener('click',e=>{const b=e.target.closest('.pref');if(!b)return;e.preventDefault();openPage(S.nodes[S.cur],+b.dataset.page)});
 // On phones, fold the intake away while a real paper is open; "New paper" brings it back.
 let intakeFor=null;
-window.__paperLens={get state(){return S},get fx(){return FX}};  // for tests/ui-test.mjs
+window.__paperLens={get state(){return S},get fx(){return FX},get learn(){return LEARN},set learn(v){LEARN=v}};  // for tests/ui-test.mjs
 function syncIntake(){const n=S.nodes[S.cur],has=!!(n&&n.fidelity!=='sample');
  if(has&&n.id!==intakeFor){document.body.classList.remove('intake-open')}if(n)intakeFor=n.id;
  const open=!has||document.body.classList.contains('intake-open');document.body.classList.toggle('has-paper',has);
@@ -1610,6 +1776,7 @@ function renderNotebook(){
  pagedList('terms',terms,termRow,Object.keys(S.terms).length?'No terms match your search.':'Terms you open are saved here automatically.','terms');
  pagedList('papers',papers,paperRow,Object.values(S.nodes).some(n=>n.fidelity!=='sample')?'No papers match your search.':'Papers you read are saved here.','papers');
  if(!$('#nbSync').textContent)$('#nbSync').textContent=S.db&&S.uid?'Saved to your account, private to you, on every device.':'Saved in this browser only.';
+ renderLearnPanel();
  if(S.cur)buildTermRe(S.nodes[S.cur]);
 }
 $('#nbBackup').onclick=e=>exportAll(e.currentTarget);
@@ -1818,8 +1985,9 @@ function openPassage(s,mode,chat,opts){
  const q=h('blockquote','quote');rich(q,chat.quote,true);sheet.appendChild(q);
  if(chat.qa.length)sheet.appendChild(h('p','note','Saved with this paper · '+fmtDate(chat.upd||chat.ts)));
  const thread=h('div','thread');sheet.appendChild(thread);
- const addQA=(question,answer)=>{const qa=h('div','qa');qa.appendChild(h('p','qq',question));const out=h('div','explain');if(answer!=null)rich(out,answer);qa.appendChild(out);thread.appendChild(qa);return out};
- chat.qa.forEach(x=>addQA(x.q,x.a));
+ const addQA=(question,item)=>{const qa=h('div','qa');qa.appendChild(h('p','qq',question));const out=h('div','explain');qa.appendChild(out);thread.appendChild(qa);
+  out.done=it=>{out.textContent='';rich(out,it.a);qa.appendChild(rateRow(it,()=>saveChat(node,chat),()=>it.a))};if(item)out.done(item);return out};
+ chat.qa.forEach(x=>addQA(x.q,x));
  const chips=h('div','qs');['What does this mean?','Why does it matter here?','Explain it like I\'m 5','Give me a concrete example'].forEach(t=>{const b=h('button','btn small',t);b.type='button';b.onclick=()=>ask(t);chips.appendChild(b)});
  const f=h('form','ask');const inp=h('input');inp.placeholder=chat.qa.length?'Ask a follow-up…':'Ask anything about this…';inp.setAttribute('aria-label','Question about the highlighted text');const go=h('button','btn','Ask');go.type='submit';f.append(inp,go);
  f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(v){inp.value='';ask(v)}};
@@ -1828,16 +1996,17 @@ function openPassage(s,mode,chat,opts){
  delBtn.onclick=()=>{del.textContent='';del.append('Delete this chat? ');const y=h('button','linkbtn','Delete');y.type='button';const n=h('button','linkbtn','Keep');n.type='button';del.append(y,' · ',n);
   n.onclick=()=>{del.textContent='';del.appendChild(delBtn)};y.onclick=()=>{node.chats=chatsOf(node).filter(c=>c.id!==chat.id);saveNode(node);S.noteCur=null;refreshNotes(node);const p=S.stack.pop();if(p)openNote(p,{back:true});else renderNotesList({back:true})}};
  if(chat.qa.length)sheet.appendChild(del);
- const makeIntro=()=>`You are a patient research mentor. A newcomer reading the paper "${node.bd.title}" highlighted this text in the ${chat.where}:\n"""${chat.quote}"""\n\nThe text around it:\n"""${chat.ctx}"""\n\nRelevant parts of the paper:\n"""${passageContext(node,{text:chat.quote,ctx:chat.ctx})}"""\n\nAnswer their questions about the highlighted text in plain language, in 60-180 words, without headings or bullet lists unless they ask. Explain it in the context of this paper. Write any maths as LaTeX between $...$. If the paper does not say, say so and give the standard meaning.`;
+ const makeIntro=()=>`You are a patient research mentor. A newcomer reading the paper "${node.bd.title}" highlighted this text in the ${chat.where}:\n"""${chat.quote}"""\n\nThe text around it:\n"""${chat.ctx}"""\n\nRelevant parts of the paper:\n"""${passageContext(node,{text:chat.quote,ctx:chat.ctx})}"""\n\nAnswer their questions about the highlighted text in plain language, in 60-180 words, without headings or bullet lists unless they ask. Explain it in the context of this paper. Write any maths as LaTeX between $...$. If the paper does not say, say so and give the standard meaning.${answerBlock(node)}\n\n${TAG_RULE}`;
  let turns=null;let busy=false;
  async function ask(question){
   if(busy)return;busy=true;go.disabled=true;const out=addQA(question,null);out.textContent='Thinking…';
   if(!turns){await ensureSrc(node);turns=[{role:'user',content:makeIntro()}];chat.qa.forEach(x=>turns.push({role:'user',content:'QUESTION: '+x.q},{role:'assistant',content:x.a}))}
   turns.push({role:'user',content:'QUESTION: '+question});
   try{if(!S.sample)throw {code:'not_granted'};
-   const r=await S.sample(turns.slice(),{modelTier:'default',cache:false,onText:({text})=>{out.textContent=text}});
-   turns.push({role:'assistant',content:r.text});out.textContent='';rich(out,r.text);
-   chat.qa.push({q:question,a:r.text});chat.upd=Date.now();
+   const r=await S.sample(turns.slice(),{modelTier:'default',cache:false,onText:({text})=>{out.textContent=splitTag(text).text}});
+   const sp=splitTag(r.text),item={q:question,a:sp.text,ts:Date.now(),t:sp.t,r:chat.qa.length?sp.r:'new'};
+   turns.push({role:'assistant',content:r.text});out.done(item);
+   chat.qa.push(item);chat.upd=Date.now();
    try{saveChat(node,chat);if(!del.isConnected)sheet.appendChild(del)}catch(se){out.parentNode.appendChild(h('p','note','This answer could not be saved to your notes.'))}
   }catch(e){turns.pop();out.textContent='';out.appendChild(h('span','err',errText(e)))}
   busy=false;go.disabled=false;
@@ -1890,9 +2059,10 @@ async function copyOut(text,btn,label,name){
 }
 // Share sheet where there is one; otherwise copy as Markdown, then a .md file, then text to select.
 async function shareTalk(node,say,wrap){
+ const kept=()=>{(node.talk?.qa||[]).forEach(x=>{if(x.f!==-1)x.k=1});saveNode(node)};
  const text=talkMarkdown(node),title='Chat about '+shortT(node.bd?.title||'a paper',60);
- if(navigator.share){try{await navigator.share({title,text});return}catch(e){if(e&&e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(text);say('Chat copied as Markdown. Paste it anywhere to share it.');return}catch(e){}
+ if(navigator.share){try{await navigator.share({title,text});kept();return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);kept();say('Chat copied as Markdown. Paste it anywhere to share it.');return}catch(e){}
  const dl=(window.claude&&window.claude.use)?await window.claude.use('downloads').catch(()=>null):null;
  if(dl){try{await dl.save({filename:'paper-chat-'+safeId(node.bd?.title||node.id).slice(0,40)+'.md',data:new Blob([text],{type:'text/markdown'})});say('Chat saved as a Markdown file.');return}catch(x){}}
  const ta=h('textarea','talkout');ta.value=text;ta.readOnly=true;wrap.prepend(ta);ta.select();margin.scrollTop=0;say('Copying is blocked here. Select the text at the top and copy it.');
@@ -1912,13 +2082,11 @@ function openChat(opts={}){
  hero.appendChild(sug);hero.appendChild(h('p','talkhint','To ask about one passage, highlight it in the paper and tap Ask about it.'));
  if(!talk.qa.length)wrap.appendChild(hero);
  const thread=h('div','thread talkthread');wrap.appendChild(thread);
- const copyBtn=(getText)=>{const c=h('button','iconbtn');c.type='button';c.setAttribute('aria-label','Copy answer');c.title='Copy answer';c.innerHTML=ICON.copy;
-  c.onclick=async()=>{try{await navigator.clipboard.writeText(getText());c.innerHTML=ICON.check;say('Answer copied.');setTimeout(()=>{c.innerHTML=ICON.copy},1800)}catch(e){say('Copying is blocked here. Select the answer and copy it.')}};return c};
- const addMsg=(q,a)=>{thread.appendChild(h('p','msg me',q));const turn=h('div','turn ai');const who=h('div','who');who.append(botMark(),'Assistant');
-  const out=h('div','msg ai explain');const acts=h('div','acts');turn.append(who,out,acts);thread.appendChild(turn);
-  const done=text=>{out.textContent='';rich(out,text);acts.textContent='';acts.appendChild(copyBtn(()=>text))};
-  if(a!=null)done(a);return {out,done}};
- talk.qa.forEach(x=>addMsg(x.q,x.a));
+ const addMsg=(q,item)=>{thread.appendChild(h('p','msg me',q));const turn=h('div','turn ai');const who=h('div','who');who.append(botMark(),'Assistant');
+  const out=h('div','msg ai explain');const acts=h('div','actswrap');turn.append(who,out,acts);thread.appendChild(turn);
+  const done=it=>{out.textContent='';rich(out,it.a);acts.textContent='';acts.appendChild(rateRow(it,()=>saveNode(node),()=>it.a))};
+  if(item)done(item);return {out,done}};
+ talk.qa.forEach(x=>addMsg(x.q,x));
  // Composer: the question box, a chip showing the paper is in context, and send.
  const fbar=h('div','composerbar');const toast=h('p','talktoast');toast.setAttribute('aria-live','polite');fbar.appendChild(toast);
  let toastT=0;function say(m){toast.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>{toast.textContent=''},3500)}
@@ -1947,10 +2115,10 @@ function openChat(opts={}){
    const room=Math.max(20000,Math.min(120000,LIM.bytes-100000));const ctx=S.src[node.id]?sliceBytes(S.src[node.id],room):'';
    const fig=await figureFor(node,question).catch(()=>null);
    let hist='';for(let i=talk.qa.length-1;i>=0;i--){const x=talk.qa[i];const t='You: '+x.q+'\nMentor: '+x.a+'\n\n';if(bytes(hist+t)>16000)break;hist=t+hist}
-   const prompt=`You are a patient research mentor chatting with a newcomer about the paper "${b.title}". Answer their latest question in plain language, usually 60-200 words; go longer only if they ask for detail. No headings; use a short list only when it really helps. Write maths as LaTeX between $...$. Ground your answer in the paper. If the paper does not say, say so, then give the standard view and say it is general knowledge.${/\[\[Page \d+\]\]/.test(ctx)?' When you rely on a specific part of the paper, cite its page like [p5].':''}${fig?'\n\nAttached image: '+fig.which+' as printed in the paper.':''}\n\nBREAKDOWN:\n${JSON.stringify(b).slice(0,20000)}\n\n${ctx?'PAPER TEXT:\n'+ctx+'\n\n':''}${hist?'CONVERSATION SO FAR:\n'+hist:''}QUESTION: ${question}`;
-   const o={modelTier:'default',cache:false,onText:({text})=>{out.textContent=text}};if(fig)o.images=[fig.im];
-   const r=await S.sample(prompt,o);m.done(r.text);
-   talk.qa.push({q:question,a:r.text});talk.upd=Date.now();while(talk.qa.length>1&&bytes(JSON.stringify(talk))>90000)talk.qa.shift();
+   const prompt=`You are a patient research mentor chatting with a newcomer about the paper "${b.title}". Answer their latest question in plain language, usually 60-200 words; go longer only if they ask for detail. No headings; use a short list only when it really helps. Write maths as LaTeX between $...$. Ground your answer in the paper. If the paper does not say, say so, then give the standard view and say it is general knowledge.${/\[\[Page \d+\]\]/.test(ctx)?' When you rely on a specific part of the paper, cite its page like [p5].':''}${fig?'\n\nAttached image: '+fig.which+' as printed in the paper.':''}\n\nBREAKDOWN:\n${JSON.stringify(b).slice(0,20000)}\n\n${ctx?'PAPER TEXT:\n'+ctx+'\n\n':''}${hist?'CONVERSATION SO FAR:\n'+hist:''}${answerBlock(node).trim()?answerBlock(node).trim()+'\n\n':''}${TAG_RULE}\n\nQUESTION: ${question}`;
+   const o={modelTier:'default',cache:false,onText:({text})=>{out.textContent=splitTag(text).text}};if(fig)o.images=[fig.im];
+   const r=await S.sample(prompt,o),sp=splitTag(r.text),item={q:question,a:sp.text,ts:Date.now(),t:sp.t,r:talk.qa.length?sp.r:'new'};m.done(item);
+   talk.qa.push(item);talk.upd=Date.now();while(talk.qa.length>1&&bytes(JSON.stringify(talk))>90000)talk.qa.shift();
    node.talk=talk;ta.placeholder='Ask a follow-up…';setHas();
    try{saveNode(node);refreshTalk(node)}catch(se){out.appendChild(h('p','note','This answer could not be saved.'))}
   }catch(e){out.textContent='';out.appendChild(h('span','err',errText(e)))}
@@ -1991,7 +2159,7 @@ const LAST=LS.get('last',null);show(SAMPLE.id);LS.set('last',LAST);renderStatus(
  if(user&&user.id){try{S.uid=await user.id()}catch(e){S.uid=null}}
  if(!mcp)S.ax='missing';else{try{const l=await mcp.listTools(AX);if(!l.servers||!l.servers.length)S.ax='missing';else if(l.servers[0].authStatus==='needs_reauth')S.ax='reauth';else if(l.servers[0].authStatus==='connected')S.ax='on'}catch(e){}}
  renderStatus();
- await loadLab();
+ await loadLab();await loadLearnPrefs();
  const last=LS.get('last',LAST);
  {const y=window.scrollY;show(last&&S.nodes[last]?last:SAMPLE.id);if(last===S.cur&&last===SAMPLE.id)window.scrollTo(0,y)}
  renderStatus();

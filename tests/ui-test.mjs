@@ -167,6 +167,66 @@ try {
     ok('its prompt asks for the conclusion only, with page references', /\{"conclusion":\{"overall"/.test(ac.p) && /\[p3\]/.test(ac.p) && /PAPER TEXT:\n\[\[Page 9\]\]/.test(ac.p));
     await q(() => { const S = window.__paperLens.state, n = S.nodes[S.cur]; n.bd = S._bd; n.fidelity = 'sample'; S.sample = S._sample; delete S.src[n.id]; renderNode(); localStorage.clear(); }); await sleep(100);
 
+    // Learning how you read: tags, ratings, chains, profile, hold-out, adapted summaries, verification, panel
+    if (vp.n === 'desktop') {
+      // the assistant: hidden tag stripped (also mid-stream), labels saved, tag rule in the prompt
+      const tg = await q(async () => { const S = window.__paperLens.state, n = S.nodes[S.cur]; delete n.talk; S._s = S.sample; let mid = '', prompt = '';
+        S.sample = async (p, o) => { prompt = p; o.onText({ text: '[[topic: wh' }); mid = document.querySelector('#sheet .msg.ai:last-of-type')?.textContent || document.querySelectorAll('#sheet .msg.ai')[0]?.textContent; return { text: '[[topic: why; follows: build]]\n\nThey chose WMT because it was the standard benchmark.' }; };
+        openChat(); await new Promise(r => setTimeout(r, 50)); const ta = document.querySelector('#sheet .composer textarea'); ta.value = 'Why WMT 2014?'; ta.dispatchEvent(new Event('input')); document.querySelector('#sheet .composer').requestSubmit(); await new Promise(r => setTimeout(r, 150));
+        const x = n.talk.qa[0]; return { mid, shown: document.querySelector('#sheet .msg.ai').textContent, t: x.t, r: x.r, a: x.a, rule: /\[\[topic: T; follows: F\]\]/.test(prompt) }; });
+      ok('the assistant hides the topic tag, even while it streams', !/\[\[/.test(tg.shown) && !/\[\[/.test(tg.mid || ''), JSON.stringify(tg));
+      ok('the question is saved with its topic, and a first question always counts as new', tg.t === 'why' && tg.r === 'new' && /^They chose WMT/.test(tg.a) && tg.rule, JSON.stringify(tg));
+      const rt = await q(async () => { const n = window.__paperLens.state.nodes[window.__paperLens.state.cur], x = n.talk.qa[0], up = document.querySelector('#sheet .rate [aria-label="Helpful"]'), dn = document.querySelector('#sheet .rate [aria-label="Not helpful"]');
+        up.click(); const a = { f: x.f, p: up.getAttribute('aria-pressed') }; dn.click(); const whyShown = !document.querySelector('#sheet .whyrow').hidden; [...document.querySelectorAll('#sheet .whyrow .chip')].find(c => c.textContent === 'Too long').click();
+        return { a, f: x.f, whyShown, why: x.why }; });
+      ok('👍 and 👎 rate an answer, and 👎 asks why', rt.a.f === 1 && rt.a.p === 'true' && rt.f === -1 && rt.whyShown && rt.why === 'long', JSON.stringify(rt));
+      // highlight chats carry the same tag rule and labels
+      const hl = await q(async () => { const S = window.__paperLens.state, n = S.nodes[S.cur]; let intro = ''; S.sample = async turns => { intro = turns[0].content; return { text: '[[topic: terms; follows: new]]\n\nIt means paying attention.' }; };
+        openPassage({ text: 'self-attention', ctx: '', where: 'Results' }, 'ask'); await new Promise(r => setTimeout(r, 50)); const f = document.querySelector('#sheet form.ask'); f.querySelector('input').value = 'What is this?'; f.requestSubmit(); await new Promise(r => setTimeout(r, 150));
+        const c = (n.chats || []).at(-1); return { t: c?.qa[0]?.t, a: c?.qa[0]?.a, rule: /\[\[topic: T; follows: F\]\]/.test(intro), rate: !!document.querySelector('#sheet .qa .rate') }; });
+      ok('highlight chats are labelled the same way and can be rated', hl.t === 'terms' && /^It means/.test(hl.a) && hl.rule && hl.rate, JSON.stringify(hl));
+      await q(() => { const S = window.__paperLens.state, n = S.nodes[S.cur]; delete n.talk; n.chats = []; S.sample = S._s; closeSheet(); renderNode(); });
+      // synthetic notebook: 4 papers, 6 "why" questions across 3 of them, plus one chain with a repair
+      const lp = await q(() => { const S = window.__paperLens.state, T = 1e12; const qa = (q, t, r, ts, extra) => ({ q, a: 'Answer to ' + q, t, r, ts, ...(extra || {}) });
+        const mk = (id, ts, chats) => { S.nodes[id] = { id, kind: 'paper', fidelity: 'pdf', ts, bd: { title: 'Paper ' + id }, chats }; };
+        mk('L1', T, [{ id: 'c1', ts: T, qa: [qa('Why this data?', 'why', 'new', T + 1), qa('What do you mean?', 'why', 'repair', T + 2), qa('How many layers?', 'method', 'new', T + 3)] }, { id: 'c2', ts: T + 5, qa: [qa('Why this optimiser?', 'why', 'new', T + 6)] }]);
+        mk('L2', T + 10, [{ id: 'c3', ts: T + 10, qa: [qa('Why this baseline?', 'why', 'new', T + 11), qa('Why warm-up?', 'why', 'new', T + 12, { f: 1 })] }]);
+        mk('L3', T + 20, [{ id: 'c4', ts: T + 20, qa: [qa('Why these metrics?', 'why', 'new', T + 21)] }]);
+        mk('L4', T + 30, []);
+        const L = computeLearning(), ev = learnEvents().ev, by = q => ev.find(e => e.x.q === q), why = L.topics.find(t => t.key === 'why');
+        const r0 = Math.random; Math.random = () => .5; const plan = learnPlan(); Math.random = () => .1; const held = learnPlan(); Math.random = r0;
+        return { missed: by('Why this data?').missed, settled: by('What do you mean?').settled, endNone: ['Why this optimiser?', 'Why warm-up?'].every(q => !by(q).settled && !by(q).missed && !by(q).landed), crossChat: by('How many layers?').settled === true,
+          count: why.count, papers: why.papers, learned: why.learned, active: L.active.map(t => t.key), ex: L.examples(['why'], 3).map(e => e.x.q),
+          plan: plan && { holdout: plan.meta.holdout, topics: plan.meta.topics, profile: /READER PROFILE/.test(plan.reader) && /never their facts/.test(plan.reader) && /Q: Why warm-up\?/.test(plan.reader) },
+          held: held && { holdout: held.meta.holdout, reader: held.reader }, head: /READER PROFILE/.test(bdHead({ fidelity: 'text', reader: plan ? plan.reader : '' })) }; });
+      ok('a repair marks the answer before it as missed; moving on marks the chain’s last answer settled', lp.missed && lp.settled, JSON.stringify(lp));
+      ok('the last question on a paper is no signal (closing the app counts for nothing)', lp.endNone, JSON.stringify(lp));
+      ok('asking in another chat on the same paper settles the previous chain', lp.crossChat);
+      ok('a topic is learned from enough evidence across papers', lp.count === 6 && lp.papers === 3 && lp.learned && lp.active.includes('why'), JSON.stringify(lp));
+      ok('liked and settled answers become examples, one per paper', lp.ex[0] === 'Why warm-up?' && new Set(lp.ex).size === lp.ex.length, JSON.stringify(lp.ex));
+      ok('a new paper gets the reader profile with examples in its summary prompt', lp.plan && !lp.plan.holdout && lp.plan.profile && lp.head, JSON.stringify(lp.plan));
+      ok('1 in 5 papers is held out with an unchanged prompt', lp.held && lp.held.holdout && lp.held.reader === '', JSON.stringify(lp.held));
+      // the adapted layout: learned sections first, with a note; held-out papers keep the usual order
+      const ord = await q(() => { const S = window.__paperLens.state, n = S.nodes[S.cur], ids = () => [...document.querySelectorAll('#paper > details.sec')].map(d => d.id);
+        n.bd = { ...n.bd, adapt: { ts: 1, topics: ['why'], holdout: false } }; renderNode(); const a = { ids: ids().slice(0, 3), note: document.querySelector('#paper .adaptnote')?.textContent || '' };
+        n.bd = { ...n.bd, adapt: { ts: 1, topics: ['why'], holdout: true } }; renderNode(); const b = { ids: ids().slice(0, 3), note: !!document.querySelector('#paper .adaptnote') };
+        delete n.bd.adapt; renderNode(); return { a, b }; });
+      ok('adapted papers put the sections you ask about right after the question, and say so', ord.a.ids[0] === 's-the-question' && ord.a.ids[1] === 's-design-rationale' && /Arranged for how you read: Design first/.test(ord.a.note), JSON.stringify(ord));
+      ok('held-out papers keep the usual order', ord.b.ids[1] !== 's-design-rationale' && !ord.b.note, JSON.stringify(ord.b));
+      // verification: fewer "why" questions on adapted papers than on held-out ones
+      const vf = await q(() => { const S = window.__paperLens.state, T = 2e12; const ad = h => ({ ts: T, topics: ['why'], holdout: h });
+        const mk = (id, ts, h, nq) => { S.nodes[id] = { id, kind: 'paper', fidelity: 'pdf', ts, bd: { title: id, adapt: ad(h) }, chats: [{ id: id + 'c', ts, qa: Array.from({ length: nq }, (_, i) => ({ q: 'Why ' + id + i, a: 'a', t: 'why', r: 'new', ts: ts + i })) }] }; };
+        mk('A1', T, false, 0); mk('A2', T + 10, false, 1); mk('A3', T + 20, false, 0); mk('H1', T + 30, true, 2); mk('H2', T + 40, true, 2);
+        const why = computeLearning().topics.find(t => t.key === 'why'); return { status: why.status, e: why.effect }; });
+      ok('the effect is measured against held-out papers: fewer questions means helping', vf.status === 'helping' && vf.e.vs === 'held-out papers' && vf.e.rA < vf.e.rB, JSON.stringify(vf));
+      const pn = await q(() => { setTab('notebook'); const box = document.querySelector('#nb_learn'); box.open = true; const txt = box.textContent;
+        const stop = [...box.querySelectorAll('button')].find(b => b.textContent === 'Stop using this'); stop.click(); const off = !computeLearning().active.some(t => t.key === 'why');
+        const hold = box.querySelector('.lcheck input').checked; return { helping: /Helping/.test(txt) && /questions per paper/.test(txt), name: /Why they set it up that way/.test(txt), off, hold, chip: box.querySelector('.lst.helping, .lst')?.textContent }; });
+      ok('the Notebook shows what was learned and whether it helps', pn.helping && pn.name, JSON.stringify(pn));
+      ok('you can stop using a learned topic, and the hold-out is on by default', pn.off && pn.hold, JSON.stringify(pn));
+      await q(() => { const S = window.__paperLens.state; ['L1', 'L2', 'L3', 'L4', 'A1', 'A2', 'A3', 'H1', 'H2'].forEach(k => delete S.nodes[k]); window.__paperLens.learn = { off: {}, holdout: true, resetAt: 0, retry: {} }; localStorage.clear(); setTab('reader'); renderNode(); }); await sleep(100);
+    }
+
     // Layout sanity
     ok('no sideways scrolling', await q(() => document.documentElement.scrollWidth <= innerWidth + 1), await q(() => document.documentElement.scrollWidth));
     if (vp.n === 'phone sideways') ok('nothing sticky when the phone is sideways', await q(() => getComputedStyle(document.querySelector('#toc')).position !== 'sticky'));

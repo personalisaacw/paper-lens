@@ -150,3 +150,18 @@ The owner asked for a summary of what the authors conclude, kept separate from t
 - **Older papers** (read before this existed) show "Add the conclusion". It sends one request with the saved paper text (kept within the view's prompt limit, keeping the start and the end of the body where conclusions live) and saves the result with the paper. If the text isn't on this device, it says to read the paper again.
 - **Sample paper** (Attention Is All You Need) has a conclusion: its own claim [p10], three author views ([p7], [p10]), related work [p2], and one general-context item (BERT and GPT).
 - **Tests:** `tests/ui-test.mjs` adds 9 checks per viewport: placement after Results, the lead, the two lists, the general-context tag, page references, the contents button, and the add-on flow (button, saved result, prompt shape).
+
+## Learning how you read
+
+See `design/research/learning.md` for the full design.
+
+- **Labels:** every answer carries a hidden topic and chain label, so it costs no extra calls.
+- **Ratings:** 👍/👎 with a reason sits under every answer (assistant and highlight chats). Copying an answer or sharing a chat counts as keeping it.
+- **Chains:**
+  - A new topic, or a question in another chat on the same paper, marks the previous chain's last answer as settled.
+  - Repair or rephrase marks the answer before it as missed; build marks it as landed.
+  - Closing the app counts for nothing.
+- **Notebook → "How Paper Lens reads for you":** each topic's evidence, its status (Gathering, Learned, Checking the effect, Helping, Not helping) with the measured effect, the example answers, a per-topic "Stop using this", the 1-in-5 hold-out switch, and Reset learning.
+- **Adapted papers:** the summary prompt gets a reader profile and examples, and the learned sections come straight after the question, with an "Arranged for how you read" note.
+- **Held-out papers** are unchanged and serve as the comparison.
+- **Tests:** 17 new checks covering labels (also while streaming), ratings, highlight chats, chain signals, learning thresholds, examples, prompt profile, hold-out, layout order, verification against held-out papers, and the panel controls.
