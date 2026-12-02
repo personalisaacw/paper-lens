@@ -631,9 +631,9 @@ window.PL_HOSTED=true;
  const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
  const docRef=p=>({path:p,id:p.split('/').pop(),
   async get(){const r=await call('/api/db/get?path='+encodeURIComponent(p));const j=await r.json();return {id:p.split('/').pop(),exists:!!j.exists,data:()=>clone(j.data),metadata:{fromCache:false,hasPendingWrites:false}}},
-  async set(data){const r=await call('/api/db/set?path='+encodeURIComponent(p),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({data})});if(!r.ok)throw {code:r.status===413?'invalid_argument':'unavailable',message:'Your Mac could not save this.'}},
+  async set(data){const r=await call('/api/db/set?path='+encodeURIComponent(p),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({data})});await r.text().catch(()=>'');if(!r.ok)throw {code:r.status===413?'invalid_argument':'unavailable',message:'Your Mac could not save this.'}},
   async update(data){const cur=await this.get();if(!cur.exists)throw {code:'invalid_argument',message:'No such document'};await this.set({...cur.data(),...data})},
-  async delete(){await call('/api/db/delete?path='+encodeURIComponent(p),{method:'DELETE'})},
+  async delete(){const r=await call('/api/db/delete?path='+encodeURIComponent(p),{method:'DELETE'});await r.text().catch(()=>'')}, // always read replies: unread ones stay "loading" and hold connections
   collection:c=>collRef(p+'/'+c)});
  const collRef=p=>({path:p,doc:id=>docRef(p+'/'+(id||Math.random().toString(36).slice(2))),
   async get(){const r=await call('/api/db/list?path='+encodeURIComponent(p));const j=await r.json();const docs=(j.docs||[]).map(d=>({id:d.id,exists:true,data:()=>clone(d.data),metadata:{fromCache:false,hasPendingWrites:false}}));return {docs,size:docs.length,empty:!docs.length,docChanges:()=>[],metadata:{fromCache:false,hasPendingWrites:false}}},
